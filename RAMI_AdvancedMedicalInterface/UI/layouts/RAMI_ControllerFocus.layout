@@ -8,6 +8,6 @@ PanelWidgetClass {
   SizeY 0
   OffsetBottom 0
  }
- Color 0 1 1 0.5
+ Color 1 0 0 0.5
  style outline_4px
 }

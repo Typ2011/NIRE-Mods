@@ -31,6 +31,16 @@ FrameWidgetClass {
    "Horizontal Alignment" Center
    "Vertical Alignment" Center
   }
+  PanelWidgetClass "{6B02F45690A1463D}" {
+   Name "PageTitleDivider"
+   Slot FrameWidgetSlot "{6B02F45690A146C6}" {
+    Anchor 0.443 0.091 0.557 0.094
+    OffsetRight 0
+    OffsetBottom 0
+   }
+   "Ignore Cursor" 1
+   Color 1 0 0 1
+  }
   TextWidgetClass "{69FD01A630BDE89A}" {
    Name "DiagnosePatientName"
    Slot FrameWidgetSlot "{69FD01A630BDE89B}" {
@@ -201,7 +211,7 @@ FrameWidgetClass {
     SizeY 0
     OffsetBottom 0
    }
-   Color 0.251 0.7529 1 1
+   Color 1 0 0 1
    Text "#RAMI-DIASTOLIC"
    "Font Size" 14
    "Min Font Size" 10
@@ -309,6 +319,56 @@ FrameWidgetClass {
    "Font Size" 12
    "Min Font Size" 9
    "Horizontal Alignment" Right
+  }
+  ButtonWidgetClass "{6B02F45690A14587}" {
+   Name "DiagnosePinButton"
+   Slot FrameWidgetSlot "{6B02F45690A1458D}" {
+    Anchor 0.04 0.91 0.23 0.995
+    PositionX 0
+    OffsetLeft 0
+    PositionY 0
+    OffsetTop 0
+    SizeX 0
+    OffsetRight 0
+    SizeY 0
+    OffsetBottom 0
+   }
+   Color 1 1 1 0.9
+   {
+    TextWidgetClass "{6B02F45690A14594}" {
+     Name "DiagnosePinText"
+     Slot ButtonWidgetSlot "{6B02F45690A1459B}" {
+     }
+     Text "#RAMI-PIN_MONITOR"
+     "Font Size" 16
+     "Min Font Size" 12
+    }
+   }
+  }
+  ButtonWidgetClass "{6B02F45690A145A0}" {
+   Name "DiagnoseAlarmButton"
+   Slot FrameWidgetSlot "{6B02F45690A145A4}" {
+    Anchor 0.25 0.91 0.41 0.995
+    PositionX 0
+    OffsetLeft 0
+    PositionY 0
+    OffsetTop 0
+    SizeX 0
+    OffsetRight 0
+    SizeY 0
+    OffsetBottom 0
+   }
+   Color 1 1 1 0.9
+   {
+    TextWidgetClass "{6B02F45690A145AF}" {
+     Name "DiagnoseAlarmText"
+     Slot ButtonWidgetSlot "{6B02F45690A145B5}" {
+     }
+     Text "#RAMI-MONITOR_ALARM_ON"
+     "Font Size" 16
+     "Min Font Size" 12
+    }
+   }
   }
  }
 }

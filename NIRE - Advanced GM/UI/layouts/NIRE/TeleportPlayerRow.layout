@@ -1,0 +1,50 @@
+ButtonWidgetClass {
+ Name "Player"
+ Slot LayoutSlot {
+  Padding 0 0 0 4
+ }
+ components {
+  SCR_ButtonTextComponent {
+   m_bCanBeToggled 0
+   m_bUseTextColorization 0
+  }
+ }
+ style blank
+ {
+  SizeLayoutWidgetClass {
+   Name "SizeLayout"
+   Slot ButtonWidgetSlot {
+    HorizontalAlign 3
+    VerticalAlign 3
+   }
+   AllowHeightOverride 1
+   HeightOverride 42
+   {
+    OverlayWidgetClass {
+     Name "Overlay"
+     Slot AlignableSlot {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     {
+      ImageWidgetClass {
+       Name "Background"
+       Slot OverlayWidgetSlot {
+        HorizontalAlign 3
+        VerticalAlign 3
+       }
+       Color 1 1 1 0.1
+      }
+      TextWidgetClass : "{3132F64DB8B4CB44}UI/layouts/WidgetLibrary/TextWidgets/Text_Body.layout" {
+       Name "Text"
+       Slot OverlayWidgetSlot {
+        HorizontalAlign 3
+        VerticalAlign 1
+        Padding 12 0 12 0
+       }
+      }
+     }
+    }
+   }
+  }
+}

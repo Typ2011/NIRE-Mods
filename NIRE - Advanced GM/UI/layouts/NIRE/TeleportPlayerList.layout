@@ -1,0 +1,32 @@
+SizeLayoutWidgetClass {
+ Name "NIRETeleportContent"
+ Slot LayoutSlot {
+  Padding 0 16 0 0
+ }
+ AllowMaxDesiredHeight 1
+ MaxDesiredHeight 440
+ {
+  ScrollLayoutWidgetClass {
+   Name "ScrollLayout"
+   Slot AlignableSlot {
+    HorizontalAlign 3
+    VerticalAlign 3
+   }
+   Color 0.761 0.392 0.078 1
+   components {
+    SCR_GamepadScrollComponent {
+    }
+   }
+   style Small
+   {
+    VerticalLayoutWidgetClass {
+     Name "PlayerList"
+     Slot AlignableSlot {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+    }
+   }
+  }
+ }
+}

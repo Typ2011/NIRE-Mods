@@ -6,12 +6,8 @@ class RAMI_MedicalMenuUI : MenuBase
 	static const int DIAGNOSE_HEART_TRACE_SAMPLE_COUNT = 360;
 	static const int SALINE_FIRST_INDEX = 6;
 	static const float DIAGNOSE_HEART_TRACE_SAMPLE_INTERVAL = 1.0 / 60;
-	protected static const float LOW_HEART_RATE_BPM = 60;
-	protected static const float HIGH_HEART_RATE_BPM = 100;
 	protected static const float LOW_SYSTOLIC_PRESSURE_MMHG = 90;
 	protected static const float HIGH_SYSTOLIC_PRESSURE_MMHG = 140;
-	protected static const float LOW_DIASTOLIC_PRESSURE_MMHG = 60;
-	protected static const float HIGH_DIASTOLIC_PRESSURE_MMHG = 90;
 	protected static const float COARSE_LOW_PERCENT_THRESHOLD = 33;
 	protected static const float COARSE_HIGH_PERCENT_THRESHOLD = 67;
 	protected static const float SEVERE_BLEEDING_ML_PER_SECOND = 20;
@@ -32,6 +28,8 @@ class RAMI_MedicalMenuUI : MenuBase
 	protected static ref map<SCR_ChimeraCharacter, ref RAMI_BodyZoneState> s_BodyZoneStates = new map<SCR_ChimeraCharacter, ref RAMI_BodyZoneState>();
 
 	protected ref RAMI_MedicalMenuHandler m_Handler;
+	protected ref map<ButtonWidget, string> m_ActionBlockReasons = new map<ButtonWidget, string>();
+	protected string m_LastAdvancedBlockReason;
 	protected Widget m_ContentArea;
 	protected Widget m_PageRoot;
 	protected Widget m_InventoryRoot;
@@ -82,6 +80,9 @@ class RAMI_MedicalMenuUI : MenuBase
 	protected float m_DiagnoseHeartPhase;
 	protected float m_DiagnoseHeartSampleTime;
 	protected TextWidget m_TriageActivityLog;
+	protected TextWidget m_TriageNotesLog;
+	protected EditBoxWidget m_TriageNoteInput;
+	protected TextWidget m_TriageNoteLimitText;
 	protected ButtonWidget m_TriageActivityFocus;
 	protected ref array<ButtonWidget> m_TriageLevelButtons = {};
 	protected ref array<TextWidget> m_TriageLevelTexts = {};
@@ -93,6 +94,7 @@ class RAMI_MedicalMenuUI : MenuBase
 	protected TextWidget m_SelectedRegionText;
 	protected TextWidget m_TreatmentStatus;
 	protected TextWidget m_ForeignInventoryTitle;
+	protected Widget m_ForeignInventoryTitleDivider;
 	protected Widget m_BandageRowForeign;
 	protected Widget m_TourniquetRowForeign;
 	protected Widget m_MedicalKitRow;
@@ -520,6 +522,58 @@ class RAMI_MedicalMenuUI : MenuBase
 		workspace.SetFocusedWidget(GetRootWidget().FindAnyWidget("PageBandages"));
 	}
 
+	static void FitTitleUnderline(Widget scope, string titleName, string lineName, bool centered = true)
+	{
+		if (!scope)
+			return;
+
+		TextWidget title = TextWidget.Cast(scope.FindAnyWidget(titleName));
+		Widget line = scope.FindAnyWidget(lineName);
+		WorkspaceWidget workspace = GetGame().GetWorkspace();
+		if (!title || !line || !workspace)
+			return;
+
+		Widget parent = line.GetParent();
+		if (!parent)
+			return;
+
+		// Measure after the title and its parent have received their final layout size.
+		parent.Update();
+
+		float parentWidth, parentHeight, parentX, parentY;
+		float titleWidth, titleHeight, titleX, titleY;
+		float textWidth, textHeight;
+		parent.GetScreenSize(parentWidth, parentHeight);
+		title.GetScreenSize(titleWidth, titleHeight);
+		title.GetTextSize(textWidth, textHeight);
+		if (parentWidth <= 0 || titleWidth <= 0 || textWidth <= 0)
+			return;
+
+		parent.GetScreenPos(parentX, parentY);
+		title.GetScreenPos(titleX, titleY);
+		float visibleTextWidth = Math.Min(titleWidth, workspace.DPIScale(textWidth));
+		float center = titleX - parentX + visibleTextWidth * 0.5;
+		if (centered)
+			center = titleX - parentX + titleWidth * 0.5;
+		float halfLineWidth = visibleTextWidth * 0.5;
+		vector minAnchor = FrameSlot.GetAnchorMin(line);
+		vector maxAnchor = FrameSlot.GetAnchorMax(line);
+		float left, top, right, bottom;
+		FrameSlot.GetOffsets(line, left, top, right, bottom);
+		FrameSlot.SetAnchorMin(line, (center - halfLineWidth) / parentWidth, minAnchor[1]);
+		FrameSlot.SetAnchorMax(line, (center + halfLineWidth) / parentWidth, maxAnchor[1]);
+		FrameSlot.SetOffsets(line, 0, top, 0, bottom);
+	}
+
+	protected void FitPageTitleUnderlines()
+	{
+		FitTitleUnderline(m_PageRoot, "PageTitle", "PageTitleDivider");
+		FitTitleUnderline(m_PageRoot, "PatientVitalsHeader", "PatientVitalsDivider", false);
+		FitTitleUnderline(m_PageRoot, "PatientMedicationsHeader", "PatientMedicationsDivider", false);
+		FitTitleUnderline(m_PageRoot, "TriageActivityTitle", "TriageActivityDivider", false);
+		FitTitleUnderline(m_PageRoot, "TriageNotesTitle", "TriageNotesDivider", false);
+	}
+
 	protected void DrawMenuBackground()
 	{
 		CanvasWidget background = CanvasWidget.Cast(GetRootWidget().FindAnyWidget("Background"));
@@ -658,6 +712,7 @@ class RAMI_MedicalMenuUI : MenuBase
 		if (m_MenuBackgroundCommands.IsEmpty() || (m_IsPatientWindowOpen && m_PatientWindowBackgroundCommands.IsEmpty()))
 			DrawMenuBackground();
 		UpdateControllerFocus();
+		UpdateActionBlockHint();
 		if (s_Patient == s_ForeignPatient && !IsForeignPatientInRange())
 		{
 			CloseMenu();
@@ -746,7 +801,7 @@ class RAMI_MedicalMenuUI : MenuBase
 		FrameSlot.SetAnchorMin(m_ControllerFocus, (focusedX - parentX) / parentWidth, (focusedY - parentY) / parentHeight);
 		FrameSlot.SetAnchorMax(m_ControllerFocus, (focusedX + focusedWidth - parentX) / parentWidth, (focusedY + focusedHeight - parentY) / parentHeight);
 		FrameSlot.SetOffsets(m_ControllerFocus, 0, 0, 0, 0);
-		if (focused.GetName() == "TriageActivityFocus" || focused.GetName() == "PatientMedicationsFocus")
+		if (focused.GetName() == "TriageActivityFocus" || focused.GetName() == "TriageNotesFocus" || focused.GetName() == "PatientMedicationsFocus")
 			m_ControllerFocus.SetOpacity(0.35);
 		else
 			m_ControllerFocus.SetOpacity(1);
@@ -760,10 +815,17 @@ class RAMI_MedicalMenuUI : MenuBase
 			return;
 
 		inputManager.AddActionListener("RAMI_CloseMedicalMenu", EActionTrigger.UP, CloseMenu);
-		inputManager.AddActionListener("RAMI_ToggleMedicalMenu", EActionTrigger.UP, CloseMenu);
+		inputManager.AddActionListener("RAMI_ToggleMedicalMenu", EActionTrigger.UP, ToggleMenuFromInput);
 		inputManager.AddActionListener("RAMI_PreviousMedicalPage", EActionTrigger.DOWN, ShowPreviousPage);
 		inputManager.AddActionListener("RAMI_NextMedicalPage", EActionTrigger.DOWN, ShowNextPage);
 		inputManager.AddActionListener("MenuDown", EActionTrigger.DOWN, NavigateDownFromPageTab);
+	}
+
+	protected void ToggleMenuFromInput()
+	{
+		// The AMI hotkey is also a printable key in the note editor.
+		if (!m_TriageNoteInput || !m_TriageNoteInput.IsInWriteMode())
+			CloseMenu();
 	}
 
 	protected void ShowPreviousPage()
@@ -853,7 +915,9 @@ class RAMI_MedicalMenuUI : MenuBase
 
 	protected override void OnMenuClose()
 	{
+		m_ActionBlockReasons.Clear();
 		GetGame().GetCallqueue().Remove(UpdatePatientVitals);
+		GetGame().GetCallqueue().Remove(FitPageTitleUnderlines);
 		GetGame().GetCallqueue().Remove(UpdateDiagnoseMonitor);
 		m_IsHeartRateMonitored = false;
 		m_IsBloodPressureMonitored = false;
@@ -885,7 +949,7 @@ class RAMI_MedicalMenuUI : MenuBase
 			return;
 
 		inputManager.RemoveActionListener("RAMI_CloseMedicalMenu", EActionTrigger.UP, CloseMenu);
-		inputManager.RemoveActionListener("RAMI_ToggleMedicalMenu", EActionTrigger.UP, CloseMenu);
+		inputManager.RemoveActionListener("RAMI_ToggleMedicalMenu", EActionTrigger.UP, ToggleMenuFromInput);
 		inputManager.RemoveActionListener("RAMI_PreviousMedicalPage", EActionTrigger.DOWN, ShowPreviousPage);
 		inputManager.RemoveActionListener("RAMI_NextMedicalPage", EActionTrigger.DOWN, ShowNextPage);
 		inputManager.RemoveActionListener("MenuDown", EActionTrigger.DOWN, NavigateDownFromPageTab);
@@ -908,6 +972,8 @@ class RAMI_MedicalMenuUI : MenuBase
 	{
 		m_IsPatientWindowOpen = !m_IsPatientWindowOpen;
 		UpdatePatientList();
+		if (m_IsPatientWindowOpen)
+			FitTitleUnderline(m_PatientWindow, "PatientWindowTitle", "PatientWindowDivider", false);
 	}
 
 	void SelectListedPatient(Widget patientButton)
@@ -949,6 +1015,8 @@ class RAMI_MedicalMenuUI : MenuBase
 			}
 		}
 
+		if (s_Patient != patient && m_TriageNoteInput)
+			ClearPatientNoteInput();
 		s_Patient = patient;
 		HidePatientActions();
 		UpdatePatientSelection();
@@ -1002,7 +1070,24 @@ class RAMI_MedicalMenuUI : MenuBase
 
 		string widgetName = widget.GetName();
 		ButtonWidget button = ButtonWidget.Cast(widget);
-		if (button && (widgetName == "CloseButton" || widgetName == "DiagnoseHeartRateButton" || widgetName == "DiagnoseBloodPressureButton" || widgetName.StartsWith("Advanced") || widgetName.StartsWith("Medication") || widgetName.StartsWith("PatientAction")))
+		if (button && m_ActionBlockReasons.Contains(button))
+			return button;
+		bool treatmentForeign = widgetName.Contains("Foreign");
+		if (widgetName.StartsWith("Bandage"))
+		{
+			if (treatmentForeign)
+				return m_BandageButtonForeign;
+			return m_BandageButton;
+		}
+		if (widgetName.StartsWith("Tourniquet"))
+		{
+			if (treatmentForeign)
+				return m_TourniquetButtonForeign;
+			return m_TourniquetButton;
+		}
+		if (widgetName.StartsWith("MedicalKit"))
+			return m_MedicalKitButton;
+		if (button && (widgetName == "CloseButton" || widgetName == "DiagnoseHeartRateButton" || widgetName == "DiagnoseBloodPressureButton" || widgetName == "DiagnosePinButton" || widgetName == "DiagnoseAlarmButton" || widgetName.StartsWith("Advanced") || widgetName.StartsWith("Medication") || widgetName.StartsWith("PatientAction")))
 			return button;
 
 		bool foreign = widgetName.Contains("Foreign");
@@ -1043,6 +1128,14 @@ class RAMI_MedicalMenuUI : MenuBase
 		Widget root = GetRootWidget();
 		if (root)
 		{
+			if (m_CurrentPageName == "PageDiagnose")
+			{
+				SCR_PlayerController playerController = SCR_PlayerController.Cast(GetGame().GetPlayerController());
+				bool pinned = playerController && playerController.RAMI_IsMonitorPinned(s_Patient);
+				bool alarmEnabled = playerController && playerController.RAMI_IsMonitorAlarmEnabled(s_Patient);
+				ApplyRequestedButtonStyle(ButtonWidget.Cast(root.FindAnyWidget("DiagnosePinButton")), TextWidget.Cast(root.FindAnyWidget("DiagnosePinText")), null, true, pinned);
+				ApplyRequestedButtonStyle(ButtonWidget.Cast(root.FindAnyWidget("DiagnoseAlarmButton")), TextWidget.Cast(root.FindAnyWidget("DiagnoseAlarmText")), null, true, alarmEnabled);
+			}
 			ApplyRequestedButtonStyle(m_AdvancedBackButton, TextWidget.Cast(root.FindAnyWidget("AdvancedBackText")), null, true);
 			ApplyRequestedButtonStyle(m_AdvancedRightSideButton, TextWidget.Cast(root.FindAnyWidget("AdvancedRightSideText")), null, true);
 			ApplyRequestedButtonStyle(m_AdvancedLeftSideButton, TextWidget.Cast(root.FindAnyWidget("AdvancedLeftSideText")), null, true);
@@ -1062,20 +1155,20 @@ class RAMI_MedicalMenuUI : MenuBase
 		ApplyRequestedButtonStyle(m_StopSalineButtonForeign, m_StopSalineLabelForeign, null, true);
 	}
 
-	protected void ApplyRequestedButtonStyle(ButtonWidget button, TextWidget label, TextWidget count, bool baseBold)
+	protected void ApplyRequestedButtonStyle(ButtonWidget button, TextWidget label, TextWidget count, bool baseBold, bool active = false)
 	{
 		if (!button)
 			return;
 
-		bool highlighted = button == m_HoveredRequestedButton && button.IsEnabled();
+		bool highlighted = active || (button == m_HoveredRequestedButton && !m_ActionBlockReasons.Contains(button) && button.IsEnabled());
 		if (button == m_DiagnoseHeartRateButton && m_IsHeartRateMonitored)
 			highlighted = true;
 		if (button == m_DiagnoseBloodPressureButton && m_IsBloodPressureMonitored)
 			highlighted = true;
 
 		if (highlighted)
-			button.SetColor(Color.FromSRGBA(51, 179, 255, 153));
-		else if (button.IsEnabled())
+			button.SetColor(Color.FromSRGBA(255, 0, 0, 153));
+		else if (button.IsEnabled() && !m_ActionBlockReasons.Contains(button))
 			button.SetColor(Color.FromSRGBA(255, 255, 255, 230));
 		else
 			button.SetColor(Color.FromSRGBA(128, 128, 128, 230));
@@ -1089,6 +1182,8 @@ class RAMI_MedicalMenuUI : MenuBase
 		if (!text)
 			return;
 
+		// Button captions must not intercept mouse input intended for their parent button.
+		text.SetFlags(text.GetFlags() | WidgetFlags.IGNORE_CURSOR);
 		text.SetBold(baseBold || highlighted);
 		if (highlighted)
 			text.SetColor(Color.White);
@@ -1109,6 +1204,26 @@ class RAMI_MedicalMenuUI : MenuBase
 			if (m_IsBloodPressureMonitored && m_DiagnoseBloodPressureValue)
 				m_DiagnoseBloodPressureValue.SetText(WidgetManager.Translate("#RAMI-READING"));
 			RequestDiagnoseVitals();
+		}
+	}
+
+	protected void PrioritizePinnedPatients(array<SCR_ChimeraCharacter> patients, SCR_PlayerController playerController)
+	{
+		if (!playerController)
+			return;
+		// Stable ordering keeps equally prioritized patients from jumping around.
+		for (int index = 1; index < patients.Count(); index++)
+		{
+			SCR_ChimeraCharacter patient = patients[index];
+			if (!playerController.RAMI_IsMonitorPinned(patient))
+				continue;
+			int position = index;
+			while (position > 0 && !playerController.RAMI_IsMonitorPinned(patients[position - 1]))
+			{
+				patients[position] = patients[position - 1];
+				position--;
+			}
+			patients[position] = patient;
 		}
 	}
 
@@ -1140,6 +1255,7 @@ class RAMI_MedicalMenuUI : MenuBase
 			}
 		}
 
+		PrioritizePinnedPatients(patients, playerController);
 		bool changed = patients.Count() != m_ListedPatients.Count();
 		for (int index = 0; !changed && index < patients.Count(); index++)
 			changed = patients[index] != m_ListedPatients[index];
@@ -1150,6 +1266,15 @@ class RAMI_MedicalMenuUI : MenuBase
 			return;
 		}
 
+		SCR_ChimeraCharacter actionTarget = m_PatientActionTarget;
+		SCR_ChimeraCharacter focusedPatient;
+		WorkspaceWidget currentWorkspace = GetGame().GetWorkspace();
+		if (currentWorkspace)
+		{
+			int focusedIndex = m_PatientButtons.Find(ButtonWidget.Cast(currentWorkspace.GetFocusedWidget()));
+			if (focusedIndex >= 0 && focusedIndex < m_ListedPatients.Count())
+				focusedPatient = m_ListedPatients[focusedIndex];
+		}
 		ClearPatientList();
 		WorkspaceWidget workspace = GetGame().GetWorkspace();
 		if (!workspace)
@@ -1170,14 +1295,22 @@ class RAMI_MedicalMenuUI : MenuBase
 			}
 			m_PatientButtons.Insert(button);
 			m_ListedPatients.Insert(patients[index]);
-			TextWidget nameText = TextWidget.Cast(button.FindAnyWidget("PatientName"));
-			if (nameText)
-				nameText.SetText(GetPatientName(patients[index]));
 		}
 		if (m_PatientListStatus)
 			m_PatientListStatus.SetVisible(m_PatientButtons.IsEmpty());
+		if (actionTarget && m_ListedPatients.Contains(actionTarget))
+		{
+			m_PatientActionTarget = actionTarget;
+			if (m_PatientActions)
+				m_PatientActions.SetVisible(true);
+			UpdatePatientButtonVisibility();
+			UpdatePatientActionButtons();
+		}
 		UpdatePatientButtonColors();
 		ConfigurePatientListNavigation();
+		int restoredIndex = m_ListedPatients.Find(focusedPatient);
+		if (focusedPatient && restoredIndex >= 0 && restoredIndex < m_PatientButtons.Count())
+			workspace.SetFocusedWidget(m_PatientButtons[restoredIndex]);
 	}
 
 	protected SCR_RemoveCasualtyUserAction FindRemoveCasualtyAction()
@@ -1249,8 +1382,11 @@ class RAMI_MedicalMenuUI : MenuBase
 		SCR_PlayerController playerController = SCR_PlayerController.Cast(GetGame().GetPlayerController());
 		bool canTreat = playerController && m_PatientActionTarget && m_ListedPatients.Contains(m_PatientActionTarget);
 		bool canUnload = playerController && PatientIsUnconscious(m_PatientActionTarget) && FindRemoveCasualtyAction();
-		m_PatientTreatButton.SetEnabled(canTreat);
-		m_PatientUnloadButton.SetEnabled(canUnload);
+		SetActionBlockReason(m_PatientTreatButton, canTreat, "#RAMI-BLOCK_UNAVAILABLE");
+		string unloadReason = "#RAMI-BLOCK_UNAVAILABLE";
+		if (m_PatientActionTarget && !PatientIsUnconscious(m_PatientActionTarget))
+			unloadReason = "#ACE_Medical-FailReason_NotUnconscious";
+		SetActionBlockReason(m_PatientUnloadButton, canUnload, unloadReason);
 		ConfigurePatientListNavigation();
 		UpdateRequestedButtonStyles();
 	}
@@ -1276,6 +1412,8 @@ class RAMI_MedicalMenuUI : MenuBase
 
 	protected void UpdatePatientButtonColors()
 	{
+		IEntity user = SCR_PlayerController.GetLocalControlledEntity();
+		SCR_PlayerController playerController = SCR_PlayerController.Cast(GetGame().GetPlayerController());
 		for (int index = 0; index < m_PatientButtons.Count() && index < m_ListedPatients.Count(); index++)
 		{
 			ButtonWidget button = m_PatientButtons[index];
@@ -1295,14 +1433,24 @@ class RAMI_MedicalMenuUI : MenuBase
 			else if (isUnconscious)
 				button.SetColor(Color.FromSRGBA(128, 128, 128, 230));
 			else if (highlighted)
-				button.SetColor(Color.FromSRGBA(51, 179, 255, 153));
+				button.SetColor(Color.FromSRGBA(255, 0, 0, 153));
 			else
 				button.SetColor(Color.FromSRGBA(255, 255, 255, 230));
 
 			TextWidget nameText = TextWidget.Cast(button.FindAnyWidget("PatientName"));
 			if (nameText)
 			{
-				nameText.SetBold(highlighted || isUnconscious);
+				string label = GetPatientName(m_ListedPatients[index]);
+				if (user)
+				{
+					int meters = Math.Round(vector.Distance(user.GetOrigin(), m_ListedPatients[index].GetOrigin()));
+					label = string.Format("%1 (%2 m)", label, meters);
+				}
+				if (nameText.GetText() != label)
+					nameText.SetText(label);
+
+				bool pinned = playerController && playerController.RAMI_IsMonitorPinned(m_ListedPatients[index]);
+				nameText.SetBold(highlighted || isUnconscious || pinned);
 				if (highlighted || isUnconscious)
 					nameText.SetColor(Color.White);
 				else if (isDead)
@@ -1419,6 +1567,7 @@ class RAMI_MedicalMenuUI : MenuBase
 		m_InventoryRoot = null;
 		if (m_PageRoot)
 			m_PageRoot.RemoveFromHierarchy();
+		m_ActionBlockReasons.Clear();
 
 		m_PatientVitals = null;
 		m_PatientVitalValues = null;
@@ -1435,12 +1584,16 @@ class RAMI_MedicalMenuUI : MenuBase
 		m_DiagnoseHeartRateGraph = null;
 		m_DiagnoseBloodPressureGraph = null;
 		m_TriageActivityLog = null;
+		m_TriageNotesLog = null;
+		m_TriageNoteInput = null;
+		m_TriageNoteLimitText = null;
 		m_TriageActivityFocus = null;
 		m_TriageLevelButtons.Clear();
 		m_TriageLevelTexts.Clear();
 		m_SelectedRegionText = null;
 		m_TreatmentStatus = null;
 		m_ForeignInventoryTitle = null;
+		m_ForeignInventoryTitleDivider = null;
 		m_BandageRowForeign = null;
 		m_TourniquetRowForeign = null;
 		m_MedicalKitRow = null;
@@ -1573,6 +1726,8 @@ class RAMI_MedicalMenuUI : MenuBase
 		BindPageWidgets();
 		ConfigureControllerNavigation(pageName);
 		GetGame().GetCallqueue().CallLater(ConfigureControllerNavigation, 1, false, pageName);
+		GetGame().GetCallqueue().Remove(FitPageTitleUnderlines);
+		GetGame().GetCallqueue().CallLater(FitPageTitleUnderlines, 1, false);
 		ApplyButtonTextColors();
 		UpdateRequestedButtonStyles();
 		UpdatePatientVitals();
@@ -1655,7 +1810,16 @@ class RAMI_MedicalMenuUI : MenuBase
 				SetControllerNavigationRow(triageButtons, "PageTriage", "TriageActivityFocus");
 				SetControllerNavigation("TriageActivityFocus", WidgetNavigationDirection.UP, "TriageLevelNone");
 				SetControllerNavigation("TriageActivityFocus", WidgetNavigationDirection.LEFT, string.Empty);
-				SetControllerNavigation("TriageActivityFocus", WidgetNavigationDirection.RIGHT, string.Empty);
+				SetControllerNavigation("TriageActivityFocus", WidgetNavigationDirection.RIGHT, "TriageNotesFocus");
+				SetControllerNavigation("TriageNotesFocus", WidgetNavigationDirection.LEFT, "TriageActivityFocus");
+				SetControllerNavigation("TriageNotesFocus", WidgetNavigationDirection.UP, "TriageLevelExpectant");
+				SetControllerNavigation("TriageNotesFocus", WidgetNavigationDirection.DOWN, "TriageNoteInput");
+				SetControllerNavigation("TriageNoteInput", WidgetNavigationDirection.UP, "TriageNotesFocus");
+				SetControllerNavigation("TriageNoteInput", WidgetNavigationDirection.RIGHT, "TriageNoteAdd");
+				SetControllerNavigation("TriageNoteInput", WidgetNavigationDirection.DOWN, "CloseButton");
+				SetControllerNavigation("TriageNoteAdd", WidgetNavigationDirection.LEFT, "TriageNoteInput");
+				SetControllerNavigation("TriageNoteAdd", WidgetNavigationDirection.UP, "TriageNotesFocus");
+				SetControllerNavigation("TriageNoteAdd", WidgetNavigationDirection.DOWN, "CloseButton");
 				SetControllerNavigation("TriageActivityFocus", WidgetNavigationDirection.DOWN, "CloseButton");
 				SetControllerNavigation("CloseButton", WidgetNavigationDirection.UP, "TriageActivityFocus");
 				break;
@@ -1663,8 +1827,10 @@ class RAMI_MedicalMenuUI : MenuBase
 			case "PageDiagnose":
 			{
 				array<string> diagnoseButtons = {"DiagnoseHeartRateButton", "DiagnoseBloodPressureButton"};
-				SetControllerNavigationRow(diagnoseButtons, "PageDiagnose", "CloseButton");
-				SetControllerNavigation("CloseButton", WidgetNavigationDirection.UP, "DiagnoseBloodPressureButton");
+				SetControllerNavigationRow(diagnoseButtons, "PageDiagnose", "DiagnosePinButton");
+				array<string> pinnedButtons = {"DiagnosePinButton", "DiagnoseAlarmButton"};
+				SetControllerNavigationRow(pinnedButtons, "DiagnoseHeartRateButton", "CloseButton");
+				SetControllerNavigation("CloseButton", WidgetNavigationDirection.UP, "DiagnosePinButton");
 				break;
 			}
 			case "PageBandages":
@@ -1856,6 +2022,18 @@ class RAMI_MedicalMenuUI : MenuBase
 		m_DiagnoseHeartRateGraph = CanvasWidget.Cast(m_PageRoot.FindAnyWidget("DiagnoseHeartRateGraph"));
 		m_DiagnoseBloodPressureGraph = CanvasWidget.Cast(m_PageRoot.FindAnyWidget("DiagnoseBloodPressureGraph"));
 		m_TriageActivityLog = TextWidget.Cast(m_PageRoot.FindAnyWidget("TriageActivityLog"));
+		m_TriageNotesLog = TextWidget.Cast(m_PageRoot.FindAnyWidget("TriageNotesLog"));
+		m_TriageNoteInput = EditBoxWidget.Cast(m_PageRoot.FindAnyWidget("TriageNoteInput"));
+		if (m_TriageNoteInput)
+		{
+			m_TriageNoteInput.SetVirtualKeyboardTitle(WidgetManager.Translate("#RAMI-PATIENT_NOTES"));
+			m_TriageNoteInput.AddHandler(m_Handler);
+		}
+		m_TriageNoteLimitText = TextWidget.Cast(m_PageRoot.FindAnyWidget("TriageNoteLimit"));
+		UpdatePatientNoteCount(m_TriageNoteInput);
+		ButtonWidget addNote = ButtonWidget.Cast(m_PageRoot.FindAnyWidget("TriageNoteAdd"));
+		if (addNote)
+			addNote.AddHandler(m_Handler);
 		m_TriageActivityFocus = ButtonWidget.Cast(m_PageRoot.FindAnyWidget("TriageActivityFocus"));
 		if (m_TriageActivityFocus)
 			m_TriageActivityFocus.SetFlags(m_TriageActivityFocus.GetFlags() | WidgetFlags.IGNORE_CURSOR);
@@ -1885,9 +2063,18 @@ class RAMI_MedicalMenuUI : MenuBase
 			m_DiagnoseHeartRateButton.AddHandler(m_Handler);
 		if (m_DiagnoseBloodPressureButton)
 			m_DiagnoseBloodPressureButton.AddHandler(m_Handler);
+		ButtonWidget pinButton = ButtonWidget.Cast(m_PageRoot.FindAnyWidget("DiagnosePinButton"));
+		ButtonWidget alarmButton = ButtonWidget.Cast(m_PageRoot.FindAnyWidget("DiagnoseAlarmButton"));
+		if (pinButton)
+			pinButton.AddHandler(m_Handler);
+		if (alarmButton)
+			alarmButton.AddHandler(m_Handler);
+		if (m_CurrentPageName == "PageDiagnose" && (!m_DiagnoseHeartRateButton || !m_DiagnoseBloodPressureButton))
+			Print("RAMI: Diagnose monitor button binding failed", LogLevel.ERROR);
 		m_SelectedRegionText = TextWidget.Cast(m_PageRoot.FindAnyWidget("SelectedRegion"));
 		m_TreatmentStatus = TextWidget.Cast(m_PageRoot.FindAnyWidget("TreatmentStatus"));
 		m_ForeignInventoryTitle = TextWidget.Cast(inventoryWidgets.FindAnyWidget("ForeigninventoryTitle"));
+		m_ForeignInventoryTitleDivider = inventoryWidgets.FindAnyWidget("ForeignInventoryTitleDivider");
 		m_BandageRowForeign = inventoryWidgets.FindAnyWidget("BandageRowForeign");
 		m_TourniquetRowForeign = inventoryWidgets.FindAnyWidget("TourniquetRowForeign");
 		m_MedicalKitRow = inventoryWidgets.FindAnyWidget("MedicalKitRow");
@@ -2136,6 +2323,39 @@ class RAMI_MedicalMenuUI : MenuBase
 			playerController.RAMI_SetPatientTriage(damageManager, triageLevel);
 	}
 
+	void UpdatePatientNoteCount(Widget input)
+	{
+		if (!m_TriageNoteInput || input != m_TriageNoteInput || !m_TriageNoteLimitText)
+			return;
+
+		int length = m_TriageNoteInput.GetText().Length();
+		m_TriageNoteLimitText.SetText(WidgetManager.Translate("#RAMI-NOTE_CHARACTER_LIMIT", length.ToString(), ACE_Medical_MedicationComponent.RAMI_NOTE_LENGTH.ToString()));
+	}
+
+	protected void ClearPatientNoteInput()
+	{
+		m_TriageNoteInput.SetText(string.Empty);
+		UpdatePatientNoteCount(m_TriageNoteInput);
+	}
+
+	void AddPatientNote()
+	{
+		if (!m_TriageNoteInput || !s_Patient)
+			return;
+
+		string note = m_TriageNoteInput.GetText().Trim();
+		if (note.IsEmpty() || note.Length() > ACE_Medical_MedicationComponent.RAMI_NOTE_LENGTH)
+			return;
+
+		SCR_CharacterDamageManagerComponent damageManager = SCR_CharacterDamageManagerComponent.Cast(s_Patient.GetDamageManager());
+		SCR_PlayerController playerController = SCR_PlayerController.Cast(GetGame().GetPlayerController());
+		if (!damageManager || !playerController || !playerController.RAMI_IsTreatmentTargetInRange(s_Patient))
+			return;
+
+		playerController.RAMI_AddPatientNote(damageManager, note);
+		ClearPatientNoteInput();
+	}
+
 	protected void UpdateTriagePage()
 	{
 		if (!m_TriageActivityLog || !s_Patient)
@@ -2150,12 +2370,17 @@ class RAMI_MedicalMenuUI : MenuBase
 		RAMI_ETriageLevel triageLevel;
 		array<int> times = {};
 		array<string> messages = {};
-		if (!playerController.RAMI_GetTriage(damageManager, triageLevel, times, messages))
+		string notes;
+		if (!playerController.RAMI_GetTriage(damageManager, triageLevel, times, messages, notes))
 		{
+			if (m_TriageNotesLog)
+				m_TriageNotesLog.SetText(string.Empty);
 			m_TriageActivityLog.SetText(WidgetManager.Translate("#RAMI-READING_ACTIVITY"));
 			return;
 		}
 
+		if (m_TriageNotesLog && m_TriageNotesLog.GetText() != notes)
+			m_TriageNotesLog.SetText(notes);
 		UpdateTriageButtonSelection(triageLevel);
 		if (messages.IsEmpty())
 		{
@@ -2257,8 +2482,55 @@ class RAMI_MedicalMenuUI : MenuBase
 		return value.ToString();
 	}
 
+	void TogglePinnedMonitor()
+	{
+		SCR_PlayerController playerController = SCR_PlayerController.Cast(GetGame().GetPlayerController());
+		if (playerController)
+			playerController.RAMI_TogglePinnedMonitor(s_Patient, GetPatientName(s_Patient));
+		UpdatePinnedMonitorButtons();
+	}
+
+	void TogglePinnedMonitorAlarm()
+	{
+		SCR_PlayerController playerController = SCR_PlayerController.Cast(GetGame().GetPlayerController());
+		if (playerController)
+			playerController.RAMI_ToggleMonitorAlarm(s_Patient);
+		UpdatePinnedMonitorButtons();
+	}
+
+	protected void UpdatePinnedMonitorButtons()
+	{
+		if (!m_PageRoot || m_CurrentPageName != "PageDiagnose")
+			return;
+		SCR_PlayerController playerController = SCR_PlayerController.Cast(GetGame().GetPlayerController());
+		bool pinned = playerController && playerController.RAMI_IsMonitorPinned(s_Patient);
+		ButtonWidget pinButton = ButtonWidget.Cast(m_PageRoot.FindAnyWidget("DiagnosePinButton"));
+		TextWidget pinText = TextWidget.Cast(m_PageRoot.FindAnyWidget("DiagnosePinText"));
+		ButtonWidget alarmButton = ButtonWidget.Cast(m_PageRoot.FindAnyWidget("DiagnoseAlarmButton"));
+		TextWidget alarmText = TextWidget.Cast(m_PageRoot.FindAnyWidget("DiagnoseAlarmText"));
+		string pinKey = "#RAMI-PIN_MONITOR";
+		if (pinned)
+			pinKey = "#RAMI-UNPIN_MONITOR";
+		string pinReason = "#RAMI-BLOCK_MONITOR_LIMIT";
+		if (!s_Patient)
+			pinReason = "#RAMI-NO_ACE_PATIENT";
+		else if (!RAMI_PinnedPatientMonitor.CanMonitor(s_Patient))
+			pinReason = "#RAMI-BLOCK_MONITOR_RANGE";
+		SetActionBlockReason(pinButton, pinned || (playerController && playerController.RAMI_CanPinMonitor(s_Patient)), pinReason);
+		if (pinText)
+			pinText.SetText(WidgetManager.Translate(pinKey));
+		SetActionBlockReason(alarmButton, pinned, "#RAMI-BLOCK_PIN_REQUIRED");
+		string alarmKey = "#RAMI-MONITOR_ALARM_OFF";
+		if (playerController && playerController.RAMI_IsMonitorAlarmEnabled(s_Patient))
+			alarmKey = "#RAMI-MONITOR_ALARM_ON";
+		if (alarmText)
+			alarmText.SetText(WidgetManager.Translate(alarmKey));
+		UpdateRequestedButtonStyles();
+	}
+
 	void ToggleDiagnoseMonitor(string widgetName)
 	{
+		Print(string.Format("RAMI: ToggleDiagnoseMonitor %1", widgetName), LogLevel.NORMAL);
 		if (widgetName == "DiagnoseHeartRateButton")
 			m_IsHeartRateMonitored = !m_IsHeartRateMonitored;
 		else if (widgetName == "DiagnoseBloodPressureButton")
@@ -2302,6 +2574,7 @@ class RAMI_MedicalMenuUI : MenuBase
 
 	protected void UpdateDiagnoseButtonText()
 	{
+		UpdatePinnedMonitorButtons();
 		if (m_DiagnoseHeartRateText)
 		{
 			if (m_IsHeartRateMonitored)
@@ -2341,9 +2614,8 @@ class RAMI_MedicalMenuUI : MenuBase
 		if (!m_IsHeartRateMonitored && !m_IsBloodPressureMonitored)
 			return;
 
-		bool hasMedicalKit = HasMedicalKit();
-		UpdateDiagnoseGraphVisibility(hasMedicalKit);
-
+		bool exactVitals = HasMedicalKit();
+		UpdateDiagnoseGraphVisibility(exactVitals);
 		if (!s_Patient)
 		{
 			if (m_IsHeartRateMonitored && m_DiagnoseHeartRateValue)
@@ -2368,32 +2640,20 @@ class RAMI_MedicalMenuUI : MenuBase
 			m_DiagnoseHeartRateTarget = vitals.GetHeartRate();
 			if (m_DiagnoseHeartRate <= 0)
 				m_DiagnoseHeartRate = m_DiagnoseHeartRateTarget;
-			if (m_DiagnoseHeartRateTarget <= 0)
-				m_DiagnoseHeartRateValue.SetText(WidgetManager.Translate("#RAMI-NONE"));
-			else if (hasMedicalKit)
+			if (exactVitals && m_DiagnoseHeartRateTarget > 0)
 				m_DiagnoseHeartRateValue.SetText(string.Format("%1 BPM", Math.Round(m_DiagnoseHeartRateTarget)));
 			else
-				m_DiagnoseHeartRateValue.SetText(GetCoarseLevel(m_DiagnoseHeartRateTarget, LOW_HEART_RATE_BPM, HIGH_HEART_RATE_BPM));
+				m_DiagnoseHeartRateValue.SetText(GetCoarseHeartRate(m_DiagnoseHeartRateTarget));
 		}
 		if (m_IsBloodPressureMonitored && m_DiagnoseBloodPressureValue)
 		{
 			Tuple2<float, float> pressures = vitals.GetBloodPressures();
 			float systolicPressure = pressures.param2 * ACE_PhysicalConstants.KPA2MMHG;
 			float diastolicPressure = pressures.param1 * ACE_PhysicalConstants.KPA2MMHG;
-			if (hasMedicalKit)
-			{
-				m_DiagnoseBloodPressureValue.SetText(string.Format(
-					"%1 / %2 mmHg",
-					Math.Round(systolicPressure),
-					Math.Round(diastolicPressure)
-				));
-			}
-			else if (systolicPressure < LOW_SYSTOLIC_PRESSURE_MMHG || diastolicPressure < LOW_DIASTOLIC_PRESSURE_MMHG)
-				m_DiagnoseBloodPressureValue.SetText(WidgetManager.Translate("#RAMI-LOW"));
-			else if (systolicPressure > HIGH_SYSTOLIC_PRESSURE_MMHG || diastolicPressure > HIGH_DIASTOLIC_PRESSURE_MMHG)
-				m_DiagnoseBloodPressureValue.SetText(WidgetManager.Translate("#RAMI-HIGH"));
+			if (exactVitals)
+				m_DiagnoseBloodPressureValue.SetText(string.Format("%1 / %2 mmHg", Math.Round(systolicPressure), Math.Round(diastolicPressure)));
 			else
-				m_DiagnoseBloodPressureValue.SetText(WidgetManager.Translate("#RAMI-MODERATE"));
+				m_DiagnoseBloodPressureValue.SetText(GetCoarseBloodPressure(systolicPressure, diastolicPressure));
 			if (m_DiagnoseSystolicHistory.Count() >= DIAGNOSE_BLOOD_PRESSURE_HISTORY_COUNT)
 			{
 				m_DiagnoseSystolicHistory.Clear();
@@ -2411,35 +2671,23 @@ class RAMI_MedicalMenuUI : MenuBase
 	protected void RestoreDiagnosePage()
 	{
 		UpdateDiagnoseButtonText();
-		bool hasMedicalKit = HasMedicalKit();
-		UpdateDiagnoseGraphVisibility(hasMedicalKit);
+		bool exactVitals = HasMedicalKit();
+		UpdateDiagnoseGraphVisibility(exactVitals);
 		if (m_IsHeartRateMonitored && m_DiagnoseHeartRateValue)
 		{
-			if (m_DiagnoseHeartRateTarget <= 0)
-				m_DiagnoseHeartRateValue.SetText(WidgetManager.Translate("#RAMI-NONE"));
-			else if (hasMedicalKit)
+			if (exactVitals && m_DiagnoseHeartRateTarget > 0)
 				m_DiagnoseHeartRateValue.SetText(string.Format("%1 BPM", Math.Round(m_DiagnoseHeartRateTarget)));
 			else
-				m_DiagnoseHeartRateValue.SetText(GetCoarseLevel(m_DiagnoseHeartRateTarget, LOW_HEART_RATE_BPM, HIGH_HEART_RATE_BPM));
+				m_DiagnoseHeartRateValue.SetText(GetCoarseHeartRate(m_DiagnoseHeartRateTarget));
 		}
 
 		if (m_IsBloodPressureMonitored && m_DiagnoseBloodPressureValue && !m_DiagnoseSystolicHistory.IsEmpty())
 		{
 			int lastSample = m_DiagnoseSystolicHistory.Count() - 1;
-			if (hasMedicalKit)
-			{
-				m_DiagnoseBloodPressureValue.SetText(string.Format(
-					"%1 / %2 mmHg",
-					Math.Round(m_DiagnoseSystolicHistory[lastSample]),
-					Math.Round(m_DiagnoseDiastolicHistory[lastSample])
-				));
-			}
-			else if (m_DiagnoseSystolicHistory[lastSample] < LOW_SYSTOLIC_PRESSURE_MMHG || m_DiagnoseDiastolicHistory[lastSample] < LOW_DIASTOLIC_PRESSURE_MMHG)
-				m_DiagnoseBloodPressureValue.SetText(WidgetManager.Translate("#RAMI-LOW"));
-			else if (m_DiagnoseSystolicHistory[lastSample] > HIGH_SYSTOLIC_PRESSURE_MMHG || m_DiagnoseDiastolicHistory[lastSample] > HIGH_DIASTOLIC_PRESSURE_MMHG)
-				m_DiagnoseBloodPressureValue.SetText(WidgetManager.Translate("#RAMI-HIGH"));
+			if (exactVitals)
+				m_DiagnoseBloodPressureValue.SetText(string.Format("%1 / %2 mmHg", Math.Round(m_DiagnoseSystolicHistory[lastSample]), Math.Round(m_DiagnoseDiastolicHistory[lastSample])));
 			else
-				m_DiagnoseBloodPressureValue.SetText(WidgetManager.Translate("#RAMI-MODERATE"));
+				m_DiagnoseBloodPressureValue.SetText(GetCoarseBloodPressure(m_DiagnoseSystolicHistory[lastSample], m_DiagnoseDiastolicHistory[lastSample]));
 		}
 
 		if (m_DiagnoseHeartRateGraph && !m_DiagnoseHeartTrace.IsEmpty())
@@ -2599,9 +2847,9 @@ class RAMI_MedicalMenuUI : MenuBase
 		axes.m_iColor = 0xFF808080;
 		middleGridLine.m_iColor = 0x40808080;
 		systolicLine.m_iColor = 0xFFFFA040;
-		diastolicLine.m_iColor = 0xFF40C0FF;
+		diastolicLine.m_iColor = 0xFFFF0000;
 		systolicDot.m_iColor = 0xFFFFA040;
-		diastolicDot.m_iColor = 0xFF40C0FF;
+		diastolicDot.m_iColor = 0xFFFF0000;
 		axes.m_fWidth = 1;
 		middleGridLine.m_fWidth = 1;
 		systolicLine.m_fWidth = 2;
@@ -2649,7 +2897,7 @@ class RAMI_MedicalMenuUI : MenuBase
 		m_DiagnoseBloodPressureGraph.SetDrawCommands(m_DiagnoseBloodPressureGraphCommands);
 	}
 
-	protected void GetTreatmentInventoryItems(out array<IEntity> items)
+	protected static void GetTreatmentInventoryItems(out array<IEntity> items)
 	{
 		SCR_ChimeraCharacter inventoryOwner = SCR_ChimeraCharacter.Cast(SCR_PlayerController.GetLocalControlledEntity());
 		if (!inventoryOwner)
@@ -2701,13 +2949,47 @@ class RAMI_MedicalMenuUI : MenuBase
 		return medicalKit;
 	}
 
-	protected bool HasMedicalKit()
+	// Exact vitals unlock: a carried medical kit, or vanilla medic qualification (MEDIC group role, also granted by NIRE Advanced GM, or the ROLE_MEDIC label).
+	static bool HasMedicalKit()
 	{
-		int count;
-		return FindMedicalKit(count) != null;
+		SCR_ChimeraCharacter localCharacter = SCR_ChimeraCharacter.Cast(SCR_PlayerController.GetLocalControlledEntity());
+		array<SCR_EGroupRole> medicRoles = {SCR_EGroupRole.MEDIC};
+		array<EEditableEntityLabel> medicLabels = {EEditableEntityLabel.ROLE_MEDIC};
+		if (localCharacter && (localCharacter.HasRole(medicRoles) || localCharacter.HasLabel(medicLabels)))
+			return true;
+
+		array<IEntity> items = {};
+		GetTreatmentInventoryItems(items);
+		foreach (IEntity item : items)
+		{
+			if (!item)
+				continue;
+
+			// ACE kits are inventory containers; they need not provide the legacy healing action.
+			if (item.FindComponent(ACE_Medical_MedicalKitInventoryStorageComponent) || item.FindComponent(SCR_HealSupportStationComponent))
+				return true;
+		}
+
+		return false;
 	}
 
-	protected string GetCoarseLevel(float value, float lowThreshold, float highThreshold)
+	static string GetCoarseHeartRate(float heartRate)
+	{
+		if (heartRate <= 0)
+			return WidgetManager.Translate("#RAMI-NONE");
+		return GetCoarseLevel(heartRate, 60, 100);
+	}
+
+	static string GetCoarseBloodPressure(float systolicPressure, float diastolicPressure)
+	{
+		if (systolicPressure < 90 || diastolicPressure < 60)
+			return WidgetManager.Translate("#RAMI-LOW");
+		if (systolicPressure > 140 || diastolicPressure > 90)
+			return WidgetManager.Translate("#RAMI-HIGH");
+		return WidgetManager.Translate("#RAMI-MODERATE");
+	}
+
+	protected static string GetCoarseLevel(float value, float lowThreshold, float highThreshold)
 	{
 		if (value < lowThreshold)
 			return WidgetManager.Translate("#RAMI-LOW");
@@ -2961,6 +3243,8 @@ class RAMI_MedicalMenuUI : MenuBase
 			return;
 		}
 
+		if (s_Patient != m_PendingTreatmentPatient && m_TriageNoteInput)
+			ClearPatientNoteInput();
 		s_Patient = m_PendingTreatmentPatient;
 		m_SelectedRegion = m_PendingTreatmentRegion;
 		StartTreatmentWithItem(item);
@@ -3240,6 +3524,135 @@ class RAMI_MedicalMenuUI : MenuBase
 		UpdateTreatmentItemNavigation();
 	}
 
+	protected void SetActionBlockReason(ButtonWidget button, bool available, string reason)
+	{
+		if (!button)
+			return;
+		// Keep blocked controls focusable for explanations; the shared click handler consumes them.
+		button.SetEnabled(true);
+		if (available)
+			m_ActionBlockReasons.Remove(button);
+		else
+		{
+			if (reason.IsEmpty())
+				reason = "#RAMI-BLOCK_UNAVAILABLE";
+			m_ActionBlockReasons.Set(button, reason);
+		}
+	}
+
+	bool ShowActionBlockReason(Widget widget)
+	{
+		ButtonWidget button = GetRequestedButton(widget);
+		if (!button || !m_ActionBlockReasons.Contains(button))
+			return false;
+		m_HoveredRequestedButton = button;
+		UpdateActionBlockHint();
+		return true;
+	}
+
+	protected void UpdateActionBlockHint()
+	{
+		Widget root = GetRootWidget();
+		if (!root)
+			return;
+		TextWidget hint = TextWidget.Cast(root.FindAnyWidget("ActionBlockHint"));
+		if (!hint)
+			return;
+		ButtonWidget button = m_HoveredRequestedButton;
+		InputManager inputManager = GetGame().GetInputManager();
+		WorkspaceWidget workspace = GetGame().GetWorkspace();
+		if (inputManager && workspace && inputManager.GetLastUsedInputDevice() == EInputDeviceType.GAMEPAD)
+			button = GetRequestedButton(workspace.GetFocusedWidget());
+		string reason;
+		if (button && button.IsVisibleInHierarchy())
+			m_ActionBlockReasons.Find(button, reason);
+		hint.SetVisible(!reason.IsEmpty());
+		if (!reason.IsEmpty())
+			hint.SetText(RAMI_Localization.TranslateTokens(reason));
+	}
+
+	protected string GetTreatmentBlockReason(ButtonWidget button, TextWidget count)
+	{
+		if (!s_Patient)
+			return "#RAMI-NO_ACE_PATIENT";
+		SCR_ChimeraCharacter user = SCR_ChimeraCharacter.Cast(SCR_PlayerController.GetLocalControlledEntity());
+		if (!user)
+			return "#RAMI-BLOCK_USER_UNABLE";
+		CharacterControllerComponent controller = user.GetCharacterController();
+		if (!controller || controller.GetLifeState() != ECharacterLifeState.ALIVE)
+			return "#RAMI-BLOCK_USER_UNABLE";
+		if (!CanTreatPatient())
+			return "#RAMI-DECEASED";
+		SCR_PlayerController playerController = SCR_PlayerController.Cast(GetGame().GetPlayerController());
+		if (!playerController || !playerController.RAMI_IsTreatmentTargetInRange(s_Patient))
+			return "#RAMI-BLOCK_RANGE";
+		if ((button == m_BandageButton || button == m_BandageButtonForeign) && !IsSelectedRegionBleeding())
+			return "#RAMI-BLOCK_NO_BLEEDING";
+
+		bool foreign = button && button.GetName().Contains("Foreign");
+		int treatmentType;
+		if (button == m_BandageButton || button == m_BandageButtonForeign)
+			treatmentType = 1;
+		else if (button == m_TourniquetButton || button == m_TourniquetButtonForeign)
+		{
+			if (IsSelectedRegionTourniquetted())
+				return "#RAMI-TOURNIQUET_STORAGE_UNAVAILABLE";
+			treatmentType = 4;
+		}
+		else
+		{
+			for (int index = 0; index < m_MedicationTypes.Count() && index < m_MedicationButtons.Count() && index < m_MedicationButtonsForeign.Count(); index++)
+			{
+				if (button == m_MedicationButtons[index] || button == m_MedicationButtonsForeign[index])
+					treatmentType = m_MedicationTypes[index];
+			}
+		}
+		if (treatmentType > 0 && !SCR_PlayerController.RAMI_CanApplyMedicationToRegion(s_Patient, treatmentType, m_SelectedRegion))
+			return "#RAMI-BLOCK_REGION";
+		if (foreign && treatmentType > 0)
+		{
+			int foreignCount;
+			bool canApply;
+			SCR_CharacterDamageManagerComponent damageManager = SCR_CharacterDamageManagerComponent.Cast(s_Patient.GetDamageManager());
+			if (treatmentType >= RAMI_ETreatmentType.EPINEPHRINE && !playerController.RAMI_GetMedicationInventory(damageManager, m_SelectedRegion, treatmentType, foreignCount, canApply))
+				return "#RAMI-LOADING";
+			if (treatmentType == 1 || treatmentType == 4)
+			{
+				int bandageCount, tourniquetCount;
+				bool canBandage, canTourniquet;
+				ResourceName bandagePrefab, tourniquetPrefab;
+				if (!GetForeignTreatmentInventory(bandageCount, tourniquetCount, canBandage, canTourniquet, bandagePrefab, tourniquetPrefab))
+					return "#RAMI-LOADING";
+			}
+		}
+		if (count && count.GetText().ToInt() <= 0)
+			return "#RAMI-BLOCK_MISSING_ITEM";
+		if (!foreign && treatmentType > 0)
+		{
+			array<IEntity> items = {};
+			GetTreatmentInventoryItems(items);
+			foreach (IEntity item : items)
+			{
+				if (!SCR_PlayerController.RAMI_ItemMatchesTreatment(item, treatmentType))
+					continue;
+				SCR_ConsumableItemComponent consumable;
+				SCR_ConsumableEffectHealthItems effect = GetTreatmentEffect(item, consumable);
+				int failReason;
+				if (!effect || effect.CanApplyEffectToHZ(s_Patient, user, m_SelectedRegion, failReason))
+					continue;
+				switch (failReason)
+				{
+					case SCR_EConsumableFailReason.ALREADY_APPLIED: return "#RAMI-BLOCK_ALREADY_APPLIED";
+					case SCR_EConsumableFailReason.UNDAMAGED: return "#RAMI-BLOCK_NO_INJURY";
+					case SCR_EConsumableFailReason.IS_BLEEDING: return "#AR-Inventory_Bleeding";
+					case SCR_EConsumableFailReason.ACE_MEDICAL_NOT_INCAPACITATED: return "#ACE_Medical-FailReason_NotUnconscious";
+					case SCR_EConsumableFailReason.ACE_MEDICAL_TOO_DAMAGED: return "#ACE_Medical-FailReason_TooInjured";
+				}
+			}
+		}
+		return "#RAMI-BLOCK_UNAVAILABLE";
+	}
+
 	protected void SetTreatmentButtonState(
 		ButtonWidget button,
 		Widget content,
@@ -3249,8 +3662,10 @@ class RAMI_MedicalMenuUI : MenuBase
 		bool enabled
 	)
 	{
-		if (button)
-			button.SetEnabled(enabled);
+		string reason;
+		if (!enabled)
+			reason = GetTreatmentBlockReason(button, count);
+		SetActionBlockReason(button, enabled, reason);
 		if (content)
 			content.SetEnabled(true);
 
@@ -3454,7 +3869,7 @@ class RAMI_MedicalMenuUI : MenuBase
 		{
 			if (widgetName == "MedicationSalineToggle" + suffix)
 			{
-				if (!m_SalineToggleButton || !m_SalineToggleButton.IsEnabled())
+				if (!m_SalineToggleButton || !m_SalineToggleButton.IsEnabled() || m_ActionBlockReasons.Contains(m_SalineToggleButton))
 					return true;
 				m_IsSelfSalineMenuOpen = !m_IsSelfSalineMenuOpen;
 				UpdateMedicationItems();
@@ -3465,7 +3880,7 @@ class RAMI_MedicalMenuUI : MenuBase
 		{
 			if (widgetName == "MedicationSalineToggle" + suffix + "Foreign")
 			{
-				if (!m_SalineToggleButtonForeign || !m_SalineToggleButtonForeign.IsEnabled())
+				if (!m_SalineToggleButtonForeign || !m_SalineToggleButtonForeign.IsEnabled() || m_ActionBlockReasons.Contains(m_SalineToggleButtonForeign))
 					return true;
 				m_IsForeignSalineMenuOpen = !m_IsForeignSalineMenuOpen;
 				UpdateMedicationItems();
@@ -3514,7 +3929,7 @@ class RAMI_MedicalMenuUI : MenuBase
 		SCR_CharacterDamageManagerComponent damageManager;
 		if (s_Patient)
 			damageManager = SCR_CharacterDamageManagerComponent.Cast(s_Patient.GetDamageManager());
-		if (!button || !button.IsEnabled() || !playerController || !damageManager)
+		if (!button || !button.IsEnabled() || m_ActionBlockReasons.Contains(button) || !playerController || !damageManager)
 			return;
 
 		if (playerController.RAMI_RequestStopSaline(damageManager) && m_TreatmentStatus)
@@ -3777,27 +4192,41 @@ class RAMI_MedicalMenuUI : MenuBase
 
 	protected bool CanUseAdvancedAction(string widgetName)
 	{
+		m_LastAdvancedBlockReason = "#RAMI-BLOCK_UNAVAILABLE";
 		SCR_ChimeraCharacter user = SCR_ChimeraCharacter.Cast(SCR_PlayerController.GetLocalControlledEntity());
 		if (!user)
 			return false;
 		CharacterControllerComponent controller = user.GetCharacterController();
 		if (!controller || controller.GetLifeState() != ECharacterLifeState.ALIVE)
+		{
+			m_LastAdvancedBlockReason = "#RAMI-BLOCK_USER_UNABLE";
 			return false;
+		}
 		if ((widgetName == "AdvancedCarryButton" || widgetName == "AdvancedDragButton") && FindCarriedPatient())
 			return true;
 		if (widgetName == "AdvancedCPRButton" && ACE_Medical_CPRHelperCompartment.Cast(ACE_AnimationTools.GetHelperCompartment(user)))
 			return true;
 
 		BaseUserAction action = FindAdvancedAction(widgetName);
-		if (!action || action.WasDisabledByServer())
+		if (!action)
 			return false;
+		if (action.WasDisabledByServer())
+		{
+			m_LastAdvancedBlockReason = "#RAMI-BLOCK_SERVER";
+			return false;
+		}
 
 		// Standalone menus have no active world-action context; retain ACE's script checks.
 		ScriptedUserAction scriptedAction = ScriptedUserAction.Cast(action);
+		action.SetCannotPerformReason(string.Empty);
+		bool available;
 		if (scriptedAction)
-			return scriptedAction.CanBeShownScript(user) && scriptedAction.CanBePerformedScript(user);
-
-		return action.CanBeShown(user) && action.CanBePerformed(user);
+			available = scriptedAction.CanBeShownScript(user) && scriptedAction.CanBePerformedScript(user);
+		else
+			available = action.CanBeShown(user) && action.CanBePerformed(user);
+		if (!available && !action.GetCannotPerformReason().IsEmpty())
+			m_LastAdvancedBlockReason = action.GetCannotPerformReason();
+		return available;
 	}
 
 	protected void UpdateAdvancedButtons()
@@ -3867,7 +4296,7 @@ class RAMI_MedicalMenuUI : MenuBase
 		if (!button)
 			return;
 
-		button.SetEnabled(enabled);
+		SetActionBlockReason(button, enabled, m_LastAdvancedBlockReason);
 		Color buttonColor = Color.FromSRGBA(128, 128, 128, 230);
 		if (enabled)
 			buttonColor = Color.FromSRGBA(255, 255, 255, 230);
@@ -3928,18 +4357,25 @@ class RAMI_MedicalMenuUI : MenuBase
 
 	protected void UpdatePatientVitals()
 	{
+		UpdatePinnedMonitorButtons();
 		UpdatePatientList();
 		UpdateTriagePage();
 		UpdateAdvancedButtons();
 		if (m_DiagnosePatientName)
-			m_DiagnosePatientName.SetText(string.Format(WidgetManager.Translate("#RAMI-VITALS_FROM_1"), GetPatientName(s_Patient)));
+			m_DiagnosePatientName.SetText(WidgetManager.Translate("#RAMI-VITALS_FROM_1", GetPatientName(s_Patient)));
 
 		bool foreignInteraction = s_ForeignPatient && s_Patient == s_ForeignPatient;
 		if (m_ForeignInventoryTitle)
 		{
 			m_ForeignInventoryTitle.SetVisible(foreignInteraction);
 			if (foreignInteraction)
-				m_ForeignInventoryTitle.SetText(string.Format(WidgetManager.Translate("#RAMI-INVENTORY_FROM_1"), GetPatientName(s_Patient)));
+				m_ForeignInventoryTitle.SetText(WidgetManager.Translate("#RAMI-INVENTORY_FROM_1", GetPatientName(s_Patient)));
+		}
+		if (m_ForeignInventoryTitleDivider)
+		{
+			m_ForeignInventoryTitleDivider.SetVisible(foreignInteraction);
+			if (foreignInteraction)
+				FitTitleUnderline(m_InventoryRoot, "ForeigninventoryTitle", "ForeignInventoryTitleDivider");
 		}
 		bool showTreatmentForeignInventory = foreignInteraction && !m_IsMedicationPage;
 		if (m_BandageRowForeign)
@@ -4088,7 +4524,7 @@ class RAMI_MedicalMenuUI : MenuBase
 		{
 			if (salineApplied)
 			{
-				medicationListLabels = WidgetManager.Translate("#RAMI-SALINE_SUMMARY");
+				medicationListLabels = RAMI_Localization.TranslateMultiline("#RAMI-SALINE_SUMMARY");
 				medicationListValues = string.Format("\n%1 ml\n%2", salineVolumeRemainingMl, FormatRemainingTime(salineTimeRemainingSeconds));
 			}
 
@@ -4138,8 +4574,8 @@ class RAMI_MedicalMenuUI : MenuBase
 			}
 		}
 
-		m_PatientVitals.SetText(string.Format(
-			WidgetManager.Translate("#RAMI-VITALS_SUMMARY"),
+		m_PatientVitals.SetText(RAMI_Localization.TranslateMultiline(
+			"#RAMI-VITALS_SUMMARY",
 			patientName
 		) + selectedZoneLabelBlock + tourniquetLabel);
 		if (hasMedicalKit)

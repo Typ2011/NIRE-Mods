@@ -1,4 +1,4 @@
-FrameWidgetClass "{6A03010001000001}" {
+FrameWidgetClass {
  Name "rootFrame"
  Slot FrameWidgetSlot "{6A03010001010001}" {
   Anchor 0 0 1 1
@@ -29,6 +29,16 @@ FrameWidgetClass "{6A03010001000001}" {
    "Font Size" 36
    "Min Font Size" 28
    "Horizontal Alignment" Center
+  }
+  PanelWidgetClass "{6B02F451342952D8}" {
+   Name "PageTitleDivider"
+   Slot FrameWidgetSlot "{6B02F451342952E8}" {
+    Anchor 0.459 0.091 0.541 0.094
+    OffsetRight 0
+    OffsetBottom 0
+   }
+   "Ignore Cursor" 1
+   Color 1 0 0 1
   }
   ButtonWidgetClass "{6A03010004000001}" {
    Name "TriageLevelNone"
@@ -85,7 +95,7 @@ FrameWidgetClass "{6A03010001000001}" {
   ButtonWidgetClass "{6A03010006000001}" {
    Name "TriageLevelDelayed"
    Slot FrameWidgetSlot "{6A03010006010001}" {
-    Anchor 0.43 0.21 0.60 0.31
+    Anchor 0.43 0.21 0.6 0.31
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -160,10 +170,50 @@ FrameWidgetClass "{6A03010001000001}" {
     }
    }
   }
+  PanelWidgetClass "{6B02F4524DE64555}" {
+   Name "TriageActivityBackground"
+   Slot FrameWidgetSlot "{6B02F4524DE6455E}" {
+    Anchor 0.05 0.35 0.56 0.98
+    OffsetRight 0
+    OffsetBottom 0
+   }
+   "Ignore Cursor" 1
+   Color 0.012 0.018 0.024 1
+  }
+  PanelWidgetClass "{6B02F4524DE64564}" {
+   Name "TriageNotesBackground"
+   Slot FrameWidgetSlot "{6B02F4524DE6456B}" {
+    Anchor 0.58 0.35 0.95 0.98
+    OffsetRight 0
+    OffsetBottom 0
+   }
+   "Ignore Cursor" 1
+   Color 0.012 0.018 0.024 1
+  }
+  PanelWidgetClass "{6B02F4524DE6456F}" {
+   Name "TriageActivityDivider"
+   Slot FrameWidgetSlot "{6B02F4524DE64572}" {
+    Anchor 0.065 0.432 0.225 0.435
+    OffsetRight 0
+    OffsetBottom 0
+   }
+   "Ignore Cursor" 1
+   Color 1 0 0 0.65
+  }
+  PanelWidgetClass "{6B02F4524DE64579}" {
+   Name "TriageNotesDivider"
+   Slot FrameWidgetSlot "{6B02F4524DE64501}" {
+    Anchor 0.595 0.432 0.729 0.435
+    OffsetRight 0
+    OffsetBottom 0
+   }
+   "Ignore Cursor" 1
+   Color 1 0 0 0.65
+  }
   TextWidgetClass "{6A03010009000001}" {
    Name "TriageActivityTitle"
    Slot FrameWidgetSlot "{6A03010009010001}" {
-    Anchor 0.05 0.36 0.95 0.43
+    Anchor 0.065 0.36 0.545 0.43
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -173,6 +223,7 @@ FrameWidgetClass "{6A03010001000001}" {
     SizeY 0
     OffsetBottom 0
    }
+   Color 1 0 0 1
    Text "#RAMI-PATIENT_ACTIVITY"
    "Font Size" 22
    "Min Font Size" 16
@@ -180,7 +231,7 @@ FrameWidgetClass "{6A03010001000001}" {
   ScrollLayoutWidgetClass "{6A0301000A000001}" {
    Name "TriageActivityScroll"
    Slot FrameWidgetSlot "{6A0301000A010001}" {
-    Anchor 0.05 0.44 0.95 0.94
+    Anchor 0.065 0.45 0.545 0.96
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -207,7 +258,6 @@ FrameWidgetClass "{6A03010001000001}" {
       TextWidgetClass "{6A0301000C000001}" {
        Name "TriageActivityLog"
        Slot LayoutSlot "{6A0301000C010001}" {
-        SizeToContent 1
        }
        Text "#RAMI-NO_ACTIVITY_RECORDED"
        "Font Size" 14
@@ -221,7 +271,7 @@ FrameWidgetClass "{6A03010001000001}" {
   ButtonWidgetClass "{7B1401000D000001}" {
    Name "TriageActivityFocus"
    Slot FrameWidgetSlot "{7B1401000D010001}" {
-    Anchor 0.05 0.44 0.95 0.94
+    Anchor 0.065 0.45 0.545 0.96
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -232,6 +282,133 @@ FrameWidgetClass "{6A03010001000001}" {
     OffsetBottom 0
    }
    Color 0 0 0 0
+  }
+  TextWidgetClass "{6B02F4524DE6520D}" {
+   Name "TriageNotesTitle"
+   Slot FrameWidgetSlot "{6B02F4524DE65213}" {
+    Anchor 0.595 0.36 0.935 0.43
+    PositionX 0
+    OffsetLeft 0
+    PositionY 0
+    OffsetTop 0
+    SizeX 0
+    OffsetRight 0
+    SizeY 0
+    OffsetBottom 0
+   }
+   Color 1 0 0 1
+   Text "#RAMI-PATIENT_NOTES"
+   "Font Size" 22
+   "Min Font Size" 16
+  }
+  ScrollLayoutWidgetClass "{6B02F4524DE65221}" {
+   Name "TriageNotesScroll"
+   Slot FrameWidgetSlot "{6B02F4524DE65226}" {
+    Anchor 0.595 0.45 0.935 0.82
+    PositionX 0
+    OffsetLeft 0
+    PositionY 0
+    OffsetTop 0
+    SizeX 0
+    OffsetRight 0
+    SizeY 0
+    OffsetBottom 0
+   }
+   components {
+    SCR_GamepadScrollComponent "{6B02F4524DE65236}" {
+    }
+   }
+   style Small
+   {
+    VerticalLayoutWidgetClass "{6B02F4524DE652C5}" {
+     Name "TriageNotesContent"
+     Slot AlignableSlot "{6B02F4524DE652CC}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+      Padding 0 0 12 0
+     }
+     {
+      TextWidgetClass "{6B02F4524DE652D7}" {
+       Name "TriageNotesLog"
+       Slot LayoutSlot "{6B02F4524DE652DA}" {
+       }
+       "Font Size" 14
+       "Min Font Size" 11
+       Wrap 1
+      }
+     }
+    }
+   }
+  }
+  ButtonWidgetClass "{6B02F4524DE65099}" {
+   Name "TriageNotesFocus"
+   Slot FrameWidgetSlot "{6B02F4524DE6509E}" {
+    Anchor 0.595 0.45 0.935 0.82
+    OffsetRight 0
+    OffsetBottom 0
+   }
+   "Ignore Cursor" 1
+   Color 0 0 0 0
+  }
+  PanelWidgetClass "{6B02F4524DE650A4}" {
+   Name "TriageNoteInputBackground"
+   Slot FrameWidgetSlot "{6B02F4524DE650AC}" {
+    Anchor 0.595 0.83 0.815 0.895
+    OffsetRight 0
+    OffsetBottom 0
+   }
+   "Ignore Cursor" 1
+   Color 0.12 0.15 0.18 1
+  }
+  FrameWidgetClass {
+   Name "TriageNoteInputClip"
+   Slot FrameWidgetSlot {
+    Anchor 0.595 0.83 0.815 0.895
+   }
+   Clipping True
+   {
+    EditBoxWidgetClass "{6B02F4524DE650BA}" {
+     Name "TriageNoteInput"
+     Slot FrameWidgetSlot "{6B02F4524DE65745}" {
+      Anchor 0 0 1 1
+      OffsetRight 0
+      OffsetBottom 0
+     }
+     Color 1 1 1 1
+     "Font Size" 16
+    }
+   }
+  }
+  TextWidgetClass {
+   Name "TriageNoteLimit"
+   "Ignore Cursor" 1
+   Slot FrameWidgetSlot {
+    Anchor 0.595 0.897 0.935 0.943
+   }
+   Color 0.8 0.82 0.85 1
+   "Font Size" 14
+   "Min Font Size" 11
+   "Vertical Alignment" Center
+  }
+  ButtonWidgetClass "{6B02F4524DE6574A}" {
+   Name "TriageNoteAdd"
+   Slot FrameWidgetSlot "{6B02F4524DE65751}" {
+    Anchor 0.825 0.8355 0.903 0.8895
+    OffsetRight 0
+    OffsetBottom 0
+   }
+   Color 1 1 1 0.9
+   {
+    TextWidgetClass "{6B02F4524DE65755}" {
+     Name "TriageNoteAddText"
+     Slot ButtonWidgetSlot "{6B02F4524DE65767}" {
+     }
+     Color 0 0 0 1
+     Text "#RAMI-ADD_NOTE"
+     "Font Size" 16
+     "Min Font Size" 11
+    }
+   }
   }
  }
 }

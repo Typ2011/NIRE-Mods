@@ -27,3 +27,8 @@ Alle nennenswerten Änderungen an **AMI ACE Breathing Compat** werden hier dokum
 - Compat-Umsetzung abgeschlossen und per Workbench-PC-Scriptvalidierung geprüft.
 - Atemwegs- und Pneumothoraxsymbole stehen nebeneinander direkt am Kopf.
 - Respiratory-Rate- und Oxygen-Saturation-Schaltflächen verwenden dieselbe aktive Farbe wie die anderen Diagnose-Schaltflächen.
+- Beide zusätzlichen Atemwegsaktionen im Actions-Menü verwenden Großbuchstaben.
+
+### Fixed
+
+- Anheften des Patientenmonitors und Umschalten des Alarms funktionieren auf der Diagnose-Seite auch mit aktivem Compat. Beide Schaltflächen sind per Controller erreichbar.

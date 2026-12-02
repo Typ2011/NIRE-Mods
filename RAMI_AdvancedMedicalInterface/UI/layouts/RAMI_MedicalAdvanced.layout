@@ -31,6 +31,16 @@ FrameWidgetClass {
    "Horizontal Alignment" Center
    "Vertical Alignment" Center
   }
+  PanelWidgetClass "{6B02F456A9B93E6A}" {
+   Name "PageTitleDivider"
+   Slot FrameWidgetSlot "{6B02F456A9B93E78}" {
+    Anchor 0.45 0.121 0.55 0.124
+    OffsetRight 0
+    OffsetBottom 0
+   }
+   "Ignore Cursor" 1
+   Color 1 0 0 1
+  }
   ButtonWidgetClass "{69FD01A62A9A83C3}" {
    Name "AdvancedCPRButton"
    Slot FrameWidgetSlot "{69FD01A62A9A83C4}" {

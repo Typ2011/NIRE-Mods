@@ -5,6 +5,33 @@ modded class ACE_Medical_MedicationComponent
 	protected ref array<int> m_RAMI_ActivityTimes = {};
 	protected ref array<string> m_RAMI_ActivityMessages = {};
 
+	static const int RAMI_NOTE_LENGTH = 120;
+	protected static const int RAMI_NOTE_LIMIT = 10;
+	protected ref array<string> m_RAMI_PatientNotes = {};
+
+	bool RAMI_AddPatientNote(string note)
+	{
+		if (!Replication.IsServer() || note.IsEmpty() || note.Length() > RAMI_NOTE_LENGTH || note.Contains("\n") || note.Contains("\r"))
+			return false;
+
+		if (m_RAMI_PatientNotes.Count() >= RAMI_NOTE_LIMIT)
+			m_RAMI_PatientNotes.RemoveOrdered(0);
+		m_RAMI_PatientNotes.Insert(note);
+		return true;
+	}
+
+	string RAMI_GetPatientNotes()
+	{
+		string notes;
+		foreach (string note : m_RAMI_PatientNotes)
+		{
+			if (!notes.IsEmpty())
+				notes += "\n";
+			notes += note;
+		}
+		return notes;
+	}
+
 	RAMI_ETriageLevel RAMI_GetTriageLevel()
 	{
 		return m_RAMI_TriageLevel;

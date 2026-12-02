@@ -1,0 +1,6 @@
+MetaFileClass {
+ Name "{C7D10E000000000A}Language/NIRE_AdvancedGM.pt_br.conf"
+ Configurations {
+  CONFResourceClass PC {}
+ }
+}

@@ -1,0 +1,26 @@
+SizeLayoutWidgetClass {
+ Name "NIRECatalogFavorite"
+ Slot OverlayWidgetSlot {
+  HorizontalAlign 2
+  VerticalAlign 0
+  Padding 4 4 4 4
+ }
+ "Z Order" 100
+ AllowWidthOverride 1
+ WidthOverride 36
+ AllowHeightOverride 1
+ HeightOverride 36
+ {
+  ButtonWidgetClass "{B7D10E0000000712}" : "{B9ADD941B8CD9439}UI/layouts/WidgetLibrary/Buttons/WLib_ModularButton_Favorite.layout" {
+   Name "NIREFavoriteButton"
+   Slot AlignableSlot {
+    HorizontalAlign 3
+    VerticalAlign 3
+   }
+   components {
+    NIRE_CatalogFavoriteButton "{B7D10E0000000713}" {
+    }
+   }
+  }
+ }
+}

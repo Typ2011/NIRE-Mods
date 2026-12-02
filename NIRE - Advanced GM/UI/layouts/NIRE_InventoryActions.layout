@@ -1,0 +1,85 @@
+FrameWidgetClass {
+ Name "NIREInventoryActions"
+ Slot FrameWidgetSlot {
+  Anchor 0.5 1 0.5 1
+  OffsetLeft -440
+  OffsetTop -135
+  OffsetRight 440
+  OffsetBottom -62
+ }
+ {
+  TextWidgetClass {
+   Name "TargetName"
+   Slot FrameWidgetSlot {
+    Anchor 0 0 0.45 0
+    OffsetLeft 0
+    OffsetTop 0
+    OffsetRight 0
+    OffsetBottom 24
+   }
+   "Ignore Cursor" 1
+   Text "#NIREAGM-Inventory"
+   "Font Size" 20
+  }
+  TextWidgetClass {
+   Name "Status"
+   Slot FrameWidgetSlot {
+    Anchor 0 0 0.45 1
+    OffsetLeft 0
+    OffsetTop 30
+    OffsetRight 0
+    OffsetBottom 0
+   }
+   "Ignore Cursor" 1
+   Text "#NIREAGM-InventoryLoading"
+   "Font Size" 16
+  }
+  ButtonWidgetClass {
+   Name "RemoveItem"
+   Slot FrameWidgetSlot {
+    Anchor 1 0 1 1
+    OffsetLeft -460
+    OffsetTop 6
+    OffsetRight -245
+    OffsetBottom -6
+   }
+   Color 0.19 0.1 0.1 0.98
+   {
+    TextWidgetClass {
+     Name "RemoveItemText"
+     Slot ButtonWidgetSlot {
+     }
+     "Ignore Cursor" 1
+     Text "#NIREAGM-RemoveItem"
+     "Font Size" 20
+     "Horizontal Alignment" Center
+     "Vertical Alignment" Center
+    }
+   }
+  }
+  ButtonWidgetClass {
+   Name "AddItem"
+   Slot FrameWidgetSlot {
+    Anchor 1 0 1 1
+    OffsetLeft -240
+    OffsetTop 6
+    OffsetRight 0
+    OffsetBottom -6
+   }
+   Color 0.12 0.1 0.1 0.98
+   {
+    TextWidgetClass {
+     Name "AddItemText"
+     Slot ButtonWidgetSlot {
+     }
+     "Ignore Cursor" 1
+     Text "#NIREAGM-AddItem"
+     Color 1 0.48 0.12 1
+     "Font Size" 20
+     "Horizontal Alignment" Center
+     "Vertical Alignment" Center
+    }
+   }
+  }
+ }
+}

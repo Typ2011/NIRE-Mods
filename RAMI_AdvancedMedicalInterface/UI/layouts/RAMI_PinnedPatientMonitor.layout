@@ -1,0 +1,155 @@
+FrameWidgetClass {
+ Name "PinnedMonitorRoot"
+ Slot FrameWidgetSlot "{6B02F4512A7908B7}" {
+  Anchor 0 0 1 1
+  PositionX 0
+  OffsetLeft 0
+  PositionY 0
+  OffsetTop 0
+  SizeX 0
+  OffsetRight 0
+  SizeY 0
+  OffsetBottom 0
+ }
+ "Ignore Cursor" 1
+ {
+  FrameWidgetClass "{6B02F4512A790F61}" {
+   Name "PinnedMonitorPanel"
+   Slot FrameWidgetSlot "{6B02F4512A790F6B}" {
+    Anchor 0.895 0.015 0.985 0.175
+    PositionX 0
+    OffsetLeft 0
+    PositionY 0
+    OffsetTop 0
+    SizeX 0
+    OffsetRight 0
+    SizeY 0
+    OffsetBottom 0
+   }
+   "Ignore Cursor" 1
+   {
+    CanvasWidgetClass "{6B02F4512A790F7F}" {
+     Name "PinnedBackground"
+     Slot FrameWidgetSlot "{6B02F4512A790F0D}" {
+      Anchor 0 0 1 1
+      PositionX 0
+      OffsetLeft 0
+      PositionY 0
+      OffsetTop 0
+      SizeX 0
+      OffsetRight 0
+      SizeY 0
+      OffsetBottom 0
+     }
+     "Ignore Cursor" 1
+     Color 1 1 1 1
+    }
+    TextWidgetClass "{6B02F4512A790F1A}" {
+     Name "PinnedTitle"
+     Slot FrameWidgetSlot "{6B02F4512A790F2A}" {
+      Anchor 0.04 0.03 0.96 0.18
+      PositionX 0
+      OffsetLeft 0
+      PositionY 0
+      OffsetTop 0
+      SizeX 0
+      OffsetRight 0
+      SizeY 0
+      OffsetBottom 0
+     }
+     "Ignore Cursor" 1
+     Color 1 0 0 1
+     Text "#RAMI-PATIENT_VITALS"
+     "Font Size" 16
+     "Min Font Size" 12
+    }
+    PanelWidgetClass "{6B02F4512A790FC9}" {
+     Name "PinnedTitleDivider"
+     Slot FrameWidgetSlot "{6B02F4512A790FD5}" {
+      Anchor 0.04 0.182 0.511 0.188
+      OffsetRight 0
+      OffsetBottom 0
+     }
+     "Ignore Cursor" 1
+     Color 1 0 0 1
+    }
+    TextWidgetClass "{6B02F4512A790FDB}" {
+     Name "PinnedName"
+     Slot FrameWidgetSlot "{6B02F4512A790FE1}" {
+      Anchor 0.04 0.19 0.96 0.36
+      PositionX 0
+      OffsetLeft 0
+      PositionY 0
+      OffsetTop 0
+      SizeX 0
+      OffsetRight 0
+      SizeY 0
+      OffsetBottom 0
+     }
+     "Ignore Cursor" 1
+     Color 1 1 1 1
+     Text ""
+     "Font Size" 16
+     "Min Font Size" 12
+    }
+    TextWidgetClass "{6B02F4512A790FEC}" {
+     Name "PinnedValues"
+     Slot FrameWidgetSlot "{6B02F4512A790FF5}" {
+      Anchor 0.04 0.37 0.96 0.67
+      PositionX 0
+      OffsetLeft 0
+      PositionY 0
+      OffsetTop 0
+      SizeX 0
+      OffsetRight 0
+      SizeY 0
+      OffsetBottom 0
+     }
+     "Ignore Cursor" 1
+     Color 1 1 1 1
+     Text "#RAMI-READING"
+     "Font Size" 16
+     "Min Font Size" 12
+    }
+    TextWidgetClass "{6B02F4512A790F81}" {
+     Name "PinnedState"
+     Slot FrameWidgetSlot "{6B02F4512A790F85}" {
+      Anchor 0.04 0.69 0.96 0.84
+      PositionX 0
+      OffsetLeft 0
+      PositionY 0
+      OffsetTop 0
+      SizeX 0
+      OffsetRight 0
+      SizeY 0
+      OffsetBottom 0
+     }
+     "Ignore Cursor" 1
+     Color 1 1 1 1
+     Text ""
+     "Font Size" 14
+     "Min Font Size" 12
+    }
+    TextWidgetClass "{6B02F4512A790F8F}" {
+     Name "PinnedAlarm"
+     Slot FrameWidgetSlot "{6B02F4512A790F95}" {
+      Anchor 0.04 0.85 0.96 0.99
+      PositionX 0
+      OffsetLeft 0
+      PositionY 0
+      OffsetTop 0
+      SizeX 0
+      OffsetRight 0
+      SizeY 0
+      OffsetBottom 0
+     }
+     "Ignore Cursor" 1
+     Color 1 1 1 1
+     Text "#RAMI-MONITOR_ALARM_ON"
+     "Font Size" 12
+     "Min Font Size" 12
+    }
+   }
+  }
+ }
+}
