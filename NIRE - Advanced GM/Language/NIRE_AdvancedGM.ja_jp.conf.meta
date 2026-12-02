@@ -1,0 +1,6 @@
+MetaFileClass {
+ Name "{C7D10E0000000007}Language/NIRE_AdvancedGM.ja_jp.conf"
+ Configurations {
+  CONFResourceClass PC {}
+ }
+}

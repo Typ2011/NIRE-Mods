@@ -1,0 +1,81 @@
+GameProject {
+ ID "NIRE_AdvancedGM"
+ GUID "7C34A18E9D6F205B"
+ TITLE "NIRE - Advanced GM"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "B3F91C6A4E275D08"
+ }
+ Configurations {
+  GameProjectConfig PC {
+   MenuManagerSettings MenuManagerSettings "{50C890C996B0A6FC}" {
+    MenuConfigs {
+     "{C747AFB6B750CE9A}Configs/System/chimeraMenus.conf"
+    }
+   }
+   WidgetManagerSettings WidgetManagerSettings "{C7D10E0000000020}" {
+    StringTables {
+     StringTableDefinition "{C7D10E0000000021}" {
+      StringTableSource "{C7D10E0000000000}Language/NIRE_AdvancedGM.st"
+      Languages {
+       LanguageDefinition "{C7D10E0000000030}" {
+        Code "de_de"
+        StringTableRuntime "{C7D10E0000000001}Language/NIRE_AdvancedGM.de_de.conf"
+       }
+       LanguageDefinition "{C7D10E0000000031}" {
+        Code "en_us"
+        StringTableRuntime "{C7D10E0000000002}Language/NIRE_AdvancedGM.en_us.conf"
+       }
+       LanguageDefinition "{C7D10E0000000032}" {
+        Code "cs_cz"
+        StringTableRuntime "{C7D10E0000000003}Language/NIRE_AdvancedGM.cs_cz.conf"
+       }
+       LanguageDefinition "{C7D10E0000000033}" {
+        Code "es_es"
+        StringTableRuntime "{C7D10E0000000004}Language/NIRE_AdvancedGM.es_es.conf"
+       }
+       LanguageDefinition "{C7D10E0000000034}" {
+        Code "fr_fr"
+        StringTableRuntime "{C7D10E0000000005}Language/NIRE_AdvancedGM.fr_fr.conf"
+       }
+       LanguageDefinition "{C7D10E0000000035}" {
+        Code "it_it"
+        StringTableRuntime "{C7D10E0000000006}Language/NIRE_AdvancedGM.it_it.conf"
+       }
+       LanguageDefinition "{C7D10E0000000036}" {
+        Code "ja_jp"
+        StringTableRuntime "{C7D10E0000000007}Language/NIRE_AdvancedGM.ja_jp.conf"
+       }
+       LanguageDefinition "{C7D10E0000000037}" {
+        Code "ko_kr"
+        StringTableRuntime "{C7D10E0000000008}Language/NIRE_AdvancedGM.ko_kr.conf"
+       }
+       LanguageDefinition "{C7D10E0000000038}" {
+        Code "pl_pl"
+        StringTableRuntime "{C7D10E0000000009}Language/NIRE_AdvancedGM.pl_pl.conf"
+       }
+       LanguageDefinition "{C7D10E0000000039}" {
+        Code "pt_br"
+        StringTableRuntime "{C7D10E000000000A}Language/NIRE_AdvancedGM.pt_br.conf"
+       }
+       LanguageDefinition "{C7D10E000000003A}" {
+        Code "ru_ru"
+        StringTableRuntime "{C7D10E000000000B}Language/NIRE_AdvancedGM.ru_ru.conf"
+       }
+       LanguageDefinition "{C7D10E000000003B}" {
+        Code "uk_ua"
+        StringTableRuntime "{C7D10E000000000C}Language/NIRE_AdvancedGM.uk_ua.conf"
+       }
+       LanguageDefinition "{C7D10E000000003C}" {
+        Code "zh_cn"
+        StringTableRuntime "{C7D10E000000000D}Language/NIRE_AdvancedGM.zh_cn.conf"
+       }
+      }
+     }
+    }
+   }
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

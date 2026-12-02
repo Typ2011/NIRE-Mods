@@ -1,0 +1,18 @@
+GenericEntity {
+ ID "B7D10E0000000601"
+ components {
+  NIRE_WorldCommentComponent "{B7D10E0000000602}" {
+   m_EntityType COMMENT
+   m_bAutoRegister ALWAYS
+   m_bStatic 1
+   m_Flags 0
+   m_UIInfo SCR_EditableCommentUIInfo "{B7D10E0000000603}" {
+    Name "Kommentar"
+   }
+  }
+  RplComponent "{B7D10E0000000604}" {
+   SpatialRelevancy 0
+   Streamable Disabled
+  }
+ }
+}

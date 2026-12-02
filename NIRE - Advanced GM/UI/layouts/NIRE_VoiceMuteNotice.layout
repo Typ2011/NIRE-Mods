@@ -1,0 +1,42 @@
+FrameWidgetClass {
+ Name "NIREVoiceMuteNotice"
+ Slot FrameWidgetSlot {
+  Anchor 0 0 1 1
+ }
+ "Ignore Cursor" 1
+ "Z Order" 50
+ {
+  OverlayWidgetClass {
+   Slot FrameWidgetSlot {
+    Anchor 1 0 1 0
+    OffsetLeft -784
+    OffsetTop 32
+    OffsetRight 24
+    OffsetBottom -80
+   }
+   "Ignore Cursor" 1
+   {
+    ImageWidgetClass {
+     Slot OverlayWidgetSlot {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     "Ignore Cursor" 1
+     Color 0.37 0.015 0.025 0.95
+    }
+    TextWidgetClass {
+     Name "Countdown"
+     Slot OverlayWidgetSlot {
+      HorizontalAlign 3
+      VerticalAlign 3
+      Padding 16 0 16 0
+     }
+     "Ignore Cursor" 1
+     "Font Size" 22
+     "Horizontal Alignment" Center
+     "Vertical Alignment" Center
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,66 @@
+SizeLayoutWidgetClass {
+ Name "NIREQuantity"
+ Slot AlignableSlot {
+  HorizontalAlign 2
+  VerticalAlign 0
+  Padding 2 2 2 2
+ }
+ "Z Order" 100
+ {
+  FrameWidgetClass {
+   Name "NIREQuantityFrame"
+   Slot AlignableSlot {
+    HorizontalAlign 3
+    VerticalAlign 3
+   }
+   {
+    ButtonWidgetClass {
+     Name "Plus"
+     Slot FrameWidgetSlot {
+      Anchor 0 0 0.5 1
+      OffsetLeft 0
+      OffsetTop 0
+      OffsetRight -1
+      OffsetBottom 0
+     }
+     Color 0.85 0.31 0.06 1
+     {
+      TextWidgetClass {
+       Name "PlusText"
+       Slot ButtonWidgetSlot {
+       }
+       "Ignore Cursor" 1
+       Text "+"
+       "Font Size" 16
+       "Horizontal Alignment" Center
+       "Vertical Alignment" Center
+      }
+     }
+    }
+    ButtonWidgetClass {
+     Name "Minus"
+     Slot FrameWidgetSlot {
+      Anchor 0.5 0 1 1
+      OffsetLeft 1
+      OffsetTop 0
+      OffsetRight 0
+      OffsetBottom 0
+     }
+     Color 0.15 0.12 0.12 1
+     {
+      TextWidgetClass {
+       Name "MinusText"
+       Slot ButtonWidgetSlot {
+       }
+       "Ignore Cursor" 1
+       Text "-"
+       "Font Size" 16
+       "Horizontal Alignment" Center
+       "Vertical Alignment" Center
+      }
+     }
+    }
+   }
+  }
+ }
+}

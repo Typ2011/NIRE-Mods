@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{55B4E45248969913}Configs/System/ActionContext/EditorEditModeContext.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

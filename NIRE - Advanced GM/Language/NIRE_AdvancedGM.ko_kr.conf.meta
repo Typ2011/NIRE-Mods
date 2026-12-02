@@ -1,0 +1,6 @@
+MetaFileClass {
+ Name "{C7D10E0000000008}Language/NIRE_AdvancedGM.ko_kr.conf"
+ Configurations {
+  CONFResourceClass PC {}
+ }
+}

@@ -1,0 +1,4 @@
+# Überholter Entwurf. Nicht anwenden.
+# NIRE_Comments ist inzwischen in Configs/System/chimeraMenus.conf registriert.
+# Die aktive Datei verwendet ausdrücklich MenuPresets +{ zur Ergänzung der geerbten Menüs.
+# Aktueller Prüfstand und Abnahme: Docs/Comments.md.

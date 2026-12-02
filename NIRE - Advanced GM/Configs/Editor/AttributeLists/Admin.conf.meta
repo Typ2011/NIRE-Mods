@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{90E81DCCCFC6DB2A}Configs/Editor/AttributeLists/Admin.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

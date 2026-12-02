@@ -1,0 +1,42 @@
+FrameWidgetClass {
+ Name "NIREPlacementSight"
+ Slot FrameWidgetSlot {
+  Anchor 0 0 0 0
+  OffsetLeft 0
+  OffsetTop 0
+  OffsetRight -620
+  OffsetBottom -84
+ }
+ "Ignore Cursor" 1
+ "Z Order" 50
+ Color 0.04 0.035 0.04 0.96
+ {
+  TextWidgetClass {
+   Name "SightStatus"
+   Slot FrameWidgetSlot {
+    Anchor 0 0 1 0
+    OffsetLeft 16
+    OffsetTop 12
+    OffsetRight 16
+    OffsetBottom -40
+   }
+   "Ignore Cursor" 1
+   Text "#NIREAGM-SightChecking"
+   "Font Size" 20
+  }
+  TextWidgetClass {
+   Name "SightPlayers"
+   Slot FrameWidgetSlot {
+    Anchor 0 0 1 1
+    OffsetLeft 16
+    OffsetTop 44
+    OffsetRight 16
+    OffsetBottom 12
+   }
+   "Ignore Cursor" 1
+   Text "#NIREAGM-SightClearEnough"
+   Color 0.8 0.8 0.8 1
+   "Font Size" 16
+  }
+ }
+}
