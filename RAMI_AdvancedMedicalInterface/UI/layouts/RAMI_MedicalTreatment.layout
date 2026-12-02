@@ -20,6 +20,16 @@ FrameWidgetClass {
    "Horizontal Alignment" Center
    "Vertical Alignment" Center
   }
+  PanelWidgetClass "{6B02F456D0408670}" {
+   Name "PageTitleDivider"
+   Slot FrameWidgetSlot "{6B02F456D040867C}" {
+    Anchor 0.064 0.087 0.286 0.09
+    OffsetRight 0
+    OffsetBottom 0
+   }
+   "Ignore Cursor" 1
+   Color 1 0 0 1
+  }
   FrameWidgetClass "{A8D3F21C6B9047E3}" {
    Name "InventoryFrame"
    Slot FrameWidgetSlot "{A8D3F21C6B9047E4}" {
@@ -46,7 +56,7 @@ FrameWidgetClass {
     SizeY 0
     OffsetBottom 0
    }
-   Color 0.03 0.05 0.07 0.88
+   Color 0.012 0.018 0.024 1
   }
   TextWidgetClass "{6A4A8D0101000003}" {
    Name "PatientVitalsHeader"
@@ -61,7 +71,7 @@ FrameWidgetClass {
     SizeY 0
     OffsetBottom 0
    }
-   Color 0.2 0.7 1 1
+   Color 1 0 0 1
    Text "#RAMI-PATIENT_VITALS"
    "Font Size" 26
    "Min Font Size" 18
@@ -70,7 +80,7 @@ FrameWidgetClass {
   PanelWidgetClass "{6A4A8D0101000005}" {
    Name "PatientVitalsDivider"
    Slot FrameWidgetSlot "{6A4A8D0101000006}" {
-    Anchor 0.73 0.13 0.965 0.134
+    Anchor 0.73 0.13 0.797 0.134
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -80,7 +90,7 @@ FrameWidgetClass {
     SizeY 0
     OffsetBottom 0
    }
-   Color 0.2 0.7 1 0.65
+   Color 1 0 0 0.65
   }
   TextWidgetClass "{69FD01A334A5EB82}" {
    Name "PatientVitals"
@@ -133,7 +143,7 @@ FrameWidgetClass {
     SizeY 0
     OffsetBottom 0
    }
-   Color 0.03 0.05 0.07 0.88
+   Color 0.012 0.018 0.024 1
   }
   TextWidgetClass "{6A4A8D0105000003}" {
    Name "PatientMedicationsHeader"
@@ -148,7 +158,7 @@ FrameWidgetClass {
     SizeY 0
     OffsetBottom 0
    }
-   Color 0.2 0.7 1 1
+   Color 1 0 0 1
    Text "#RAMI-MEDICATIONS"
    "Font Size" 24
    "Min Font Size" 18
@@ -157,7 +167,7 @@ FrameWidgetClass {
   PanelWidgetClass "{6A4A8D0105000005}" {
    Name "PatientMedicationsDivider"
    Slot FrameWidgetSlot "{6A4A8D0105000006}" {
-    Anchor 0.73 0.58 0.965 0.584
+    Anchor 0.73 0.58 0.842 0.584
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -167,7 +177,7 @@ FrameWidgetClass {
     SizeY 0
     OffsetBottom 0
    }
-   Color 0.2 0.7 1 0.65
+   Color 1 0 0 0.65
   }
   ScrollLayoutWidgetClass "{6A4A8D0105000007}" {
    Name "PatientMedicationsScroll"
@@ -198,7 +208,6 @@ FrameWidgetClass {
       OverlayWidgetClass "{6A4A8D0105000012}" {
        Name "PatientMedicationsColumns"
        Slot LayoutSlot "{6A4A8D0105000013}" {
-        SizeToContent 1
         HorizontalAlign 3
        }
        {
@@ -226,7 +235,7 @@ FrameWidgetClass {
          "Min Font Size" 16
          "Horizontal Alignment" Right
          Wrap 1
-       }
+        }
        }
       }
      }
@@ -386,8 +395,8 @@ FrameWidgetClass {
       SizeY -466.56
       OffsetBottom 0
      }
-     Color 0.2 0.7 1 1
      Opacity 0
+     Color 1 0 0 1
      Texture "{CC8B90D891CEA314}UI/Textures/RAMI_BodyZones/RAMI_BodyZone_Chest.edds"
      Size 1024 1536
     }
@@ -404,8 +413,8 @@ FrameWidgetClass {
       SizeY -466.56
       OffsetBottom 0
      }
-     Color 0.2 0.7 1 1
      Opacity 0
+     Color 1 0 0 1
      Texture "{CC8B90D891CEA314}UI/Textures/RAMI_BodyZones/RAMI_BodyZone_Chest.edds"
      Size 1024 1536
     }
@@ -422,8 +431,8 @@ FrameWidgetClass {
       SizeY -466.56
       OffsetBottom 0
      }
-     Color 0.2 0.7 1 1
      Opacity 0
+     Color 1 0 0 1
      Texture "{CC8B90D891CEA314}UI/Textures/RAMI_BodyZones/RAMI_BodyZone_Chest.edds"
      Size 1024 1536
     }
@@ -440,8 +449,8 @@ FrameWidgetClass {
       SizeY -466.56
       OffsetBottom 0
      }
-     Color 0.2 0.7 1 1
      Opacity 0
+     Color 1 0 0 1
      Texture "{CC8B90D891CEA314}UI/Textures/RAMI_BodyZones/RAMI_BodyZone_Chest.edds"
      Size 1024 1536
     }
@@ -458,8 +467,8 @@ FrameWidgetClass {
       SizeY -466.56
       OffsetBottom 0
      }
-     Color 1 1 1 1
      Opacity 0
+     Color 1 1 1 1
      Texture "{CC8B90D891CEA314}UI/Textures/RAMI_BodyZones/RAMI_BodyZone_Chest.edds"
      Size 1024 1536
     }
@@ -813,9 +822,10 @@ FrameWidgetClass {
     SizeY 40.8
     OffsetBottom 0
    }
+   Color 1 0 0 1
    Text "#RAMI-CHEST"
-   "Font Size" 20
-   "Min Font Size" 16
+   "Font Size" 28
+   "Min Font Size" 20
    "Horizontal Alignment" Center
    "Vertical Alignment" Center
   }

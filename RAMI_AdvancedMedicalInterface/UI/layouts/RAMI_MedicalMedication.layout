@@ -15,7 +15,7 @@ FrameWidgetClass {
   TextWidgetClass "{69FD60A001000001}" {
    Name "SelfinventoryTitle"
    Slot FrameWidgetSlot "{69FD60A001100001}" {
-    Anchor 0 0 1 0.069444
+    Anchor 0 0 1 0.069
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -33,7 +33,7 @@ FrameWidgetClass {
   FrameWidgetClass "{69FD60A002000001}" {
    Name "MedicationEpinephrineRow"
    Slot FrameWidgetSlot "{69FD60A002100001}" {
-    Anchor 0 0.1875 0.477273 0.263889
+    Anchor 0 0.187 0.477 0.264
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -117,7 +117,7 @@ FrameWidgetClass {
   FrameWidgetClass "{69FD60A003000001}" {
    Name "MedicationMorphineRow"
    Slot FrameWidgetSlot "{69FD60A003100001}" {
-    Anchor 0.522727 0.1875 1 0.263889
+    Anchor 0.523 0.187 1 0.264
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -201,7 +201,7 @@ FrameWidgetClass {
   FrameWidgetClass "{69FD60A004000001}" {
    Name "MedicationNaloxoneRow"
    Slot FrameWidgetSlot "{69FD60A004100001}" {
-    Anchor 0 0.277778 0.477273 0.354167
+    Anchor 0 0.278 0.477 0.354
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -285,7 +285,7 @@ FrameWidgetClass {
   FrameWidgetClass "{69FD60A005000001}" {
    Name "MedicationPhenylephrineRow"
    Slot FrameWidgetSlot "{69FD60A005100001}" {
-    Anchor 0.522727 0.277778 1 0.354167
+    Anchor 0.523 0.278 1 0.354
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -369,7 +369,7 @@ FrameWidgetClass {
   FrameWidgetClass "{69FD60A006000001}" {
    Name "MedicationMetoprololRow"
    Slot FrameWidgetSlot "{69FD60A006100001}" {
-    Anchor 0 0.368056 0.477273 0.444444
+    Anchor 0 0.368 0.477 0.444
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -453,7 +453,7 @@ FrameWidgetClass {
   FrameWidgetClass "{69FD60A007000001}" {
    Name "MedicationAmmoniaRow"
    Slot FrameWidgetSlot "{69FD60A007100001}" {
-    Anchor 0.522727 0.368056 1 0.444444
+    Anchor 0.523 0.368 1 0.444
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -537,7 +537,7 @@ FrameWidgetClass {
   FrameWidgetClass "{82A2F50000000001}" {
    Name "MedicationSalineToggleRow"
    Slot FrameWidgetSlot "{82A2F50000100001}" {
-    Anchor 0 0.097222 1 0.173611
+    Anchor 0 0.097 1 0.174
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -621,7 +621,7 @@ FrameWidgetClass {
   FrameWidgetClass "{69FD60A008000001}" {
    Name "MedicationSaline500Row"
    Slot FrameWidgetSlot "{69FD60A008100001}" {
-    Anchor 0.522727 0.1875 1 0.263889
+    Anchor 0.523 0.187 1 0.264
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -704,8 +704,8 @@ FrameWidgetClass {
   }
   FrameWidgetClass "{69FD60A009000001}" {
    Name "MedicationSaline1000Row"
-Slot FrameWidgetSlot "{69FD60A009100001}" {
-    Anchor 0.522727 0.277778 1 0.354167
+   Slot FrameWidgetSlot "{69FD60A009100001}" {
+    Anchor 0.523 0.278 1 0.354
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -718,7 +718,7 @@ Slot FrameWidgetSlot "{69FD60A009100001}" {
    {
     ButtonWidgetClass "{69FD60A009000002}" {
      Name "MedicationSaline1000Button"
-Slot FrameWidgetSlot "{69FD60A009100002}" {
+     Slot FrameWidgetSlot "{69FD60A009100002}" {
       Anchor 0 0 1 1
       PositionX 0
       OffsetLeft 0
@@ -748,7 +748,7 @@ Slot FrameWidgetSlot "{69FD60A009100002}" {
     }
     TextWidgetClass "{69FD60A009000003}" {
      Name "MedicationSaline1000Label"
-Slot FrameWidgetSlot "{69FD60A009100003}" {
+     Slot FrameWidgetSlot "{69FD60A009100003}" {
       Anchor 0.22 0 0.78 1
       PositionX 0
       OffsetLeft 0
@@ -767,7 +767,7 @@ Slot FrameWidgetSlot "{69FD60A009100003}" {
     }
     TextWidgetClass "{69FD60A009000004}" {
      Name "MedicationSaline1000Count"
-Slot FrameWidgetSlot "{69FD60A009100004}" {
+     Slot FrameWidgetSlot "{69FD60A009100004}" {
       Anchor 0.78 0 1 1
       PositionX 0
       OffsetLeft 0
@@ -788,8 +788,8 @@ Slot FrameWidgetSlot "{69FD60A009100004}" {
   }
   FrameWidgetClass "{69FD60A00A000001}" {
    Name "MedicationSaline1500Row"
-Slot FrameWidgetSlot "{69FD60A00A100001}" {
-    Anchor 0.522727 0.368056 1 0.444444
+   Slot FrameWidgetSlot "{69FD60A00A100001}" {
+    Anchor 0.523 0.368 1 0.444
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -802,7 +802,7 @@ Slot FrameWidgetSlot "{69FD60A00A100001}" {
    {
     ButtonWidgetClass "{69FD60A00A000002}" {
      Name "MedicationSaline1500Button"
-Slot FrameWidgetSlot "{69FD60A00A100002}" {
+     Slot FrameWidgetSlot "{69FD60A00A100002}" {
       Anchor 0 0 1 1
       PositionX 0
       OffsetLeft 0
@@ -832,7 +832,7 @@ Slot FrameWidgetSlot "{69FD60A00A100002}" {
     }
     TextWidgetClass "{69FD60A00A000003}" {
      Name "MedicationSaline1500Label"
-Slot FrameWidgetSlot "{69FD60A00A100003}" {
+     Slot FrameWidgetSlot "{69FD60A00A100003}" {
       Anchor 0.22 0 0.78 1
       PositionX 0
       OffsetLeft 0
@@ -851,7 +851,7 @@ Slot FrameWidgetSlot "{69FD60A00A100003}" {
     }
     TextWidgetClass "{69FD60A00A000004}" {
      Name "MedicationSaline1500Count"
-Slot FrameWidgetSlot "{69FD60A00A100004}" {
+     Slot FrameWidgetSlot "{69FD60A00A100004}" {
       Anchor 0.78 0 1 1
       PositionX 0
       OffsetLeft 0
@@ -873,7 +873,7 @@ Slot FrameWidgetSlot "{69FD60A00A100004}" {
   FrameWidgetClass "{69FD60A00B000001}" {
    Name "MedicationSaline750Row"
    Slot FrameWidgetSlot "{69FD60A00B100001}" {
-    Anchor 0 0.277778 0.477273 0.354167
+    Anchor 0 0.278 0.477 0.354
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -957,7 +957,7 @@ Slot FrameWidgetSlot "{69FD60A00A100004}" {
   FrameWidgetClass "{82A2F90000000001}" {
    Name "MedicationSaline250Row"
    Slot FrameWidgetSlot "{82A2F90000100001}" {
-    Anchor 0 0.1875 0.477273 0.263889
+    Anchor 0 0.187 0.477 0.264
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -1041,7 +1041,7 @@ Slot FrameWidgetSlot "{69FD60A00A100004}" {
   FrameWidgetClass "{82A2FA0000000001}" {
    Name "MedicationSaline1250Row"
    Slot FrameWidgetSlot "{82A2FA0000100001}" {
-    Anchor 0 0.368056 0.477273 0.444444
+    Anchor 0 0.368 0.477 0.444
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -1125,7 +1125,7 @@ Slot FrameWidgetSlot "{69FD60A00A100004}" {
   FrameWidgetClass "{82A2F70000000001}" {
    Name "MedicationStopSalineRow"
    Slot FrameWidgetSlot "{82A2F70000100001}" {
-    Anchor 0 0.458333 1 0.534722
+    Anchor 0 0.458 1 0.535
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -1175,7 +1175,7 @@ Slot FrameWidgetSlot "{69FD60A00A100004}" {
   TextWidgetClass "{69FD60A011000001}" {
    Name "ForeigninventoryTitle"
    Slot FrameWidgetSlot "{69FD60A011100001}" {
-    Anchor 0 0.555556 1 0.625
+    Anchor 0 0.556 1 0.625
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -1190,10 +1190,20 @@ Slot FrameWidgetSlot "{69FD60A00A100004}" {
    "Horizontal Alignment" Center
    "Vertical Alignment" Center
   }
+  PanelWidgetClass "{6B02F456847A3C47}" {
+   Name "ForeignInventoryTitleDivider"
+   Slot FrameWidgetSlot "{6B02F456847A0B16}" {
+    Anchor 0.329 0.627 0.671 0.63
+    OffsetRight 0
+    OffsetBottom 0
+   }
+   "Ignore Cursor" 1
+   Color 1 0 0 1
+  }
   FrameWidgetClass "{69FD60A012000001}" {
    Name "MedicationEpinephrineRowForeign"
    Slot FrameWidgetSlot "{69FD60A012100001}" {
-    Anchor 0 0.7245 0.477273 0.7847
+    Anchor 0 0.725 0.477 0.785
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -1277,7 +1287,7 @@ Slot FrameWidgetSlot "{69FD60A00A100004}" {
   FrameWidgetClass "{69FD60A013000001}" {
    Name "MedicationMorphineRowForeign"
    Slot FrameWidgetSlot "{69FD60A013100001}" {
-    Anchor 0.522727 0.7245 1 0.7847
+    Anchor 0.523 0.725 1 0.785
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -1361,7 +1371,7 @@ Slot FrameWidgetSlot "{69FD60A00A100004}" {
   FrameWidgetClass "{69FD60A014000001}" {
    Name "MedicationNaloxoneRowForeign"
    Slot FrameWidgetSlot "{69FD60A014100001}" {
-    Anchor 0 0.7963 0.477273 0.8565
+    Anchor 0 0.796 0.477 0.857
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -1445,7 +1455,7 @@ Slot FrameWidgetSlot "{69FD60A00A100004}" {
   FrameWidgetClass "{69FD60A015000001}" {
    Name "MedicationPhenylephrineRowForeign"
    Slot FrameWidgetSlot "{69FD60A015100001}" {
-    Anchor 0.522727 0.7963 1 0.8565
+    Anchor 0.523 0.796 1 0.857
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -1529,7 +1539,7 @@ Slot FrameWidgetSlot "{69FD60A00A100004}" {
   FrameWidgetClass "{69FD60A016000001}" {
    Name "MedicationMetoprololRowForeign"
    Slot FrameWidgetSlot "{69FD60A016100001}" {
-    Anchor 0 0.8681 0.477273 0.9283
+    Anchor 0 0.868 0.477 0.928
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -1613,7 +1623,7 @@ Slot FrameWidgetSlot "{69FD60A00A100004}" {
   FrameWidgetClass "{69FD60A017000001}" {
    Name "MedicationAmmoniaRowForeign"
    Slot FrameWidgetSlot "{69FD60A017100001}" {
-    Anchor 0.522727 0.8681 1 0.9283
+    Anchor 0.523 0.868 1 0.928
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -1697,7 +1707,7 @@ Slot FrameWidgetSlot "{69FD60A00A100004}" {
   FrameWidgetClass "{82A2F60000000001}" {
    Name "MedicationSalineToggleRowForeign"
    Slot FrameWidgetSlot "{82A2F60000100001}" {
-    Anchor 0 0.652778 1 0.713
+    Anchor 0 0.653 1 0.713
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -1780,8 +1790,8 @@ Slot FrameWidgetSlot "{69FD60A00A100004}" {
   }
   FrameWidgetClass "{69FD60A019000001}" {
    Name "MedicationSaline1000RowForeign"
-Slot FrameWidgetSlot "{69FD60A019100001}" {
-    Anchor 0.522727 0.7963 1 0.8565
+   Slot FrameWidgetSlot "{69FD60A019100001}" {
+    Anchor 0.523 0.796 1 0.857
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -1794,7 +1804,7 @@ Slot FrameWidgetSlot "{69FD60A019100001}" {
    {
     ButtonWidgetClass "{69FD60A019000002}" {
      Name "MedicationSaline1000ButtonForeign"
-Slot FrameWidgetSlot "{69FD60A019100002}" {
+     Slot FrameWidgetSlot "{69FD60A019100002}" {
       Anchor 0 0 1 1
       PositionX 0
       OffsetLeft 0
@@ -1824,7 +1834,7 @@ Slot FrameWidgetSlot "{69FD60A019100002}" {
     }
     TextWidgetClass "{69FD60A019000003}" {
      Name "MedicationSaline1000LabelForeign"
-Slot FrameWidgetSlot "{69FD60A019100003}" {
+     Slot FrameWidgetSlot "{69FD60A019100003}" {
       Anchor 0.22 0 0.78 1
       PositionX 0
       OffsetLeft 0
@@ -1843,7 +1853,7 @@ Slot FrameWidgetSlot "{69FD60A019100003}" {
     }
     TextWidgetClass "{69FD60A019000004}" {
      Name "MedicationSaline1000CountForeign"
-Slot FrameWidgetSlot "{69FD60A019100004}" {
+     Slot FrameWidgetSlot "{69FD60A019100004}" {
       Anchor 0.78 0 1 1
       PositionX 0
       OffsetLeft 0
@@ -1864,8 +1874,8 @@ Slot FrameWidgetSlot "{69FD60A019100004}" {
   }
   FrameWidgetClass "{69FD60A01A000001}" {
    Name "MedicationSaline1500RowForeign"
-Slot FrameWidgetSlot "{69FD60A01A100001}" {
-    Anchor 0.522727 0.8681 1 0.9283
+   Slot FrameWidgetSlot "{69FD60A01A100001}" {
+    Anchor 0.523 0.868 1 0.928
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -1878,7 +1888,7 @@ Slot FrameWidgetSlot "{69FD60A01A100001}" {
    {
     ButtonWidgetClass "{69FD60A01A000002}" {
      Name "MedicationSaline1500ButtonForeign"
-Slot FrameWidgetSlot "{69FD60A01A100002}" {
+     Slot FrameWidgetSlot "{69FD60A01A100002}" {
       Anchor 0 0 1 1
       PositionX 0
       OffsetLeft 0
@@ -1908,7 +1918,7 @@ Slot FrameWidgetSlot "{69FD60A01A100002}" {
     }
     TextWidgetClass "{69FD60A01A000003}" {
      Name "MedicationSaline1500LabelForeign"
-Slot FrameWidgetSlot "{69FD60A01A100003}" {
+     Slot FrameWidgetSlot "{69FD60A01A100003}" {
       Anchor 0.22 0 0.78 1
       PositionX 0
       OffsetLeft 0
@@ -1927,7 +1937,7 @@ Slot FrameWidgetSlot "{69FD60A01A100003}" {
     }
     TextWidgetClass "{69FD60A01A000004}" {
      Name "MedicationSaline1500CountForeign"
-Slot FrameWidgetSlot "{69FD60A01A100004}" {
+     Slot FrameWidgetSlot "{69FD60A01A100004}" {
       Anchor 0.78 0 1 1
       PositionX 0
       OffsetLeft 0
@@ -1949,7 +1959,7 @@ Slot FrameWidgetSlot "{69FD60A01A100004}" {
   FrameWidgetClass "{69FD60A01B000001}" {
    Name "MedicationSaline750RowForeign"
    Slot FrameWidgetSlot "{69FD60A01B100001}" {
-    Anchor 0 0.7963 0.477273 0.8565
+    Anchor 0 0.796 0.477 0.857
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -2033,7 +2043,7 @@ Slot FrameWidgetSlot "{69FD60A01A100004}" {
   FrameWidgetClass "{69FD60A018000001}" {
    Name "MedicationSaline500RowForeign"
    Slot FrameWidgetSlot "{69FD60A018100001}" {
-    Anchor 0.522727 0.7245 1 0.7847
+    Anchor 0.523 0.725 1 0.785
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -2117,7 +2127,7 @@ Slot FrameWidgetSlot "{69FD60A01A100004}" {
   FrameWidgetClass "{82A2FB0000000001}" {
    Name "MedicationSaline250RowForeign"
    Slot FrameWidgetSlot "{82A2FB0000100001}" {
-    Anchor 0 0.7245 0.477273 0.7847
+    Anchor 0 0.725 0.477 0.785
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -2201,7 +2211,7 @@ Slot FrameWidgetSlot "{69FD60A01A100004}" {
   FrameWidgetClass "{82A2FC0000000001}" {
    Name "MedicationSaline1250RowForeign"
    Slot FrameWidgetSlot "{82A2FC0000100001}" {
-    Anchor 0 0.8681 0.477273 0.9283
+    Anchor 0 0.868 0.477 0.928
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -2285,7 +2295,7 @@ Slot FrameWidgetSlot "{69FD60A01A100004}" {
   FrameWidgetClass "{82A2F80000000001}" {
    Name "MedicationStopSalineRowForeign"
    Slot FrameWidgetSlot "{82A2F80000100001}" {
-    Anchor 0 0.9399 1 0.9999
+    Anchor 0 0.94 1 1
     PositionX 0
     OffsetLeft 0
     PositionY 0

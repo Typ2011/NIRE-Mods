@@ -15,7 +15,7 @@ FrameWidgetClass {
   TextWidgetClass "{69FD591933B37727}" {
    Name "SelfinventoryTitle"
    Slot FrameWidgetSlot "{69FD591933B37701}" {
-    Anchor 0 0 1 0.068493
+    Anchor 0 0 1 0.068
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -33,7 +33,7 @@ FrameWidgetClass {
   FrameWidgetClass "{69FD40A001000001}" {
    Name "BandageRow"
    Slot FrameWidgetSlot "{69FD40A001100001}" {
-    Anchor 0 0.082192 1 0.212329
+    Anchor 0 0.082 1 0.212
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -135,7 +135,7 @@ FrameWidgetClass {
   FrameWidgetClass "{69FD40A002000001}" {
    Name "TourniquetRow"
    Slot FrameWidgetSlot "{69FD40A002100001}" {
-    Anchor 0 0.232877 1 0.363014
+    Anchor 0 0.233 1 0.363
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -238,7 +238,7 @@ FrameWidgetClass {
   FrameWidgetClass "{6A03280C01000001}" {
    Name "MedicalKitRow"
    Slot FrameWidgetSlot "{6A03280C01000002}" {
-    Anchor 0 0.383562 1 0.513699
+    Anchor 0 0.384 1 0.514
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -340,7 +340,7 @@ FrameWidgetClass {
   TextWidgetClass "{69FD5918AF6414EB}" {
    Name "ForeigninventoryTitle"
    Slot FrameWidgetSlot "{69FD591933B37701}" {
-    Anchor 0 0.547945 1 0.616438
+    Anchor 0 0.548 1 0.616
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -355,10 +355,20 @@ FrameWidgetClass {
    "Horizontal Alignment" Center
    "Vertical Alignment" Center
   }
+  PanelWidgetClass "{6B02F456C6B4C990}" {
+   Name "ForeignInventoryTitleDivider"
+   Slot FrameWidgetSlot "{6B02F456C6B4C7D3}" {
+    Anchor 0.3 0.618 0.7 0.621
+    OffsetRight 0
+    OffsetBottom 0
+   }
+   "Ignore Cursor" 1
+   Color 1 0 0 1
+  }
   FrameWidgetClass "{69FD59063EC4294C}" {
    Name "BandageRowForeign"
    Slot FrameWidgetSlot "{69FD40A001100001}" {
-    Anchor 0 0.643836 1 0.808219
+    Anchor 0 0.644 1 0.808
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -460,7 +470,7 @@ FrameWidgetClass {
   FrameWidgetClass "{69FD59063EC674AA}" {
    Name "TourniquetRowForeign"
    Slot FrameWidgetSlot "{69FD40A002100001}" {
-    Anchor 0 0.835616 1 1
+    Anchor 0 0.836 1 1
     PositionX 0
     OffsetLeft 0
     PositionY 0

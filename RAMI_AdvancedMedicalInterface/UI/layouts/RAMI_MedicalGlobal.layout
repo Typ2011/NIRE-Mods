@@ -54,6 +54,26 @@ FrameWidgetClass {
      }
      Clipping True
     }
+    TextWidgetClass "{6B02F45217D5E613}" {
+     Name "ActionBlockHint"
+     Slot FrameWidgetSlot "{6B02F45217D5FC7B}" {
+      Anchor 0.03 0.89 0.83 0.985
+      PositionX 0
+      OffsetLeft 0
+      PositionY 0
+      OffsetTop 0
+      SizeX 0
+      OffsetRight 0
+      SizeY 0
+      OffsetBottom 0
+     }
+     "Ignore Cursor" 1
+     Color 1 0.8 0.4 1
+     "Font Size" 18
+     "Min Font Size" 14
+     "Vertical Alignment" Center
+     Wrap 1
+    }
     ButtonWidgetClass "{69FB65711B9D0251}" {
      Name "CloseButton"
      Slot FrameWidgetSlot "{69FB65711B9D0249}" {
@@ -80,7 +100,7 @@ FrameWidgetClass {
       }
      }
     }
-    TextWidgetClass "{69FB657111F5F5C5}" {
+    RichTextWidgetClass "{69FB657111F5F5C5}" {
      Name "Title"
      Slot FrameWidgetSlot "{69FB657111F5F5E0}" {
       Anchor 0.03 0.02 0.97 0.09
@@ -92,11 +112,21 @@ FrameWidgetClass {
       SizeY 0
       OffsetBottom 0
      }
-     Text "Advanced Medical Interface"
+     Text "<p align=\"center\"><color name=\"red\">A</color>dvanced <color name=\"red\">M</color>edical <color name=\"red\">I</color>nterface</p>"
      "Font Size" 40
      "Min Font Size" 40
      "Horizontal Alignment" Center
      "Vertical Alignment" Center
+    }
+    PanelWidgetClass "{6B02F45217D5FC92}" {
+     Name "TitleDivider"
+     Slot FrameWidgetSlot "{6B02F45217D5FCA1}" {
+      Anchor 0.03 0.092 0.97 0.094
+      OffsetRight 0
+      OffsetBottom 0
+     }
+     "Ignore Cursor" 1
+     Color 1 0 0 1
     }
     ButtonWidgetClass "{69FD00111B9D0251}" {
      Name "PageTriage"
@@ -255,7 +285,7 @@ FrameWidgetClass {
       SizeY 0
       OffsetBottom 0
      }
-     Color 0.2 0.7 1 1
+     Color 1 0 0 1
      style outline_4px
     }
    }
@@ -302,7 +332,7 @@ FrameWidgetClass {
       SizeY 0
       OffsetBottom 0
      }
-     Color 0.2 0.7 1 1
+     Color 1 0 0 1
      Text "#RAMI-PATIENTS"
      "Font Size" 22
      "Min Font Size" 14
@@ -331,7 +361,7 @@ FrameWidgetClass {
     PanelWidgetClass "{6A4A8D0102000003}" {
      Name "PatientWindowDivider"
      Slot FrameWidgetSlot "{6A4A8D0102000004}" {
-      Anchor 0.08 0.165 0.92 0.169
+      Anchor 0.08 0.165 0.455 0.169
       PositionX 0
       OffsetLeft 0
       PositionY 0
@@ -341,22 +371,7 @@ FrameWidgetClass {
       SizeY 0
       OffsetBottom 0
      }
-     Color 0.2 0.7 1 0.65
-    }
-    PanelWidgetClass "{6A4A8D0102000005}" {
-     Name "PatientListSurface"
-     Slot FrameWidgetSlot "{6A4A8D0102000006}" {
-      Anchor 0.05 0.19 0.95 0.97
-      PositionX 0
-      OffsetLeft 0
-      PositionY 0
-      OffsetTop 0
-      SizeX 0
-      OffsetRight 0
-      SizeY 0
-      OffsetBottom 0
-     }
-     Color 0.03 0.05 0.07 0.72
+     Color 1 0 0 0.65
     }
     TextWidgetClass "{8C21A4F79D6B3107}" {
      Name "PatientListStatus"

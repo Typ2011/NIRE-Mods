@@ -83,7 +83,7 @@ StringTable {
   }
   CustomStringTableItem "{A0BE96EAC6B24426}" {
    Id "RAMI-PATIENT_VITALS"
-   Target_en_us "PATIENT VITALS"
+   Target_en_us "Patient vitals"
    Target_de_de "Vitalwerte"
    Target_fr_fr "Signes vitaux"
    Target_it_it "Parametri vitali"
@@ -99,7 +99,7 @@ StringTable {
   }
   CustomStringTableItem "{DA4F714551EB194B}" {
    Id "RAMI-MEDICATIONS"
-   Target_en_us "MEDICATIONS"
+   Target_en_us "Medications"
    Target_de_de "Medikamente"
    Target_fr_fr "Médicaments"
    Target_it_it "Farmaci"
@@ -115,7 +115,7 @@ StringTable {
   }
   CustomStringTableItem "{BC1BF1639E6F0529}" {
    Id "RAMI-PATIENTS"
-   Target_en_us "PATIENTS"
+   Target_en_us "Patients"
    Target_de_de "Patienten"
    Target_fr_fr "Patients"
    Target_it_it "Pazienti"
@@ -131,7 +131,7 @@ StringTable {
   }
   CustomStringTableItem "{98914CEB6A1C82F1}" {
    Id "RAMI-PATIENT"
-   Target_en_us "PATIENT"
+   Target_en_us "Patient"
    Target_de_de "Patient"
    Target_fr_fr "Patient"
    Target_it_it "Paziente"
@@ -147,7 +147,7 @@ StringTable {
   }
   CustomStringTableItem "{240557FFC0F2DA2A}" {
    Id "RAMI-IN_TREATMENT_RANGE"
-   Target_en_us "IN TREATMENT RANGE"
+   Target_en_us "In treatment range"
    Target_de_de "In Behandlungsreichweite"
    Target_fr_fr "À portée de soins"
    Target_it_it "Nel raggio di cura"
@@ -163,7 +163,7 @@ StringTable {
   }
   CustomStringTableItem "{6E78682884A64C67}" {
    Id "RAMI-NO_PATIENTS_IN_RANGE"
-   Target_en_us "NO PATIENTS IN RANGE"
+   Target_en_us "No patients in range"
    Target_de_de "Keine Patienten in Reichweite"
    Target_fr_fr "Aucun patient à portée"
    Target_it_it "Nessun paziente a portata"
@@ -179,7 +179,7 @@ StringTable {
   }
   CustomStringTableItem "{8F791DC7502ED59F}" {
    Id "RAMI-TREAT"
-   Target_en_us "TREAT"
+   Target_en_us "Treat"
    Target_de_de "Behandeln"
    Target_fr_fr "Soigner"
    Target_it_it "Cura"
@@ -195,7 +195,7 @@ StringTable {
   }
   CustomStringTableItem "{45DED0A0A775EC90}" {
    Id "RAMI-UNLOAD_FROM_VEHICLE"
-   Target_en_us "UNLOAD FROM VEHICLE"
+   Target_en_us "Unload from vehicle"
    Target_de_de "Aus Fahrzeug bergen"
    Target_fr_fr "Sortir du véhicule"
    Target_it_it "Estrai dal veicolo"
@@ -259,7 +259,7 @@ StringTable {
   }
   CustomStringTableItem "{1C49BEC2DD776726}" {
    Id "RAMI-VITALS_FROM_1"
-   Target_en_us "VITALS FROM: %1"
+   Target_en_us "Vitals from: %1"
    Target_de_de "Vitalwerte von: %1"
    Target_fr_fr "Signes vitaux de : %1"
    Target_it_it "Parametri vitali di: %1"
@@ -275,7 +275,7 @@ StringTable {
   }
   CustomStringTableItem "{236E28EA81E0B24D}" {
    Id "RAMI-VITALS_FROM"
-   Target_en_us "VITALS FROM:"
+   Target_en_us "Vitals from:"
    Target_de_de "Vitalwerte von:"
    Target_fr_fr "Signes vitaux de :"
    Target_it_it "Parametri vitali di:"
@@ -339,7 +339,7 @@ StringTable {
   }
   CustomStringTableItem "{5FF21C88DCF73002}" {
    Id "RAMI-MEDICAL_ITEM"
-   Target_en_us "MEDICAL ITEM"
+   Target_en_us "Medical item"
    Target_de_de "Sanitätsmaterial"
    Target_fr_fr "Matériel médical"
    Target_it_it "Materiale medico"
@@ -355,7 +355,7 @@ StringTable {
   }
   CustomStringTableItem "{1AEED6BD697ABEB0}" {
    Id "RAMI-EPINEPHRINE"
-   Target_en_us "EPINEPHRINE"
+   Target_en_us "Epinephrine"
    Target_de_de "Adrenalin"
    Target_fr_fr "Adrénaline"
    Target_it_it "Adrenalina"
@@ -371,7 +371,7 @@ StringTable {
   }
   CustomStringTableItem "{B7F4BB982E727573}" {
    Id "RAMI-MORPHINE"
-   Target_en_us "MORPHINE"
+   Target_en_us "Morphine"
    Target_de_de "Morphin"
    Target_fr_fr "Morphine"
    Target_it_it "Morfina"
@@ -387,7 +387,7 @@ StringTable {
   }
   CustomStringTableItem "{1AECBE64E271E150}" {
    Id "RAMI-NALOXONE"
-   Target_en_us "NALOXONE"
+   Target_en_us "Naloxone"
    Target_de_de "Naloxon"
    Target_fr_fr "Naloxone"
    Target_it_it "Naloxone"
@@ -403,7 +403,7 @@ StringTable {
   }
   CustomStringTableItem "{FD7E57E2AFFA3072}" {
    Id "RAMI-PHENYLEPHRINE"
-   Target_en_us "PHENYLEPHRINE"
+   Target_en_us "Phenylephrine"
    Target_de_de "Phenylephrin"
    Target_fr_fr "Phényléphrine"
    Target_it_it "Fenilefrina"
@@ -419,7 +419,7 @@ StringTable {
   }
   CustomStringTableItem "{A760477D44CE9020}" {
    Id "RAMI-METOPROLOL"
-   Target_en_us "METOPROLOL"
+   Target_en_us "Metoprolol"
    Target_de_de "Metoprolol"
    Target_fr_fr "Métoprolol"
    Target_it_it "Metoprololo"
@@ -467,7 +467,7 @@ StringTable {
   }
   CustomStringTableItem "{B86A71CCBFBD7DE7}" {
    Id "RAMI-STOP_SALINE"
-   Target_en_us "STOP SALINE"
+   Target_en_us "Stop saline"
    Target_de_de "Infusion stoppen"
    Target_fr_fr "Arrêter la perfusion"
    Target_it_it "Interrompi infusione"
@@ -483,7 +483,7 @@ StringTable {
   }
   CustomStringTableItem "{C0BECE7F68724135}" {
    Id "RAMI-SALINE_ITEMS"
-   Target_en_us "SALINE ITEMS"
+   Target_en_us "Saline items"
    Target_de_de "Kochsalzlösungen"
    Target_fr_fr "Solutions salines"
    Target_it_it "Soluzioni saline"
@@ -499,7 +499,7 @@ StringTable {
   }
   CustomStringTableItem "{9304A759A73FC05F}" {
    Id "RAMI-STANDARD_ITEMS"
-   Target_en_us "STANDARD ITEMS"
+   Target_en_us "Standard items"
    Target_de_de "Standardmedikamente"
    Target_fr_fr "Médicaments standard"
    Target_it_it "Farmaci standard"
@@ -515,7 +515,7 @@ StringTable {
   }
   CustomStringTableItem "{09E691EAE8954E39}" {
    Id "RAMI-SALINE_STOPPED"
-   Target_en_us "SALINE STOPPED"
+   Target_en_us "Saline stopped"
    Target_de_de "Infusion gestoppt"
    Target_fr_fr "Perfusion arrêtée"
    Target_it_it "Infusione interrotta"
@@ -531,7 +531,7 @@ StringTable {
   }
   CustomStringTableItem "{3130689BA4AE513C}" {
    Id "RAMI-START_CPR"
-   Target_en_us "START CPR"
+   Target_en_us "Start CPR"
    Target_de_de "Reanimation starten"
    Target_fr_fr "Commencer la RCP"
    Target_it_it "Avvia RCP"
@@ -547,7 +547,7 @@ StringTable {
   }
   CustomStringTableItem "{B0257B09F496F25A}" {
    Id "RAMI-STOP_CPR"
-   Target_en_us "STOP CPR"
+   Target_en_us "Stop CPR"
    Target_de_de "Reanimation stoppen"
    Target_fr_fr "Arrêter la RCP"
    Target_it_it "Interrompi RCP"
@@ -563,7 +563,7 @@ StringTable {
   }
   CustomStringTableItem "{28F585EBBC8E6629}" {
    Id "RAMI-BACK"
-   Target_en_us "BACK"
+   Target_en_us "Back"
    Target_de_de "Rückenlage"
    Target_fr_fr "Sur le dos"
    Target_it_it "Supino"
@@ -579,7 +579,7 @@ StringTable {
   }
   CustomStringTableItem "{D3BAFA7D00A5FE63}" {
    Id "RAMI-RIGHT_SIDE"
-   Target_en_us "RIGHT SIDE"
+   Target_en_us "Right side"
    Target_de_de "Rechte Seitenlage"
    Target_fr_fr "Sur le côté droit"
    Target_it_it "Fianco destro"
@@ -595,7 +595,7 @@ StringTable {
   }
   CustomStringTableItem "{F997A4AFEE2EB789}" {
    Id "RAMI-LEFT_SIDE"
-   Target_en_us "LEFT SIDE"
+   Target_en_us "Left side"
    Target_de_de "Linke Seitenlage"
    Target_fr_fr "Sur le côté gauche"
    Target_it_it "Fianco sinistro"
@@ -611,7 +611,7 @@ StringTable {
   }
   CustomStringTableItem "{5B6A0BB190F0488F}" {
    Id "RAMI-CARRY"
-   Target_en_us "CARRY"
+   Target_en_us "Carry"
    Target_de_de "Tragen"
    Target_fr_fr "Porter"
    Target_it_it "Trasporta"
@@ -627,7 +627,7 @@ StringTable {
   }
   CustomStringTableItem "{78BA3B08E92CCDE2}" {
    Id "RAMI-DRAG"
-   Target_en_us "DRAG"
+   Target_en_us "Drag"
    Target_de_de "Ziehen"
    Target_fr_fr "Traîner"
    Target_it_it "Trascina"
@@ -643,7 +643,7 @@ StringTable {
   }
   CustomStringTableItem "{D4D8886536BDB017}" {
    Id "RAMI-PUT_DOWN_PATIENT"
-   Target_en_us "PUT DOWN PATIENT"
+   Target_en_us "Put down patient"
    Target_de_de "Patienten ablegen"
    Target_fr_fr "Déposer le patient"
    Target_it_it "Posa il paziente"
@@ -659,7 +659,7 @@ StringTable {
   }
   CustomStringTableItem "{806537EE506D4ED8}" {
    Id "RAMI-RELEASE_PATIENT"
-   Target_en_us "RELEASE PATIENT"
+   Target_en_us "Release patient"
    Target_de_de "Patienten loslassen"
    Target_fr_fr "Relâcher le patient"
    Target_it_it "Rilascia il paziente"
@@ -675,7 +675,7 @@ StringTable {
   }
   CustomStringTableItem "{DA0BF205900C34FF}" {
    Id "RAMI-LOAD_INTO_VEHICLE"
-   Target_en_us "LOAD INTO VEHICLE"
+   Target_en_us "Load into vehicle"
    Target_de_de "In Fahrzeug laden"
    Target_fr_fr "Charger dans le véhicule"
    Target_it_it "Carica nel veicolo"
@@ -691,7 +691,7 @@ StringTable {
   }
   CustomStringTableItem "{2F9B78EA8914F423}" {
    Id "RAMI-MONITOR_HEART_RATE"
-   Target_en_us "MONITOR HEART RATE"
+   Target_en_us "Monitor heart rate"
    Target_de_de "Puls überwachen"
    Target_fr_fr "Surveiller le pouls"
    Target_it_it "Monitora frequenza cardiaca"
@@ -707,7 +707,7 @@ StringTable {
   }
   CustomStringTableItem "{0A4502C3486A8A9E}" {
    Id "RAMI-STOP_HEART_RATE"
-   Target_en_us "STOP HEART RATE"
+   Target_en_us "Stop heart rate"
    Target_de_de "Pulsüberwachung stoppen"
    Target_fr_fr "Arrêter le suivi du pouls"
    Target_it_it "Ferma monitoraggio cardiaco"
@@ -723,7 +723,7 @@ StringTable {
   }
   CustomStringTableItem "{20331668AE0C0732}" {
    Id "RAMI-MONITOR_BLOOD_PRESSURE"
-   Target_en_us "MONITOR BLOOD PRESSURE"
+   Target_en_us "Monitor blood pressure"
    Target_de_de "Blutdruck überwachen"
    Target_fr_fr "Surveiller la tension"
    Target_it_it "Monitora pressione"
@@ -739,7 +739,7 @@ StringTable {
   }
   CustomStringTableItem "{8195228DF13EA29B}" {
    Id "RAMI-STOP_BLOOD_PRESSURE"
-   Target_en_us "STOP BLOOD PRESSURE"
+   Target_en_us "Stop blood pressure"
    Target_de_de "Blutdrucküberwachung stoppen"
    Target_fr_fr "Arrêter le suivi de tension"
    Target_it_it "Ferma monitoraggio pressione"
@@ -755,7 +755,7 @@ StringTable {
   }
   CustomStringTableItem "{146C17A33E2CDEB8}" {
    Id "RAMI-NOT_MONITORED"
-   Target_en_us "NOT MONITORED"
+   Target_en_us "Not monitored"
    Target_de_de "Nicht überwacht"
    Target_fr_fr "Non surveillé"
    Target_it_it "Non monitorato"
@@ -771,7 +771,7 @@ StringTable {
   }
   CustomStringTableItem "{79289A960B5E092C}" {
    Id "RAMI-ECG_RHYTHM_RATE_ONLY"
-   Target_en_us "ECG RHYTHM // RATE ONLY"
+   Target_en_us "ECG rhythm // Rate only"
    Target_de_de "EKG-Rhythmus // Nur Frequenz"
    Target_fr_fr "Rythme ECG // Fréquence seule"
    Target_it_it "Ritmo ECG // Solo frequenza"
@@ -787,7 +787,7 @@ StringTable {
   }
   CustomStringTableItem "{489C0A9428B3C496}" {
    Id "RAMI-SYSTOLIC"
-   Target_en_us "SYSTOLIC"
+   Target_en_us "Systolic"
    Target_de_de "Systolisch"
    Target_fr_fr "Systolique"
    Target_it_it "Sistolica"
@@ -803,7 +803,7 @@ StringTable {
   }
   CustomStringTableItem "{4DD1ABE991DD8F47}" {
    Id "RAMI-DIASTOLIC"
-   Target_en_us "DIASTOLIC"
+   Target_en_us "Diastolic"
    Target_de_de "Diastolisch"
    Target_fr_fr "Diastolique"
    Target_it_it "Diastolica"
@@ -819,7 +819,7 @@ StringTable {
   }
   CustomStringTableItem "{A950A6285EF0E595}" {
    Id "RAMI-RECENT_30_SECONDS"
-   Target_en_us "RECENT 30 SECONDS"
+   Target_en_us "Recent 30 seconds"
    Target_de_de "Letzte 30 Sekunden"
    Target_fr_fr "30 dernières secondes"
    Target_it_it "Ultimi 30 secondi"
@@ -851,7 +851,7 @@ StringTable {
   }
   CustomStringTableItem "{52F2F101BF30118A}" {
    Id "RAMI-NONE"
-   Target_en_us "NONE"
+   Target_en_us "None"
    Target_de_de "Keine"
    Target_fr_fr "Aucun"
    Target_it_it "Nessuno"
@@ -867,7 +867,7 @@ StringTable {
   }
   CustomStringTableItem "{DD6F4397527D9E4C}" {
    Id "RAMI-MINIMAL"
-   Target_en_us "MINIMAL"
+   Target_en_us "Minimal"
    Target_de_de "Leicht verletzt"
    Target_fr_fr "Léger"
    Target_it_it "Lieve"
@@ -883,7 +883,7 @@ StringTable {
   }
   CustomStringTableItem "{4DDA4464EBB604E1}" {
    Id "RAMI-DELAYED"
-   Target_en_us "DELAYED"
+   Target_en_us "Delayed"
    Target_de_de "Verzögert"
    Target_fr_fr "Différé"
    Target_it_it "Differibile"
@@ -899,7 +899,7 @@ StringTable {
   }
   CustomStringTableItem "{47B142169341E031}" {
    Id "RAMI-IMMEDIATE"
-   Target_en_us "IMMEDIATE"
+   Target_en_us "Immediate"
    Target_de_de "Sofort"
    Target_fr_fr "Immédiat"
    Target_it_it "Immediato"
@@ -915,7 +915,7 @@ StringTable {
   }
   CustomStringTableItem "{FAC21E5018A44319}" {
    Id "RAMI-DECEASED"
-   Target_en_us "DECEASED"
+   Target_en_us "Deceased"
    Target_de_de "Verstorben"
    Target_fr_fr "Décédé"
    Target_it_it "Deceduto"
@@ -931,7 +931,7 @@ StringTable {
   }
   CustomStringTableItem "{55047D54B8BB0132}" {
    Id "RAMI-PATIENT_ACTIVITY"
-   Target_en_us "PATIENT ACTIVITY"
+   Target_en_us "Patient activity"
    Target_de_de "Patientenaktivität"
    Target_fr_fr "Activité du patient"
    Target_it_it "Attività del paziente"
@@ -947,7 +947,7 @@ StringTable {
   }
   CustomStringTableItem "{0ECBC84741CA2835}" {
    Id "RAMI-NO_ACTIVITY_RECORDED"
-   Target_en_us "NO ACTIVITY RECORDED"
+   Target_en_us "No activity recorded"
    Target_de_de "Keine Aktivität erfasst"
    Target_fr_fr "Aucune activité enregistrée"
    Target_it_it "Nessuna attività registrata"
@@ -963,7 +963,7 @@ StringTable {
   }
   CustomStringTableItem "{D3EBC45CE387C1BC}" {
    Id "RAMI-READING_ACTIVITY"
-   Target_en_us "READING ACTIVITY..."
+   Target_en_us "Reading activity..."
    Target_de_de "Aktivität wird geladen..."
    Target_fr_fr "Lecture du journal..."
    Target_it_it "Lettura attività..."
@@ -979,7 +979,7 @@ StringTable {
   }
   CustomStringTableItem "{031037C7A8C75140}" {
    Id "RAMI-READING"
-   Target_en_us "READING..."
+   Target_en_us "Reading..."
    Target_de_de "Messung läuft..."
    Target_fr_fr "Mesure en cours..."
    Target_it_it "Misurazione..."
@@ -995,7 +995,7 @@ StringTable {
   }
   CustomStringTableItem "{68361F424824F57D}" {
    Id "RAMI-LOADING"
-   Target_en_us "LOADING..."
+   Target_en_us "Loading..."
    Target_de_de "Wird geladen..."
    Target_fr_fr "Chargement..."
    Target_it_it "Caricamento..."
@@ -1011,7 +1011,7 @@ StringTable {
   }
   CustomStringTableItem "{C25E1C05D729336B}" {
    Id "RAMI-UNAVAILABLE"
-   Target_en_us "UNAVAILABLE"
+   Target_en_us "Unavailable"
    Target_de_de "Nicht verfügbar"
    Target_fr_fr "Indisponible"
    Target_it_it "Non disponibile"
@@ -1027,7 +1027,7 @@ StringTable {
   }
   CustomStringTableItem "{0C25A1C81482215B}" {
    Id "RAMI-LOW"
-   Target_en_us "LOW"
+   Target_en_us "Low"
    Target_de_de "Niedrig"
    Target_fr_fr "Faible"
    Target_it_it "Basso"
@@ -1043,7 +1043,7 @@ StringTable {
   }
   CustomStringTableItem "{C96B2497DE8548C2}" {
    Id "RAMI-HIGH"
-   Target_en_us "HIGH"
+   Target_en_us "High"
    Target_de_de "Hoch"
    Target_fr_fr "Élevé"
    Target_it_it "Alto"
@@ -1059,7 +1059,7 @@ StringTable {
   }
   CustomStringTableItem "{08408842A6181BA4}" {
    Id "RAMI-MODERATE"
-   Target_en_us "MODERATE"
+   Target_en_us "Moderate"
    Target_de_de "Mittel"
    Target_fr_fr "Modéré"
    Target_it_it "Moderato"
@@ -1075,7 +1075,7 @@ StringTable {
   }
   CustomStringTableItem "{802E5E415A522263}" {
    Id "RAMI-HEAD"
-   Target_en_us "HEAD"
+   Target_en_us "Head"
    Target_de_de "Kopf"
    Target_fr_fr "Tête"
    Target_it_it "Testa"
@@ -1091,7 +1091,7 @@ StringTable {
   }
   CustomStringTableItem "{A6DB37780C380D6C}" {
    Id "RAMI-CHEST"
-   Target_en_us "CHEST"
+   Target_en_us "Chest"
    Target_de_de "Brust"
    Target_fr_fr "Thorax"
    Target_it_it "Torace"
@@ -1107,7 +1107,7 @@ StringTable {
   }
   CustomStringTableItem "{6D9E0E8DC49017E2}" {
    Id "RAMI-ABDOMEN"
-   Target_en_us "ABDOMEN"
+   Target_en_us "Abdomen"
    Target_de_de "Bauch"
    Target_fr_fr "Abdomen"
    Target_it_it "Addome"
@@ -1123,7 +1123,7 @@ StringTable {
   }
   CustomStringTableItem "{171A87611CBAEC2C}" {
    Id "RAMI-LEFT_ARM"
-   Target_en_us "LEFT ARM"
+   Target_en_us "Left arm"
    Target_de_de "Linker Arm"
    Target_fr_fr "Bras gauche"
    Target_it_it "Braccio sinistro"
@@ -1139,7 +1139,7 @@ StringTable {
   }
   CustomStringTableItem "{27BC470CE6BD89BC}" {
    Id "RAMI-RIGHT_ARM"
-   Target_en_us "RIGHT ARM"
+   Target_en_us "Right arm"
    Target_de_de "Rechter Arm"
    Target_fr_fr "Bras droit"
    Target_it_it "Braccio destro"
@@ -1155,7 +1155,7 @@ StringTable {
   }
   CustomStringTableItem "{B2F3858DA7F57712}" {
    Id "RAMI-LEFT_LEG"
-   Target_en_us "LEFT LEG"
+   Target_en_us "Left leg"
    Target_de_de "Linkes Bein"
    Target_fr_fr "Jambe gauche"
    Target_it_it "Gamba sinistra"
@@ -1171,7 +1171,7 @@ StringTable {
   }
   CustomStringTableItem "{F57357B667AB282A}" {
    Id "RAMI-RIGHT_LEG"
-   Target_en_us "RIGHT LEG"
+   Target_en_us "Right leg"
    Target_de_de "Rechtes Bein"
    Target_fr_fr "Jambe droite"
    Target_it_it "Gamba destra"
@@ -1187,7 +1187,7 @@ StringTable {
   }
   CustomStringTableItem "{A7C7D6E0FA32C507}" {
    Id "RAMI-SELECT_BODY_REGION_TO_TREAT"
-   Target_en_us "SELECT BODY REGION TO TREAT"
+   Target_en_us "Select body region to treat"
    Target_de_de "Körperregion zur Behandlung wählen"
    Target_fr_fr "Choisir une région à soigner"
    Target_it_it "Seleziona zona da curare"
@@ -1203,7 +1203,7 @@ StringTable {
   }
   CustomStringTableItem "{C56181AA724C03BB}" {
    Id "RAMI-HEALTH"
-   Target_en_us "HEALTH"
+   Target_en_us "Health"
    Target_de_de "Gesundheit"
    Target_fr_fr "Santé"
    Target_it_it "Salute"
@@ -1219,7 +1219,7 @@ StringTable {
   }
   CustomStringTableItem "{99EB1958771522CD}" {
    Id "RAMI-RESILIENCE"
-   Target_en_us "RESILIENCE"
+   Target_en_us "Resilience"
    Target_de_de "Widerstandskraft"
    Target_fr_fr "Résilience"
    Target_it_it "Resilienza"
@@ -1235,7 +1235,7 @@ StringTable {
   }
   CustomStringTableItem "{FD53AF3256437D53}" {
    Id "RAMI-BLOOD"
-   Target_en_us "BLOOD"
+   Target_en_us "Blood"
    Target_de_de "Blut"
    Target_fr_fr "Sang"
    Target_it_it "Sangue"
@@ -1251,7 +1251,7 @@ StringTable {
   }
   CustomStringTableItem "{9F1F7A3361C25217}" {
    Id "RAMI-HEMORRHAGE"
-   Target_en_us "HEMORRHAGE"
+   Target_en_us "Hemorrhage"
    Target_de_de "Blutungsklasse"
    Target_fr_fr "Classe d'hémorragie"
    Target_it_it "Classe emorragica"
@@ -1267,7 +1267,7 @@ StringTable {
   }
   CustomStringTableItem "{0BF5A1AA3D1E7136}" {
    Id "RAMI-BLOOD_LOSS"
-   Target_en_us "BLOOD LOSS"
+   Target_en_us "Blood loss"
    Target_de_de "Blutverlust"
    Target_fr_fr "Perte de sang"
    Target_it_it "Perdita di sangue"
@@ -1283,7 +1283,7 @@ StringTable {
   }
   CustomStringTableItem "{6DB8CAFBD32765C7}" {
    Id "RAMI-BLEEDING"
-   Target_en_us "BLEEDING"
+   Target_en_us "Bleeding"
    Target_de_de "Blutung"
    Target_fr_fr "Saignement"
    Target_it_it "Sanguinamento"
@@ -1299,7 +1299,7 @@ StringTable {
   }
   CustomStringTableItem "{73133D53FC3E98FE}" {
    Id "RAMI-PAIN"
-   Target_en_us "PAIN"
+   Target_en_us "Pain"
    Target_de_de "Schmerz"
    Target_fr_fr "Douleur"
    Target_it_it "Dolore"
@@ -1315,7 +1315,7 @@ StringTable {
   }
   CustomStringTableItem "{CD50E95A22D0E78E}" {
    Id "RAMI-HEALTH_STATE"
-   Target_en_us "HEALTH STATE"
+   Target_en_us "Health state"
    Target_de_de "Lebenszustand"
    Target_fr_fr "État vital"
    Target_it_it "Stato vitale"
@@ -1331,7 +1331,7 @@ StringTable {
   }
   CustomStringTableItem "{44155EB28A0249FF}" {
    Id "RAMI-TOURNIQUET_TIME"
-   Target_en_us "TOURNIQUET TIME"
+   Target_en_us "Tourniquet time"
    Target_de_de "Tourniquet-Zeit"
    Target_fr_fr "Durée du garrot"
    Target_it_it "Tempo del laccio"
@@ -1347,7 +1347,7 @@ StringTable {
   }
   CustomStringTableItem "{4116EC1D3A3D7F77}" {
    Id "RAMI-APPLIED"
-   Target_en_us "APPLIED"
+   Target_en_us "Applied"
    Target_de_de "Angelegt"
    Target_fr_fr "Appliqué"
    Target_it_it "Applicato"
@@ -1363,7 +1363,7 @@ StringTable {
   }
   CustomStringTableItem "{AE08E781B3308880}" {
    Id "RAMI-REMOVED"
-   Target_en_us "REMOVED"
+   Target_en_us "Removed"
    Target_de_de "Entfernt"
    Target_fr_fr "Retiré"
    Target_it_it "Rimosso"
@@ -1379,7 +1379,7 @@ StringTable {
   }
   CustomStringTableItem "{8BFA5BF7F8488C28}" {
    Id "RAMI-SALINE_BAG"
-   Target_en_us "SALINE BAG"
+   Target_en_us "Saline bag"
    Target_de_de "Kochsalzbeutel"
    Target_fr_fr "Poche de solution saline"
    Target_it_it "Sacca salina"
@@ -1395,7 +1395,7 @@ StringTable {
   }
   CustomStringTableItem "{BD7635A282A02B9E}" {
    Id "RAMI-VOLUME_REMAINING"
-   Target_en_us "VOLUME REMAINING"
+   Target_en_us "Volume remaining"
    Target_de_de "Restvolumen"
    Target_fr_fr "Volume restant"
    Target_it_it "Volume residuo"
@@ -1411,7 +1411,7 @@ StringTable {
   }
   CustomStringTableItem "{A3D61ADF17D0C559}" {
    Id "RAMI-TIME_REMAINING"
-   Target_en_us "TIME REMAINING"
+   Target_en_us "Time remaining"
    Target_de_de "Restzeit"
    Target_fr_fr "Temps restant"
    Target_it_it "Tempo residuo"
@@ -1427,7 +1427,7 @@ StringTable {
   }
   CustomStringTableItem "{B8487E712860DC3F}" {
    Id "RAMI-INJURY"
-   Target_en_us "INJURY"
+   Target_en_us "Injury"
    Target_de_de "Verletzung"
    Target_fr_fr "Blessure"
    Target_it_it "Ferita"
@@ -1443,7 +1443,7 @@ StringTable {
   }
   CustomStringTableItem "{39DC55F9CB1D628D}" {
    Id "RAMI-AIMING"
-   Target_en_us "AIMING"
+   Target_en_us "Aiming"
    Target_de_de "Zielen"
    Target_fr_fr "Visée"
    Target_it_it "Mira"
@@ -1459,7 +1459,7 @@ StringTable {
   }
   CustomStringTableItem "{38D06525E2B14AD1}" {
    Id "RAMI-MOVEMENT"
-   Target_en_us "MOVEMENT"
+   Target_en_us "Movement"
    Target_de_de "Bewegung"
    Target_fr_fr "Mouvement"
    Target_it_it "Movimento"
@@ -1475,7 +1475,7 @@ StringTable {
   }
   CustomStringTableItem "{CF19216ADB2E2E28}" {
    Id "RAMI-IMPAIRED"
-   Target_en_us "IMPAIRED"
+   Target_en_us "Impaired"
    Target_de_de "Beeinträchtigt"
    Target_fr_fr "Altéré"
    Target_it_it "Compromesso"
@@ -1491,7 +1491,7 @@ StringTable {
   }
   CustomStringTableItem "{AF1534E9D44CF5C2}" {
    Id "RAMI-FATAL"
-   Target_en_us "FATAL"
+   Target_en_us "Fatal"
    Target_de_de "Tödlich"
    Target_fr_fr "Fatal"
    Target_it_it "Fatale"
@@ -1507,7 +1507,7 @@ StringTable {
   }
   CustomStringTableItem "{3D6EC56701D13A00}" {
    Id "RAMI-CLASS_IV"
-   Target_en_us "CLASS IV"
+   Target_en_us "Class IV"
    Target_de_de "Klasse IV"
    Target_fr_fr "Classe IV"
    Target_it_it "Classe IV"
@@ -1523,7 +1523,7 @@ StringTable {
   }
   CustomStringTableItem "{7FBE8E3521573595}" {
    Id "RAMI-CLASS_III"
-   Target_en_us "CLASS III"
+   Target_en_us "Class III"
    Target_de_de "Klasse III"
    Target_fr_fr "Classe III"
    Target_it_it "Classe III"
@@ -1539,7 +1539,7 @@ StringTable {
   }
   CustomStringTableItem "{2D5F140CCFB3F27B}" {
    Id "RAMI-CLASS_II"
-   Target_en_us "CLASS II"
+   Target_en_us "Class II"
    Target_de_de "Klasse II"
    Target_fr_fr "Classe II"
    Target_it_it "Classe II"
@@ -1555,7 +1555,7 @@ StringTable {
   }
   CustomStringTableItem "{06B456B0C4143F16}" {
    Id "RAMI-CLASS_I"
-   Target_en_us "CLASS I"
+   Target_en_us "Class I"
    Target_de_de "Klasse I"
    Target_fr_fr "Classe I"
    Target_it_it "Classe I"
@@ -1571,7 +1571,7 @@ StringTable {
   }
   CustomStringTableItem "{657191182F6CDCD3}" {
    Id "RAMI-NORMAL"
-   Target_en_us "NORMAL"
+   Target_en_us "Normal"
    Target_de_de "Normal"
    Target_fr_fr "Normal"
    Target_it_it "Normale"
@@ -1587,7 +1587,7 @@ StringTable {
   }
   CustomStringTableItem "{CE90F1496F6EED6A}" {
    Id "RAMI-ALIVE"
-   Target_en_us "ALIVE"
+   Target_en_us "Alive"
    Target_de_de "Bei Bewusstsein"
    Target_fr_fr "Conscient"
    Target_it_it "Cosciente"
@@ -1603,7 +1603,7 @@ StringTable {
   }
   CustomStringTableItem "{FAFE2B59200037EA}" {
    Id "RAMI-INCAPACITATED"
-   Target_en_us "INCAPACITATED"
+   Target_en_us "Incapacitated"
    Target_de_de "Bewusstlos"
    Target_fr_fr "Inconscient"
    Target_it_it "Incosciente"
@@ -1619,7 +1619,7 @@ StringTable {
   }
   CustomStringTableItem "{455422A68A3EA278}" {
    Id "RAMI-UNKNOWN"
-   Target_en_us "UNKNOWN"
+   Target_en_us "Unknown"
    Target_de_de "Unbekannt"
    Target_fr_fr "Inconnu"
    Target_it_it "Sconosciuto"
@@ -1635,7 +1635,7 @@ StringTable {
   }
   CustomStringTableItem "{1B9E4346B1F72E62}" {
    Id "RAMI-PEAK_ACTIVE"
-   Target_en_us "PEAK ACTIVE"
+   Target_en_us "Peak active"
    Target_de_de "Wirkmaximum erreicht"
    Target_fr_fr "Pic actif"
    Target_it_it "Picco attivo"
@@ -1651,7 +1651,7 @@ StringTable {
   }
   CustomStringTableItem "{5A7338E06FD3DCFD}" {
    Id "RAMI-PEAK_IN"
-   Target_en_us "PEAK IN"
+   Target_en_us "Peak in"
    Target_de_de "Wirkmaximum in"
    Target_fr_fr "Pic dans"
    Target_it_it "Picco tra"
@@ -1667,7 +1667,7 @@ StringTable {
   }
   CustomStringTableItem "{A6DD4206A11F1DB4}" {
    Id "RAMI-HALF_PASSED"
-   Target_en_us "HALF PASSED"
+   Target_en_us "Half passed"
    Target_de_de "Halbwertszeit überschritten"
    Target_fr_fr "Demi-vie passée"
    Target_it_it "Emivita trascorsa"
@@ -1683,7 +1683,7 @@ StringTable {
   }
   CustomStringTableItem "{78D761A45FB5A0E6}" {
    Id "RAMI-HALF_IN"
-   Target_en_us "HALF IN"
+   Target_en_us "Half in"
    Target_de_de "Halbwertszeit in"
    Target_fr_fr "Demi-vie dans"
    Target_it_it "Emivita tra"
@@ -1699,7 +1699,7 @@ StringTable {
   }
   CustomStringTableItem "{4859E9A45F1DCFE4}" {
    Id "RAMI-STRENGTH"
-   Target_en_us "STRENGTH"
+   Target_en_us "Strength"
    Target_de_de "Wirkstärke"
    Target_fr_fr "Intensité"
    Target_it_it "Intensità"
@@ -1715,7 +1715,7 @@ StringTable {
   }
   CustomStringTableItem "{6C2B484DE818C423}" {
    Id "RAMI-TRIAGE_SET"
-   Target_en_us "TRIAGE SET"
+   Target_en_us "Triage set"
    Target_de_de "Triage gesetzt"
    Target_fr_fr "Triage défini"
    Target_it_it "Triage impostato"
@@ -1731,7 +1731,7 @@ StringTable {
   }
   CustomStringTableItem "{B7C224C09262612C}" {
    Id "RAMI-TREATMENT"
-   Target_en_us "TREATMENT"
+   Target_en_us "Treatment"
    Target_de_de "Behandlung"
    Target_fr_fr "Traitement"
    Target_it_it "Trattamento"
@@ -2019,7 +2019,7 @@ StringTable {
   }
   CustomStringTableItem "{8A7404003CC6A5C4}" {
    Id "RAMI-SELECT_AN_AVAILABLE_MEDICATION"
-   Target_en_us "SELECT AN AVAILABLE MEDICATION"
+   Target_en_us "Select an available medication"
    Target_de_de "Verfügbares Medikament wählen"
    Target_fr_fr "Choisir un médicament disponible"
    Target_it_it "Seleziona un farmaco disponibile"
@@ -2035,7 +2035,7 @@ StringTable {
   }
   CustomStringTableItem "{B9A98F6056BD194F}" {
    Id "RAMI-SELECT_AN_AVAILABLE_TREATMENT"
-   Target_en_us "SELECT AN AVAILABLE TREATMENT"
+   Target_en_us "Select an available treatment"
    Target_de_de "Verfügbare Behandlung wählen"
    Target_fr_fr "Choisir un soin disponible"
    Target_it_it "Seleziona una cura disponibile"
@@ -2051,7 +2051,7 @@ StringTable {
   }
   CustomStringTableItem "{C80986DD3C60CCC0}" {
    Id "RAMI-MEDICAL_KIT_CANNOT_HEAL_REGION"
-   Target_en_us "MEDICAL KIT CANNOT HEAL REGION"
+   Target_en_us "Medical kit cannot heal region"
    Target_de_de "Sanitätskoffer kann Region nicht behandeln"
    Target_fr_fr "Le kit ne peut pas soigner cette région"
    Target_it_it "Il kit non può curare questa zona"
@@ -2067,7 +2067,7 @@ StringTable {
   }
   CustomStringTableItem "{429B8A72BF690C87}" {
    Id "RAMI-MEDICAL_KIT_TREATMENT_IN_PROGRESS"
-   Target_en_us "MEDICAL KIT TREATMENT IN PROGRESS"
+   Target_en_us "Medical kit treatment in progress"
    Target_de_de "Behandlung mit Sanitätskoffer läuft"
    Target_fr_fr "Soins au kit en cours"
    Target_it_it "Cura con kit in corso"
@@ -2083,7 +2083,7 @@ StringTable {
   }
   CustomStringTableItem "{2E375D69763D9266}" {
    Id "RAMI-MEDICAL_KIT_TREATMENT_COMPLETE"
-   Target_en_us "MEDICAL KIT TREATMENT COMPLETE"
+   Target_en_us "Medical kit treatment complete"
    Target_de_de "Behandlung mit Sanitätskoffer abgeschlossen"
    Target_fr_fr "Soins au kit terminés"
    Target_it_it "Cura con kit completata"
@@ -2099,7 +2099,7 @@ StringTable {
   }
   CustomStringTableItem "{6E40B48030B261A5}" {
    Id "RAMI-REQUESTING_PATIENT_ITEM"
-   Target_en_us "REQUESTING PATIENT ITEM"
+   Target_en_us "Requesting patient item"
    Target_de_de "Patientenitem wird angefordert"
    Target_fr_fr "Demande d'objet au patient"
    Target_it_it "Richiesta oggetto del paziente"
@@ -2115,7 +2115,7 @@ StringTable {
   }
   CustomStringTableItem "{A6EB2C46D70F60C2}" {
    Id "RAMI-PREPARING_TREATMENT"
-   Target_en_us "PREPARING TREATMENT"
+   Target_en_us "Preparing treatment"
    Target_de_de "Behandlung wird vorbereitet"
    Target_fr_fr "Préparation des soins"
    Target_it_it "Preparazione cura"
@@ -2131,7 +2131,7 @@ StringTable {
   }
   CustomStringTableItem "{2B8B89DC3F15CF20}" {
    Id "RAMI-PATIENT_ITEM_UNAVAILABLE"
-   Target_en_us "PATIENT ITEM UNAVAILABLE"
+   Target_en_us "Patient item unavailable"
    Target_de_de "Patientenitem nicht verfügbar"
    Target_fr_fr "Objet du patient indisponible"
    Target_it_it "Oggetto del paziente non disponibile"
@@ -2147,7 +2147,7 @@ StringTable {
   }
   CustomStringTableItem "{19483D8920AD50F3}" {
    Id "RAMI-PATIENT_ITEM_TRANSFER_TIMED_OUT"
-   Target_en_us "PATIENT ITEM TRANSFER TIMED OUT"
+   Target_en_us "Patient item transfer timed out"
    Target_de_de "Zeitüberschreitung bei Itemübertragung"
    Target_fr_fr "Délai de transfert d'objet dépassé"
    Target_it_it "Tempo trasferimento oggetto scaduto"
@@ -2163,7 +2163,7 @@ StringTable {
   }
   CustomStringTableItem "{07C8BAA80DAC4C09}" {
    Id "RAMI-ITEM_COULD_NOT_BE_EQUIPPED"
-   Target_en_us "ITEM COULD NOT BE EQUIPPED"
+   Target_en_us "Item could not be equipped"
    Target_de_de "Item konnte nicht ausgerüstet werden"
    Target_fr_fr "Impossible d'équiper l'objet"
    Target_it_it "Impossibile equipaggiare l'oggetto"
@@ -2179,7 +2179,7 @@ StringTable {
   }
   CustomStringTableItem "{F51F6E12F43884B8}" {
    Id "RAMI-TREATMENT_STARTED"
-   Target_en_us "TREATMENT STARTED"
+   Target_en_us "Treatment started"
    Target_de_de "Behandlung gestartet"
    Target_fr_fr "Soins commencés"
    Target_it_it "Cura avviata"
@@ -2195,7 +2195,7 @@ StringTable {
   }
   CustomStringTableItem "{7A1092DC33BC1BE5}" {
    Id "RAMI-TREATMENT_COULD_NOT_START"
-   Target_en_us "TREATMENT COULD NOT START"
+   Target_en_us "Treatment could not start"
    Target_de_de "Behandlung konnte nicht starten"
    Target_fr_fr "Impossible de commencer les soins"
    Target_it_it "Impossibile avviare la cura"
@@ -2211,7 +2211,7 @@ StringTable {
   }
   CustomStringTableItem "{F4895A12B434E022}" {
    Id "RAMI-TOURNIQUET_STORAGE_UNAVAILABLE"
-   Target_en_us "TOURNIQUET STORAGE UNAVAILABLE"
+   Target_en_us "Tourniquet storage unavailable"
    Target_de_de "Tourniquet-Ablage nicht verfügbar"
    Target_fr_fr "Rangement du garrot indisponible"
    Target_it_it "Deposito laccio non disponibile"
@@ -2227,7 +2227,7 @@ StringTable {
   }
   CustomStringTableItem "{B77659A81DD7A7A2}" {
    Id "RAMI-TOURNIQUET_COULD_NOT_BE_REMOVED"
-   Target_en_us "TOURNIQUET COULD NOT BE REMOVED"
+   Target_en_us "Tourniquet could not be removed"
    Target_de_de "Tourniquet konnte nicht entfernt werden"
    Target_fr_fr "Impossible de retirer le garrot"
    Target_it_it "Impossibile rimuovere il laccio"
@@ -2243,7 +2243,7 @@ StringTable {
   }
   CustomStringTableItem "{3FCF5A05C164AF43}" {
    Id "RAMI-TOURNIQUET_REMOVED"
-   Target_en_us "TOURNIQUET REMOVED"
+   Target_en_us "Tourniquet removed"
    Target_de_de "Tourniquet entfernt"
    Target_fr_fr "Garrot retiré"
    Target_it_it "Laccio rimosso"
@@ -2259,7 +2259,7 @@ StringTable {
   }
   CustomStringTableItem "{389433454342508B}" {
    Id "RAMI-REMOVE_TOURNIQUET"
-   Target_en_us "REMOVE TOURNIQUET"
+   Target_en_us "Remove tourniquet"
    Target_de_de "Tourniquet entfernen"
    Target_fr_fr "Retirer le garrot"
    Target_it_it "Rimuovi laccio"
@@ -2275,7 +2275,7 @@ StringTable {
   }
   CustomStringTableItem "{B68987EDC7C272CC}" {
    Id "RAMI-NO_ACE_PATIENT"
-   Target_en_us "NO ACE PATIENT"
+   Target_en_us "No ACE patient"
    Target_de_de "Kein ACE-Patient"
    Target_fr_fr "Aucun patient ACE"
    Target_it_it "Nessun paziente ACE"
@@ -2291,7 +2291,7 @@ StringTable {
   }
   CustomStringTableItem "{ED5BD89C4CB9268A}" {
    Id "RAMI-NO_MEDICATION_DATA"
-   Target_en_us "NO MEDICATION DATA"
+   Target_en_us "No medication data"
    Target_de_de "Keine Medikamentendaten"
    Target_fr_fr "Aucune donnée médicamenteuse"
    Target_it_it "Nessun dato sui farmaci"
@@ -2307,7 +2307,7 @@ StringTable {
   }
   CustomStringTableItem "{D3696C3EAD43C126}" {
    Id "RAMI-ACE_MEDICAL_DATA_UNAVAILABLE"
-   Target_en_us "ACE MEDICAL DATA UNAVAILABLE"
+   Target_en_us "ACE medical data unavailable"
    Target_de_de "ACE-Medizindaten nicht verfügbar"
    Target_fr_fr "Données médicales ACE indisponibles"
    Target_it_it "Dati medici ACE non disponibili"
@@ -2323,7 +2323,7 @@ StringTable {
   }
   CustomStringTableItem "{9F7B376E3E1A5C51}" {
    Id "RAMI-MEDICATION_DATA_UNAVAILABLE"
-   Target_en_us "MEDICATION DATA UNAVAILABLE"
+   Target_en_us "Medication data unavailable"
    Target_de_de "Medikamentendaten nicht verfügbar"
    Target_fr_fr "Données médicamenteuses indisponibles"
    Target_it_it "Dati sui farmaci non disponibili"
@@ -2339,7 +2339,7 @@ StringTable {
   }
   CustomStringTableItem "{E2721FFDFD1EA801}" {
    Id "RAMI-ACE_BLOOD_OR_RESILIENCE_DATA_UNAVAILABLE"
-   Target_en_us "ACE BLOOD OR RESILIENCE DATA UNAVAILABLE"
+   Target_en_us "ACE blood or resilience data unavailable"
    Target_de_de "ACE-Blut- oder Widerstandsdaten fehlen"
    Target_fr_fr "Données ACE de sang ou résilience indisponibles"
    Target_it_it "Dati ACE sangue o resilienza non disponibili"
@@ -2451,7 +2451,7 @@ StringTable {
   }
   CustomStringTableItem "{60E22FCE8CC22C67}" {
    Id "RAMI-SALINE_SUMMARY"
-   Target_en_us "SALINE BAG\nVOLUME REMAINING\nTIME REMAINING"
+   Target_en_us "Saline bag\nVolume remaining\nTime remaining"
    Target_de_de "Kochsalzbeutel\nRestvolumen\nRestzeit"
    Target_fr_fr "Poche de solution saline\nVolume restant\nTemps restant"
    Target_it_it "Sacca salina\nVolume residuo\nTempo residuo"
@@ -2467,7 +2467,7 @@ StringTable {
   }
   CustomStringTableItem "{2B0303AD55A7FBF8}" {
    Id "RAMI-VITALS_SUMMARY"
-   Target_en_us "VITALS FROM: %1\n\nHEALTH\nRESILIENCE\nBLOOD\nHEMORRHAGE\nBLOOD LOSS\nBLEEDING\nPAIN\nHEALTH STATE"
+   Target_en_us "Vitals from: %1\n\nHealth\nResilience\nBlood\nHemorrhage\nBlood loss\nBleeding\nPain\nHealth state"
    Target_de_de "Vitalwerte von: %1\n\nGesundheit\nWiderstandskraft\nBlut\nBlutungsklasse\nBlutverlust\nBlutung\nSchmerz\nLebenszustand"
    Target_fr_fr "Signes vitaux de : %1\n\nSanté\nRésilience\nSang\nClasse d'hémorragie\nPerte de sang\nSaignement\nDouleur\nÉtat vital"
    Target_it_it "Parametri vitali di: %1\n\nSalute\nResilienza\nSangue\nClasse emorragica\nPerdita di sangue\nSanguinamento\nDolore\nStato vitale"
@@ -2480,6 +2480,406 @@ StringTable {
    Target_pt_br "Sinais vitais de: %1\n\nSaúde\nResiliência\nSangue\nClasse de hemorragia\nPerda de sangue\nSangramento\nDor\nEstado vital"
    Target_zh_cn "生命体征：%1\n\n健康\n韧性\n血液\n失血分级\n失血量\n出血\n疼痛\n生命状态"
    Target_uk_ua "Показники: %1\n\nЗдоров'я\nСтійкість\nКров\nКлас крововтрати\nКрововтрата\nКровотеча\nБіль\nСтан"
+  }
+  CustomStringTableItem "{C94EE5608181E2B4}" {
+   Id "RAMI-PIN_MONITOR"
+   Target_en_us "Pin monitor"
+   Target_de_de "Monitor anheften"
+   Target_fr_fr "Épingler le moniteur"
+   Target_it_it "Fissa monitor"
+   Target_es_es "Fijar monitor"
+   Target_cs_cz "Připnout monitor"
+   Target_pl_pl "Przypnij monitor"
+   Target_ru_ru "Закрепить монитор"
+   Target_ja_jp "モニターを固定"
+   Target_ko_kr "모니터 고정"
+   Target_pt_br "Fixar monitor"
+   Target_zh_cn "固定监护仪"
+   Target_uk_ua "Закріпити монітор"
+  }
+  CustomStringTableItem "{ACB27923382E1D10}" {
+   Id "RAMI-UNPIN_MONITOR"
+   Target_en_us "Unpin monitor"
+   Target_de_de "Monitor lösen"
+   Target_fr_fr "Détacher le moniteur"
+   Target_it_it "Sgancia monitor"
+   Target_es_es "Desfijar monitor"
+   Target_cs_cz "Odepnout monitor"
+   Target_pl_pl "Odepnij monitor"
+   Target_ru_ru "Открепить монитор"
+   Target_ja_jp "モニター固定を解除"
+   Target_ko_kr "모니터 고정 해제"
+   Target_pt_br "Desafixar monitor"
+   Target_zh_cn "取消固定监护仪"
+   Target_uk_ua "Відкріпити монітор"
+  }
+  CustomStringTableItem "{94B0BBCD6C4219FF}" {
+   Id "RAMI-MONITOR_ALARM_ON"
+   Target_en_us "Alarm: on"
+   Target_de_de "Alarm: an"
+   Target_fr_fr "Alarme : activée"
+   Target_it_it "Allarme: attivo"
+   Target_es_es "Alarma: activada"
+   Target_cs_cz "Alarm: zapnutý"
+   Target_pl_pl "Alarm: włączony"
+   Target_ru_ru "Сигнал: включён"
+   Target_ja_jp "アラーム：オン"
+   Target_ko_kr "경보: 켜짐"
+   Target_pt_br "Alarme: ligado"
+   Target_zh_cn "警报：开启"
+   Target_uk_ua "Сигнал: увімкнено"
+  }
+  CustomStringTableItem "{D462977AB9396F34}" {
+   Id "RAMI-MONITOR_ALARM_OFF"
+   Target_en_us "Alarm: off"
+   Target_de_de "Alarm: aus"
+   Target_fr_fr "Alarme : désactivée"
+   Target_it_it "Allarme: disattivo"
+   Target_es_es "Alarma: desactivada"
+   Target_cs_cz "Alarm: vypnutý"
+   Target_pl_pl "Alarm: wyłączony"
+   Target_ru_ru "Сигнал: выключен"
+   Target_ja_jp "アラーム：オフ"
+   Target_ko_kr "경보: 꺼짐"
+   Target_pt_br "Alarme: desligado"
+   Target_zh_cn "警报：关闭"
+   Target_uk_ua "Сигнал: вимкнено"
+  }
+  CustomStringTableItem "{EFEF3566A5582F1F}" {
+   Id "RAMI-VITAL_STABLE"
+   Target_en_us "Stable"
+   Target_de_de "Stabil"
+   Target_fr_fr "Stable"
+   Target_it_it "Stabile"
+   Target_es_es "Estable"
+   Target_cs_cz "Stabilní"
+   Target_pl_pl "Stabilny"
+   Target_ru_ru "Стабильное состояние"
+   Target_ja_jp "安定"
+   Target_ko_kr "안정"
+   Target_pt_br "Estável"
+   Target_zh_cn "稳定"
+   Target_uk_ua "Стабільний стан"
+  }
+  CustomStringTableItem "{03BCD4EF7B921482}" {
+   Id "RAMI-VITAL_UNSTABLE"
+   Target_en_us "Unstable"
+   Target_de_de "Instabil"
+   Target_fr_fr "Instable"
+   Target_it_it "Instabile"
+   Target_es_es "Inestable"
+   Target_cs_cz "Nestabilní"
+   Target_pl_pl "Niestabilny"
+   Target_ru_ru "Нестабильное состояние"
+   Target_ja_jp "不安定"
+   Target_ko_kr "불안정"
+   Target_pt_br "Instável"
+   Target_zh_cn "不稳定"
+   Target_uk_ua "Нестабільний стан"
+  }
+  CustomStringTableItem "{C5FDFF0DDED7871F}" {
+   Id "RAMI-VITAL_CRITICAL"
+   Target_en_us "Critical"
+   Target_de_de "Kritisch"
+   Target_fr_fr "Critique"
+   Target_it_it "Critico"
+   Target_es_es "Crítico"
+   Target_cs_cz "Kritický stav"
+   Target_pl_pl "Stan krytyczny"
+   Target_ru_ru "Критическое состояние"
+   Target_ja_jp "危険"
+   Target_ko_kr "위독"
+   Target_pt_br "Crítico"
+   Target_zh_cn "危重"
+   Target_uk_ua "Критичний стан"
+  }
+  CustomStringTableItem "{CE212A1D20F05BE9}" {
+   Id "RAMI-VITAL_CARDIAC_ARREST"
+   Target_en_us "Cardiac arrest"
+   Target_de_de "Herzstillstand"
+   Target_fr_fr "Arrêt cardiaque"
+   Target_it_it "Arresto cardiaco"
+   Target_es_es "Paro cardíaco"
+   Target_cs_cz "Srdeční zástava"
+   Target_pl_pl "Zatrzymanie krążenia"
+   Target_ru_ru "Остановка сердца"
+   Target_ja_jp "心停止"
+   Target_ko_kr "심정지"
+   Target_pt_br "Parada cardíaca"
+   Target_zh_cn "心搏骤停"
+   Target_uk_ua "Зупинка серця"
+  }
+  CustomStringTableItem "{6486C8E5BBDA8275}" {
+   Id "RAMI-VITAL_RESUSCITATION"
+   Target_en_us "Resuscitation"
+   Target_de_de "Reanimation"
+   Target_fr_fr "Réanimation"
+   Target_it_it "Rianimazione"
+   Target_es_es "Reanimación"
+   Target_cs_cz "Resuscitace"
+   Target_pl_pl "Resuscytacja"
+   Target_ru_ru "Реанимация"
+   Target_ja_jp "蘇生"
+   Target_ko_kr "소생술"
+   Target_pt_br "Reanimação"
+   Target_zh_cn "复苏"
+   Target_uk_ua "Реанімація"
+  }
+  CustomStringTableItem "{ECBEAEDC171C39C1}" {
+   Id "RAMI-BLOCK_USER_UNABLE"
+   Target_en_us "You must be conscious to act"
+   Target_de_de "Du musst handlungsfähig sein"
+   Target_fr_fr "Vous devez être conscient pour agir"
+   Target_it_it "Devi essere cosciente per agire"
+   Target_es_es "Debes estar consciente para actuar"
+   Target_cs_cz "K akci musíte být při vědomí"
+   Target_pl_pl "Musisz być przytomny, aby działać"
+   Target_ru_ru "Для действия нужно быть в сознании"
+   Target_ja_jp "行動には意識が必要です"
+   Target_ko_kr "행동하려면 의식이 있어야 합니다"
+   Target_pt_br "Você precisa estar consciente para agir"
+   Target_zh_cn "必须保持清醒才能操作"
+   Target_uk_ua "Для дії потрібно бути при свідомості"
+  }
+  CustomStringTableItem "{D42E70DFA485072F}" {
+   Id "RAMI-BLOCK_RANGE"
+   Target_en_us "Patient is out of treatment range"
+   Target_de_de "Patient außerhalb der Behandlungsreichweite"
+   Target_fr_fr "Patient hors de portée des soins"
+   Target_it_it "Paziente fuori portata"
+   Target_es_es "Paciente fuera del alcance de tratamiento"
+   Target_cs_cz "Pacient je mimo dosah ošetření"
+   Target_pl_pl "Pacjent poza zasięgiem leczenia"
+   Target_ru_ru "Пациент вне досягаемости для лечения"
+   Target_ja_jp "患者が処置範囲外です"
+   Target_ko_kr "환자가 치료 범위 밖에 있습니다"
+   Target_pt_br "Paciente fora do alcance de tratamento"
+   Target_zh_cn "患者超出治疗范围"
+   Target_uk_ua "Пацієнт поза досяжністю для лікування"
+  }
+  CustomStringTableItem "{269A309868F50771}" {
+   Id "RAMI-BLOCK_MISSING_ITEM"
+   Target_en_us "Required item is missing from this inventory"
+   Target_de_de "Benötigtes Material fehlt in diesem Inventar"
+   Target_fr_fr "Objet requis absent de cet inventaire"
+   Target_it_it "Oggetto necessario assente da questo inventario"
+   Target_es_es "Falta el objeto necesario en este inventario"
+   Target_cs_cz "V tomto inventáři chybí potřebný předmět"
+   Target_pl_pl "Brak wymaganego przedmiotu w tym ekwipunku"
+   Target_ru_ru "В этом инвентаре нет нужного предмета"
+   Target_ja_jp "この所持品に必要な物資がありません"
+   Target_ko_kr "이 인벤토리에 필요한 물품이 없습니다"
+   Target_pt_br "O item necessário não está neste inventário"
+   Target_zh_cn "此物品栏中缺少所需物品"
+   Target_uk_ua "У цьому інвентарі немає потрібного предмета"
+  }
+  CustomStringTableItem "{57868D7D9D3B2D58}" {
+   Id "RAMI-BLOCK_REGION"
+   Target_en_us "Cannot be used on the selected body region"
+   Target_de_de "An der gewählten Körperregion nicht anwendbar"
+   Target_fr_fr "Inutilisable sur cette partie du corps"
+   Target_it_it "Non utilizzabile sulla zona selezionata"
+   Target_es_es "No se puede usar en esta región corporal"
+   Target_cs_cz "Nelze použít na vybranou část těla"
+   Target_pl_pl "Nie można użyć na wybranej części ciała"
+   Target_ru_ru "Нельзя применить к выбранной части тела"
+   Target_ja_jp "選択した部位には使用できません"
+   Target_ko_kr "선택한 신체 부위에 사용할 수 없습니다"
+   Target_pt_br "Não pode ser usado nesta região do corpo"
+   Target_zh_cn "无法用于所选身体部位"
+   Target_uk_ua "Не можна застосувати до вибраної частини тіла"
+  }
+  CustomStringTableItem "{782FCD8F16956596}" {
+   Id "RAMI-BLOCK_NO_BLEEDING"
+   Target_en_us "No bleeding on the selected body region"
+   Target_de_de "Keine Blutung an der gewählten Körperregion"
+   Target_fr_fr "Aucun saignement sur cette partie du corps"
+   Target_it_it "Nessuna emorragia nella zona selezionata"
+   Target_es_es "No hay sangrado en esta región corporal"
+   Target_cs_cz "Vybraná část těla nekrvácí"
+   Target_pl_pl "Brak krwawienia w wybranej części ciała"
+   Target_ru_ru "Выбранная часть тела не кровоточит"
+   Target_ja_jp "選択した部位に出血はありません"
+   Target_ko_kr "선택한 신체 부위에 출혈이 없습니다"
+   Target_pt_br "Sem sangramento nesta região do corpo"
+   Target_zh_cn "所选身体部位没有出血"
+   Target_uk_ua "Вибрана частина тіла не кровоточить"
+  }
+  CustomStringTableItem "{7C6A69CF29626908}" {
+   Id "RAMI-BLOCK_UNAVAILABLE"
+   Target_en_us "Unavailable in the current situation"
+   Target_de_de "In der aktuellen Situation nicht verfügbar"
+   Target_fr_fr "Indisponible dans cette situation"
+   Target_it_it "Non disponibile nella situazione attuale"
+   Target_es_es "No disponible en la situación actual"
+   Target_cs_cz "V aktuální situaci nedostupné"
+   Target_pl_pl "Niedostępne w obecnej sytuacji"
+   Target_ru_ru "Недоступно в текущей ситуации"
+   Target_ja_jp "現在の状況では利用できません"
+   Target_ko_kr "현재 상황에서 사용할 수 없습니다"
+   Target_pt_br "Indisponível na situação atual"
+   Target_zh_cn "当前情况下不可用"
+   Target_uk_ua "Недоступно в поточній ситуації"
+  }
+  CustomStringTableItem "{E2F05769BAED7597}" {
+   Id "RAMI-BLOCK_SERVER"
+   Target_en_us "This action is disabled by the server"
+   Target_de_de "Diese Aktion ist serverseitig deaktiviert"
+   Target_fr_fr "Cette action est désactivée par le serveur"
+   Target_it_it "Azione disabilitata dal server"
+   Target_es_es "El servidor ha desactivado esta acción"
+   Target_cs_cz "Tato akce je zakázána serverem"
+   Target_pl_pl "Ta czynność została wyłączona przez serwer"
+   Target_ru_ru "Это действие отключено сервером"
+   Target_ja_jp "サーバーで無効になっている操作です"
+   Target_ko_kr "서버에서 이 행동을 비활성화했습니다"
+   Target_pt_br "Esta ação foi desativada pelo servidor"
+   Target_zh_cn "服务器已禁用此操作"
+   Target_uk_ua "Цю дію вимкнено сервером"
+  }
+  CustomStringTableItem "{8C5A5047F91F7873}" {
+   Id "RAMI-BLOCK_ALREADY_APPLIED"
+   Target_en_us "Already applied"
+   Target_de_de "Bereits verabreicht oder angelegt"
+   Target_fr_fr "Déjà appliqué"
+   Target_it_it "Già applicato"
+   Target_es_es "Ya aplicado"
+   Target_cs_cz "Již aplikováno"
+   Target_pl_pl "Już zastosowano"
+   Target_ru_ru "Уже применено"
+   Target_ja_jp "適用済みです"
+   Target_ko_kr "이미 적용되었습니다"
+   Target_pt_br "Já aplicado"
+   Target_zh_cn "已应用"
+   Target_uk_ua "Уже застосовано"
+  }
+  CustomStringTableItem "{64C442EAC87BFBB7}" {
+   Id "RAMI-BLOCK_NO_INJURY"
+   Target_en_us "No treatable injury"
+   Target_de_de "Keine behandelbare Verletzung"
+   Target_fr_fr "Aucune blessure à traiter"
+   Target_it_it "Nessuna ferita curabile"
+   Target_es_es "No hay lesiones tratables"
+   Target_cs_cz "Žádné ošetřitelné zranění"
+   Target_pl_pl "Brak urazu wymagającego leczenia"
+   Target_ru_ru "Нет травмы для лечения"
+   Target_ja_jp "処置可能な負傷がありません"
+   Target_ko_kr "치료할 수 있는 부상이 없습니다"
+   Target_pt_br "Nenhum ferimento tratável"
+   Target_zh_cn "没有可治疗的伤势"
+   Target_uk_ua "Немає травми для лікування"
+  }
+  CustomStringTableItem "{147E3B83C612387E}" {
+   Id "RAMI-BLOCK_MEDICAL_KIT"
+   Target_en_us "A medical kit in your inventory is required"
+   Target_de_de "Du benötigst einen Sanitätskoffer im Inventar"
+   Target_fr_fr "Un kit médical dans votre inventaire est requis"
+   Target_it_it "Serve un kit medico nel tuo inventario"
+   Target_es_es "Necesitas un botiquín en tu inventario"
+   Target_cs_cz "Potřebujete zdravotnickou brašnu v inventáři"
+   Target_pl_pl "Potrzebujesz apteczki w swoim ekwipunku"
+   Target_ru_ru "Нужна медицинская сумка в вашем инвентаре"
+   Target_ja_jp "所持品に医療キットが必要です"
+   Target_ko_kr "인벤토리에 의료 키트가 필요합니다"
+   Target_pt_br "Você precisa de um kit médico no inventário"
+   Target_zh_cn "物品栏中需要医疗包"
+   Target_uk_ua "Потрібна медична сумка у вашому інвентарі"
+  }
+  CustomStringTableItem "{36BBE5EE575AC99E}" {
+   Id "RAMI-BLOCK_MONITOR_RANGE"
+   Target_en_us "Patient is more than 10 m away"
+   Target_de_de "Patient ist mehr als 10 m entfernt"
+   Target_fr_fr "Le patient est à plus de 10 m"
+   Target_it_it "Il paziente si trova a oltre 10 m"
+   Target_es_es "El paciente está a más de 10 m"
+   Target_cs_cz "Pacient je vzdálen více než 10 m"
+   Target_pl_pl "Pacjent jest dalej niż 10 m"
+   Target_ru_ru "Пациент дальше 10 м"
+   Target_ja_jp "患者が10 mより遠くにいます"
+   Target_ko_kr "환자가 10 m 넘게 떨어져 있습니다"
+   Target_pt_br "O paciente está a mais de 10 m"
+   Target_zh_cn "患者距离超过10米"
+   Target_uk_ua "Пацієнт далі ніж 10 м"
+  }
+  CustomStringTableItem "{1D312F59B56538C6}" {
+   Id "RAMI-BLOCK_MONITOR_LIMIT"
+   Target_en_us "Three patients are already pinned"
+   Target_de_de "Bereits drei Patienten angeheftet"
+   Target_fr_fr "Trois patients sont déjà épinglés"
+   Target_it_it "Sono già fissati tre pazienti"
+   Target_es_es "Ya hay tres pacientes fijados"
+   Target_cs_cz "Již jsou připnuti tři pacienti"
+   Target_pl_pl "Przypięto już trzech pacjentów"
+   Target_ru_ru "Уже закреплены три пациента"
+   Target_ja_jp "すでに3人の患者が固定されています"
+   Target_ko_kr "이미 환자 세 명이 고정되어 있습니다"
+   Target_pt_br "Três pacientes já estão fixados"
+   Target_zh_cn "已固定三名患者"
+   Target_uk_ua "Уже закріплено трьох пацієнтів"
+  }
+  CustomStringTableItem "{986A1790C97A12ED}" {
+   Id "RAMI-BLOCK_PIN_REQUIRED"
+   Target_en_us "Pin this patient before changing the alarm"
+   Target_de_de "Diesen Patienten zuerst anheften"
+   Target_fr_fr "Épinglez ce patient avant de régler son alarme"
+   Target_it_it "Fissa questo paziente prima di cambiare l’allarme"
+   Target_es_es "Fija este paciente antes de cambiar la alarma"
+   Target_cs_cz "Před změnou alarmu připněte tohoto pacienta"
+   Target_pl_pl "Przypnij pacjenta przed zmianą alarmu"
+   Target_ru_ru "Сначала закрепите этого пациента"
+   Target_ja_jp "アラーム変更前にこの患者を固定してください"
+   Target_ko_kr "경보를 변경하기 전에 이 환자를 고정하세요"
+   Target_pt_br "Fixe este paciente antes de alterar o alarme"
+   Target_zh_cn "更改警报前请先固定此患者"
+   Target_uk_ua "Спочатку закріпіть цього пацієнта"
+  }
+  CustomStringTableItem "{E3CE8B2D654422A0}" {
+   Id "RAMI-PATIENT_NOTES"
+   Target_en_us "Patient Notes"
+   Target_de_de "Patientennotizen"
+   Target_fr_fr "Notes du patient"
+   Target_it_it "Note paziente"
+   Target_es_es "Notas del paciente"
+   Target_cs_cz "Poznámky k pacientovi"
+   Target_pl_pl "Notatki pacjenta"
+   Target_ru_ru "Заметки пациента"
+   Target_ja_jp "患者メモ"
+   Target_ko_kr "환자 메모"
+   Target_pt_br "Notas do paciente"
+   Target_zh_cn "患者备注"
+   Target_uk_ua "Нотатки пацієнта"
+  }
+  CustomStringTableItem "{E3CE8B2D654422A1}" {
+   Id "RAMI-ADD_NOTE"
+   Target_en_us "Add"
+   Target_de_de "Eintragen"
+   Target_fr_fr "Ajouter"
+   Target_it_it "Aggiungi"
+   Target_es_es "Añadir"
+   Target_cs_cz "Přidat"
+   Target_pl_pl "Dodaj"
+   Target_ru_ru "Добавить"
+   Target_ja_jp "追加"
+   Target_ko_kr "추가"
+   Target_pt_br "Adicionar"
+   Target_zh_cn "添加"
+   Target_uk_ua "Додати"
+  }
+  CustomStringTableItem "{E3CE8B2D654422A2}" {
+   Id "RAMI-NOTE_CHARACTER_LIMIT"
+   Target_en_us "%1 / %2 characters"
+   Target_de_de "%1 / %2 Zeichen"
+   Target_fr_fr "%1 / %2 caractères"
+   Target_it_it "%1 / %2 caratteri"
+   Target_es_es "%1 / %2 caracteres"
+   Target_cs_cz "%1 / %2 znaků"
+   Target_pl_pl "%1 / %2 znaków"
+   Target_ru_ru "%1 / %2 символов"
+   Target_ja_jp "%1 / %2 文字"
+   Target_ko_kr "%1 / %2자"
+   Target_pt_br "%1 / %2 caracteres"
+   Target_zh_cn "%1 / %2 个字符"
+   Target_uk_ua "%1 / %2 символів"
   }
  }
 }

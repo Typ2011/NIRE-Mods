@@ -1,5 +1,140 @@
 modded class SCR_PlayerController
 {
+	protected ref array<ref RAMI_PinnedPatientMonitor> m_RAMI_PinnedMonitors = {null, null, null};
+
+	void RAMI_TogglePinnedMonitor(SCR_ChimeraCharacter patient, string patientName)
+	{
+		if (GetGame().GetPlayerController() != this)
+			return;
+		RAMI_CompactPinnedMonitors();
+		foreach (int pinnedIndex, RAMI_PinnedPatientMonitor pinnedMonitor : m_RAMI_PinnedMonitors)
+		{
+			if (pinnedMonitor && pinnedMonitor.IsPatient(patient))
+			{
+				pinnedMonitor.Stop("manual_unpin");
+				m_RAMI_PinnedMonitors[pinnedIndex] = null;
+				return;
+			}
+		}
+		if (!RAMI_MedicalMenuUI.CanOpenMedicalMenu() || !RAMI_CanPinMonitor(patient))
+			return;
+		foreach (int index, RAMI_PinnedPatientMonitor monitor : m_RAMI_PinnedMonitors)
+		{
+			if (monitor && monitor.IsActive())
+				continue;
+			m_RAMI_PinnedMonitors[index] = new RAMI_PinnedPatientMonitor();
+			if (!m_RAMI_PinnedMonitors[index].Start(this, patient, patientName, index))
+				m_RAMI_PinnedMonitors[index] = null;
+			return;
+		}
+	}
+
+	bool RAMI_CanPinMonitor(SCR_ChimeraCharacter patient)
+	{
+		if (!RAMI_PinnedPatientMonitor.CanMonitor(patient))
+			return false;
+		foreach (RAMI_PinnedPatientMonitor monitor : m_RAMI_PinnedMonitors)
+		{
+			if (!monitor || !monitor.IsActive())
+				return true;
+		}
+		return false;
+	}
+
+	bool RAMI_IsMonitorPinned(SCR_ChimeraCharacter patient)
+	{
+		return RAMI_FindPinnedMonitor(patient) != null;
+	}
+
+	bool RAMI_IsMonitorAlarmEnabled(SCR_ChimeraCharacter patient)
+	{
+		RAMI_PinnedPatientMonitor monitor = RAMI_FindPinnedMonitor(patient);
+		return monitor && monitor.IsAlarmEnabled();
+	}
+
+	void RAMI_ToggleMonitorAlarm(SCR_ChimeraCharacter patient)
+	{
+		RAMI_PinnedPatientMonitor monitor = RAMI_FindPinnedMonitor(patient);
+		if (monitor)
+			monitor.ToggleAlarm();
+	}
+
+	protected RAMI_PinnedPatientMonitor RAMI_FindPinnedMonitor(SCR_ChimeraCharacter patient)
+	{
+		foreach (RAMI_PinnedPatientMonitor monitor : m_RAMI_PinnedMonitors)
+		{
+			if (monitor && monitor.IsPatient(patient))
+				return monitor;
+		}
+		return null;
+	}
+
+	void RAMI_ReceivePinnedVitals(RplId patientId)
+	{
+		foreach (RAMI_PinnedPatientMonitor monitor : m_RAMI_PinnedMonitors)
+		{
+			if (monitor && monitor.IsActive())
+				monitor.ReceiveSample(patientId);
+		}
+	}
+
+	void RAMI_RequestPinnedMonitorLayout()
+	{
+		if (!GetGame() || GetGame().GetPlayerController() != this)
+			return;
+		// Defer array changes until the stopping monitor and any current iteration have returned.
+		GetGame().GetCallqueue().RemoveByName(this, "RAMI_CompactPinnedMonitors");
+		GetGame().GetCallqueue().CallByName(this, "RAMI_CompactPinnedMonitors");
+	}
+
+	void RAMI_CompactPinnedMonitors()
+	{
+		int destination;
+		for (int index = 0; index < m_RAMI_PinnedMonitors.Count(); index++)
+		{
+			RAMI_PinnedPatientMonitor monitor = m_RAMI_PinnedMonitors[index];
+			if (!monitor || !monitor.IsActive())
+				continue;
+			m_RAMI_PinnedMonitors[destination] = monitor;
+			monitor.SetDisplaySlot(destination);
+			destination++;
+		}
+		for (int emptyIndex = destination; emptyIndex < m_RAMI_PinnedMonitors.Count(); emptyIndex++)
+			m_RAMI_PinnedMonitors[emptyIndex] = null;
+	}
+
+	protected void RAMI_ClearPinnedMonitor(string reason)
+	{
+		bool logged;
+		foreach (int index, RAMI_PinnedPatientMonitor monitor : m_RAMI_PinnedMonitors)
+		{
+			if (monitor)
+			{
+				if (!logged && monitor.IsActive())
+				{
+					Print(string.Format("RAMI pinned monitors: clear all, reason=%1, controller=%2", reason, GetPlayerId()), LogLevel.NORMAL);
+					logged = true;
+				}
+				monitor.Stop(reason);
+			}
+			m_RAMI_PinnedMonitors[index] = null;
+		}
+		if (GetGame())
+			GetGame().GetCallqueue().RemoveByName(this, "RAMI_CompactPinnedMonitors");
+	}
+
+	override void OnControlledEntityChanged(IEntity from, IEntity to)
+	{
+		if (from != to)
+			RAMI_ClearPinnedMonitor("observer_character_changed");
+		super.OnControlledEntityChanged(from, to);
+	}
+
+	void ~SCR_PlayerController()
+	{
+		RAMI_ClearPinnedMonitor("observer_controller_deleted");
+	}
+
 	protected RplId m_RAMI_PainTargetId = RplId.Invalid();
 	protected int m_RAMI_RemotePainPercent;
 	protected int m_RAMI_LastPainRequest;
@@ -33,6 +168,7 @@ modded class SCR_PlayerController
 	protected RAMI_ETriageLevel m_RAMI_TriageLevel;
 	protected ref array<int> m_RAMI_ActivityTimes = {};
 	protected ref array<string> m_RAMI_ActivityMessages = {};
+	protected string m_RAMI_PatientNotes;
 	protected int m_RAMI_LastTriageRequest;
 
 	static ResourceName RAMI_GetMedicationPrefab(int treatmentType)
@@ -933,7 +1069,7 @@ modded class SCR_PlayerController
 		Rpc(RAMI_RpcAsk_GetTriage, targetId);
 	}
 
-	bool RAMI_GetTriage(SCR_CharacterDamageManagerComponent damageManager, out RAMI_ETriageLevel triageLevel, out array<int> times, out array<string> messages)
+	bool RAMI_GetTriage(SCR_CharacterDamageManagerComponent damageManager, out RAMI_ETriageLevel triageLevel, out array<int> times, out array<string> messages, out string notes)
 	{
 		if (!damageManager || Replication.FindItemId(damageManager) != m_RAMI_TriageTargetId)
 			return false;
@@ -941,7 +1077,36 @@ modded class SCR_PlayerController
 		triageLevel = m_RAMI_TriageLevel;
 		times = m_RAMI_ActivityTimes;
 		messages = m_RAMI_ActivityMessages;
+		notes = m_RAMI_PatientNotes;
 		return true;
+	}
+
+	// Notes share the same target validation and owner-only snapshot as triage.
+	void RAMI_AddPatientNote(SCR_CharacterDamageManagerComponent damageManager, string note)
+	{
+		if (!damageManager)
+			return;
+
+		RplId targetId = Replication.FindItemId(damageManager);
+		if (!targetId.IsValid())
+			return;
+
+		if (Replication.IsServer())
+			RAMI_RpcAsk_AddPatientNote(targetId, note);
+		else
+			Rpc(RAMI_RpcAsk_AddPatientNote, targetId, note);
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void RAMI_RpcAsk_AddPatientNote(RplId targetId, string note)
+	{
+		SCR_CharacterDamageManagerComponent damageManager = SCR_CharacterDamageManagerComponent.Cast(Replication.FindItem(targetId));
+		if (!damageManager || !RAMI_IsTreatmentTargetInRange(damageManager.GetOwner()))
+			return;
+
+		ACE_Medical_MedicationComponent medication = ACE_Medical_MedicationComponent.Cast(damageManager.GetOwner().FindComponent(ACE_Medical_MedicationComponent));
+		if (medication && medication.RAMI_AddPatientNote(note.Trim()))
+			RAMI_SendTriage(targetId, medication);
 	}
 
 	void RAMI_SetPatientTriage(SCR_CharacterDamageManagerComponent damageManager, RAMI_ETriageLevel triageLevel)
@@ -1018,20 +1183,22 @@ modded class SCR_PlayerController
 			packedMessages += messages[index].Length().ToString() + ":" + messages[index];
 		}
 
-		RAMI_SetTriageSnapshot(targetId, medication.RAMI_GetTriageLevel(), packedTimes, packedMessages);
-		Rpc(RAMI_RpcDo_SetTriage, targetId, medication.RAMI_GetTriageLevel(), packedTimes, packedMessages);
+		string notes = medication.RAMI_GetPatientNotes();
+		RAMI_SetTriageSnapshot(targetId, medication.RAMI_GetTriageLevel(), packedTimes, packedMessages, notes);
+		Rpc(RAMI_RpcDo_SetTriage, targetId, medication.RAMI_GetTriageLevel(), packedTimes, packedMessages, notes);
 	}
 
 	[RplRpc(RplChannel.Reliable, RplRcver.Owner)]
-	protected void RAMI_RpcDo_SetTriage(RplId targetId, RAMI_ETriageLevel triageLevel, string packedTimes, string packedMessages)
+	protected void RAMI_RpcDo_SetTriage(RplId targetId, RAMI_ETriageLevel triageLevel, string packedTimes, string packedMessages, string notes)
 	{
-		RAMI_SetTriageSnapshot(targetId, triageLevel, packedTimes, packedMessages);
+		RAMI_SetTriageSnapshot(targetId, triageLevel, packedTimes, packedMessages, notes);
 	}
 
-	protected void RAMI_SetTriageSnapshot(RplId targetId, RAMI_ETriageLevel triageLevel, string packedTimes, string packedMessages)
+	protected void RAMI_SetTriageSnapshot(RplId targetId, RAMI_ETriageLevel triageLevel, string packedTimes, string packedMessages, string notes)
 	{
 		m_RAMI_TriageTargetId = targetId;
 		m_RAMI_TriageLevel = triageLevel;
+		m_RAMI_PatientNotes = notes;
 		m_RAMI_ActivityTimes.Clear();
 		m_RAMI_ActivityMessages.Clear();
 		if (packedTimes.IsEmpty())
