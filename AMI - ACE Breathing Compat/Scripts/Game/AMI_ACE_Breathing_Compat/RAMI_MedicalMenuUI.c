@@ -219,12 +219,16 @@ modded class RAMI_MedicalMenuUI
 		if (m_AMIACETiltHeadText)
 		{
 			m_AMIACETiltHeadText.SetName(AMI_ACE_TILT_HEAD + "Text");
-			m_AMIACETiltHeadText.SetText("#ACE_Medical-UserAction_TiltHead");
+			string label = WidgetManager.Translate("#ACE_Medical-UserAction_TiltHead");
+			label.ToUpper();
+			m_AMIACETiltHeadText.SetText(label);
 		}
 		if (m_AMIACEClearAirwayText)
 		{
 			m_AMIACEClearAirwayText.SetName(AMI_ACE_CLEAR_AIRWAY + "Text");
-			m_AMIACEClearAirwayText.SetText("#ACE_Medical-UserAction_ClearVomit");
+			string label = WidgetManager.Translate("#ACE_Medical-UserAction_ClearVomit");
+			label.ToUpper();
+			m_AMIACEClearAirwayText.SetText(label);
 		}
 
 		UpdateAdvancedButtons();
@@ -296,7 +300,9 @@ modded class RAMI_MedicalMenuUI
 			"DiagnoseBloodPressureMiddle",
 			"DiagnoseBloodPressureLow",
 			"DiagnoseBloodPressureYAxis",
-			"DiagnoseBloodPressureXAxis"
+			"DiagnoseBloodPressureXAxis",
+			"DiagnosePinButton",
+			"DiagnoseAlarmButton"
 		};
 		foreach (string removeName : removeNames)
 		{
@@ -819,12 +825,13 @@ modded class RAMI_MedicalMenuUI
 		SetControllerNavigation(AMI_ACE_RESPIRATORY_RATE + "Button", WidgetNavigationDirection.LEFT, AMI_ACE_SPO2 + "Button");
 		SetControllerNavigation(AMI_ACE_RESPIRATORY_RATE + "Button", WidgetNavigationDirection.RIGHT, AMI_ACE_SPO2 + "Button");
 		SetControllerNavigation(AMI_ACE_RESPIRATORY_RATE + "Button", WidgetNavigationDirection.UP, "DiagnoseHeartRateButton");
-		SetControllerNavigation(AMI_ACE_RESPIRATORY_RATE + "Button", WidgetNavigationDirection.DOWN, "CloseButton");
+		SetControllerNavigation(AMI_ACE_RESPIRATORY_RATE + "Button", WidgetNavigationDirection.DOWN, "DiagnosePinButton");
 		SetControllerNavigation(AMI_ACE_SPO2 + "Button", WidgetNavigationDirection.LEFT, AMI_ACE_RESPIRATORY_RATE + "Button");
 		SetControllerNavigation(AMI_ACE_SPO2 + "Button", WidgetNavigationDirection.RIGHT, AMI_ACE_RESPIRATORY_RATE + "Button");
 		SetControllerNavigation(AMI_ACE_SPO2 + "Button", WidgetNavigationDirection.UP, "DiagnoseBloodPressureButton");
-		SetControllerNavigation(AMI_ACE_SPO2 + "Button", WidgetNavigationDirection.DOWN, "CloseButton");
-		SetControllerNavigation("CloseButton", WidgetNavigationDirection.UP, AMI_ACE_SPO2 + "Button");
+		SetControllerNavigation(AMI_ACE_SPO2 + "Button", WidgetNavigationDirection.DOWN, "DiagnoseAlarmButton");
+		SetControllerNavigation("DiagnosePinButton", WidgetNavigationDirection.UP, AMI_ACE_RESPIRATORY_RATE + "Button");
+		SetControllerNavigation("DiagnoseAlarmButton", WidgetNavigationDirection.UP, AMI_ACE_SPO2 + "Button");
 	}
 
 	override protected void OnMenuClose()
