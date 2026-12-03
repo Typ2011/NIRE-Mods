@@ -33,7 +33,7 @@ FrameWidgetClass {
   FrameWidgetClass "{69FD40A001000001}" {
    Name "BandageRow"
    Slot FrameWidgetSlot "{69FD40A001100001}" {
-    Anchor 0 0.082 1 0.212
+    Anchor 0 0.102 1 0.207
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -103,8 +103,8 @@ FrameWidgetClass {
        }
        Color 1 1 1 1
        Text "#RAMI-BANDAGE"
-       "Font Size" 26
-       "Min Font Size" 26
+       "Font Size" 23
+       "Min Font Size" 23
        "Horizontal Alignment" Center
        "Vertical Alignment" Center
       }
@@ -123,8 +123,8 @@ FrameWidgetClass {
        }
        Color 1 1 1 1
        Text "0"
-       "Font Size" 26
-       "Min Font Size" 26
+       "Font Size" 23
+       "Min Font Size" 23
        "Horizontal Alignment" Center
        "Vertical Alignment" Center
       }
@@ -135,7 +135,7 @@ FrameWidgetClass {
   FrameWidgetClass "{69FD40A002000001}" {
    Name "TourniquetRow"
    Slot FrameWidgetSlot "{69FD40A002100001}" {
-    Anchor 0 0.233 1 0.363
+    Anchor 0 0.217 1 0.322
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -205,8 +205,8 @@ FrameWidgetClass {
        }
        Color 1 1 1 1
        Text "#RAMI-TOURNIQUET"
-       "Font Size" 26
-       "Min Font Size" 26
+       "Font Size" 23
+       "Min Font Size" 23
        "Horizontal Alignment" Center
        "Vertical Alignment" Center
        Wrap 1
@@ -226,8 +226,110 @@ FrameWidgetClass {
        }
        Color 1 1 1 1
        Text "0"
-       "Font Size" 26
-       "Min Font Size" 26
+       "Font Size" 23
+       "Min Font Size" 23
+       "Horizontal Alignment" Center
+       "Vertical Alignment" Center
+      }
+     }
+    }
+   }
+  }
+  FrameWidgetClass "{A8D3F23001000001}" {
+   Name "SplintRow"
+   Slot FrameWidgetSlot "{A8D3F23001100001}" {
+    Anchor 0 0.332 1 0.437
+    PositionX 0
+    OffsetLeft 0
+    PositionY 0
+    OffsetTop 0
+    SizeX 0
+    OffsetRight 0
+    SizeY 0
+    OffsetBottom 0
+   }
+   {
+    ButtonWidgetClass "{A8D3F23001000002}" {
+     Name "SplintButton"
+     Slot FrameWidgetSlot "{A8D3F23001100002}" {
+      Anchor 0 0 1 1
+      PositionX 0
+      OffsetLeft 0
+      PositionY 0
+      OffsetTop 0
+      SizeX 0
+      OffsetRight 0
+      SizeY 0
+      OffsetBottom 0
+     }
+     Color 0.35 0.35 0.35 0.9
+    }
+    FrameWidgetClass "{A8D3F23001200001}" {
+     Name "SplintButtonContent"
+     Slot FrameWidgetSlot "{A8D3F23001300001}" {
+      Anchor 0 0 1 1
+      PositionX 0
+      OffsetLeft 0
+      PositionY 0
+      OffsetTop 0
+      SizeX 0
+      OffsetRight 0
+      SizeY 0
+      OffsetBottom 0
+     }
+     {
+      ItemPreviewWidgetClass "{A8D3F23001400001}" {
+       Name "SplintIcon"
+       Slot FrameWidgetSlot "{A8D3F23001500001}" {
+        Anchor 0 0 0.26 1
+        PositionX 0
+        OffsetLeft 0
+        PositionY 0
+        OffsetTop 0
+        SizeX 0
+        OffsetRight 0
+        SizeY 0
+        OffsetBottom 0
+       }
+       Color 1 1 1 1
+      }
+      TextWidgetClass "{A8D3F23001600001}" {
+       Name "SplintLabel"
+       Slot FrameWidgetSlot "{A8D3F23001700001}" {
+        Anchor 0.26 0 0.76 1
+        PositionX 0
+        OffsetLeft 0
+        PositionY 0
+        OffsetTop 0
+        SizeX 0
+        OffsetRight 0
+        SizeY 0
+        OffsetBottom 0
+       }
+       Color 1 1 1 1
+       Text "#RAMI-SPLINT"
+       "Font Size" 23
+       "Min Font Size" 23
+       "Horizontal Alignment" Center
+       "Vertical Alignment" Center
+      }
+      TextWidgetClass "{A8D3F23001800001}" {
+       Name "SplintCount"
+       Slot FrameWidgetSlot "{A8D3F23001900001}" {
+        Anchor 0.76 0 1 1
+        PositionX 0
+        OffsetLeft 0
+        PositionY 0
+        OffsetTop 0
+        SizeX 0
+        OffsetRight 0
+        SizeY 0
+        OffsetBottom 0
+       }
+       Color 1 1 1 1
+       Text "0"
+       "Font Size" 23
+       "Min Font Size" 23
        "Horizontal Alignment" Center
        "Vertical Alignment" Center
       }
@@ -238,7 +340,7 @@ FrameWidgetClass {
   FrameWidgetClass "{6A03280C01000001}" {
    Name "MedicalKitRow"
    Slot FrameWidgetSlot "{6A03280C01000002}" {
-    Anchor 0 0.384 1 0.514
+    Anchor 0 0.447 1 0.552
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -308,8 +410,8 @@ FrameWidgetClass {
        }
        Color 1 1 1 1
        Text "#RAMI-MEDICAL_KIT"
-       "Font Size" 26
-       "Min Font Size" 26
+       "Font Size" 23
+       "Min Font Size" 23
        "Horizontal Alignment" Center
        "Vertical Alignment" Center
       }
@@ -328,8 +430,8 @@ FrameWidgetClass {
        }
        Color 1 1 1 1
        Text "0"
-       "Font Size" 26
-       "Min Font Size" 26
+       "Font Size" 23
+       "Min Font Size" 23
        "Horizontal Alignment" Center
        "Vertical Alignment" Center
       }
@@ -340,7 +442,7 @@ FrameWidgetClass {
   TextWidgetClass "{69FD5918AF6414EB}" {
    Name "ForeigninventoryTitle"
    Slot FrameWidgetSlot "{69FD591933B37701}" {
-    Anchor 0 0.548 1 0.616
+    Anchor 0 0.581 1 0.641
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -358,7 +460,7 @@ FrameWidgetClass {
   PanelWidgetClass "{6B02F456C6B4C990}" {
    Name "ForeignInventoryTitleDivider"
    Slot FrameWidgetSlot "{6B02F456C6B4C7D3}" {
-    Anchor 0.3 0.618 0.7 0.621
+    Anchor 0.3 0.643 0.7 0.646
     OffsetRight 0
     OffsetBottom 0
    }
@@ -368,7 +470,7 @@ FrameWidgetClass {
   FrameWidgetClass "{69FD59063EC4294C}" {
    Name "BandageRowForeign"
    Slot FrameWidgetSlot "{69FD40A001100001}" {
-    Anchor 0 0.644 1 0.808
+    Anchor 0 0.665 1 0.770
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -438,8 +540,8 @@ FrameWidgetClass {
        }
        Color 1 1 1 1
        Text "#RAMI-BANDAGE"
-       "Font Size" 26
-       "Min Font Size" 26
+       "Font Size" 23
+       "Min Font Size" 23
        "Horizontal Alignment" Center
        "Vertical Alignment" Center
       }
@@ -458,8 +560,8 @@ FrameWidgetClass {
        }
        Color 1 1 1 1
        Text "0"
-       "Font Size" 26
-       "Min Font Size" 26
+       "Font Size" 23
+       "Min Font Size" 23
        "Horizontal Alignment" Center
        "Vertical Alignment" Center
       }
@@ -470,7 +572,7 @@ FrameWidgetClass {
   FrameWidgetClass "{69FD59063EC674AA}" {
    Name "TourniquetRowForeign"
    Slot FrameWidgetSlot "{69FD40A002100001}" {
-    Anchor 0 0.836 1 1
+    Anchor 0 0.780 1 0.885
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -540,8 +642,8 @@ FrameWidgetClass {
        }
        Color 1 1 1 1
        Text "#RAMI-TOURNIQUET"
-       "Font Size" 26
-       "Min Font Size" 26
+       "Font Size" 23
+       "Min Font Size" 23
        "Horizontal Alignment" Center
        "Vertical Alignment" Center
        Wrap 1
@@ -561,8 +663,110 @@ FrameWidgetClass {
        }
        Color 1 1 1 1
        Text "0"
-       "Font Size" 26
-       "Min Font Size" 26
+       "Font Size" 23
+       "Min Font Size" 23
+       "Horizontal Alignment" Center
+       "Vertical Alignment" Center
+      }
+     }
+    }
+   }
+  }
+  FrameWidgetClass "{A8D3F23400000001}" {
+   Name "SplintRowForeign"
+   Slot FrameWidgetSlot "{A8D3F23400000002}" {
+    Anchor 0 0.895 1 1
+    PositionX 0
+    OffsetLeft 0
+    PositionY 0
+    OffsetTop 0
+    SizeX 0
+    OffsetRight 0
+    SizeY 0
+    OffsetBottom 0
+   }
+   {
+    ButtonWidgetClass "{A8D3F23400000003}" {
+     Name "SplintButtonForeign"
+     Slot FrameWidgetSlot "{A8D3F23400000004}" {
+      Anchor 0 0 1 1
+      PositionX 0
+      OffsetLeft 0
+      PositionY 0
+      OffsetTop 0
+      SizeX 0
+      OffsetRight 0
+      SizeY 0
+      OffsetBottom 0
+     }
+     Color 0.35 0.35 0.35 0.9
+    }
+    FrameWidgetClass "{A8D3F23400000005}" {
+     Name "SplintButtonContentForeign"
+     Slot FrameWidgetSlot "{A8D3F23400000006}" {
+      Anchor 0 0 1 1
+      PositionX 0
+      OffsetLeft 0
+      PositionY 0
+      OffsetTop 0
+      SizeX 0
+      OffsetRight 0
+      SizeY 0
+      OffsetBottom 0
+     }
+     {
+      ItemPreviewWidgetClass "{A8D3F23400000007}" {
+       Name "SplintIconForeign"
+       Slot FrameWidgetSlot "{A8D3F23400000008}" {
+        Anchor 0 0 0.26 1
+        PositionX 0
+        OffsetLeft 0
+        PositionY 0
+        OffsetTop 0
+        SizeX 0
+        OffsetRight 0
+        SizeY 0
+        OffsetBottom 0
+       }
+       Color 1 1 1 1
+      }
+      TextWidgetClass "{A8D3F23400000009}" {
+       Name "SplintLabelForeign"
+       Slot FrameWidgetSlot "{A8D3F2340000000A}" {
+        Anchor 0.26 0 0.76 1
+        PositionX 0
+        OffsetLeft 0
+        PositionY 0
+        OffsetTop 0
+        SizeX 0
+        OffsetRight 0
+        SizeY 0
+        OffsetBottom 0
+       }
+       Color 1 1 1 1
+       Text "#RAMI-SPLINT"
+       "Font Size" 23
+       "Min Font Size" 23
+       "Horizontal Alignment" Center
+       "Vertical Alignment" Center
+      }
+      TextWidgetClass "{A8D3F2340000000B}" {
+       Name "SplintCountForeign"
+       Slot FrameWidgetSlot "{A8D3F2340000000C}" {
+        Anchor 0.76 0 1 1
+        PositionX 0
+        OffsetLeft 0
+        PositionY 0
+        OffsetTop 0
+        SizeX 0
+        OffsetRight 0
+        SizeY 0
+        OffsetBottom 0
+       }
+       Color 1 1 1 1
+       Text "0"
+       "Font Size" 23
+       "Min Font Size" 23
        "Horizontal Alignment" Center
        "Vertical Alignment" Center
       }

@@ -2,6 +2,7 @@ enum RAMI_ETreatmentType
 {
 	BANDAGE = 1,
 	TOURNIQUET = 4,
+	SPLINT,
 	EPINEPHRINE = 101,
 	MORPHINE,
 	NALOXONE,

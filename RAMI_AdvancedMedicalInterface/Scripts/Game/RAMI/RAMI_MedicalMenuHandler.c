@@ -120,6 +120,8 @@ class RAMI_MedicalMenuHandler : ScriptedWidgetEventHandler
 			widgetName == "MedicalKitCount"
 		)
 			m_Menu.UseMedicalKit();
+		else if (widgetName.StartsWith("Splint"))
+			m_Menu.UseSplint(widgetName.Contains("Foreign"));
 		else if (widgetName == "CloseButton")
 			m_Menu.CloseMenu();
 		else if (!m_Menu.UseMedicationWidget(widgetName))

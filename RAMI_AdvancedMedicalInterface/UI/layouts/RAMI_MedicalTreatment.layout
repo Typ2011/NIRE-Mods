@@ -33,7 +33,7 @@ FrameWidgetClass {
   FrameWidgetClass "{A8D3F21C6B9047E3}" {
    Name "InventoryFrame"
    Slot FrameWidgetSlot "{A8D3F21C6B9047E4}" {
-    Anchor 0 0.1 0.35 0.9
+    Anchor 0 0.1 0.35 0.94
     PositionX 0
     OffsetLeft 0
     PositionY -108
@@ -159,7 +159,7 @@ FrameWidgetClass {
     OffsetBottom 0
    }
    Color 1 0 0 1
-   Text "#RAMI-MEDICATIONS"
+   Text "#RAMI-ONGOING_TREATMENTS"
    "Font Size" 24
    "Min Font Size" 18
    "Vertical Alignment" Center
@@ -832,7 +832,7 @@ FrameWidgetClass {
   TextWidgetClass "{69FD01A334A54866}" {
    Name "TreatmentStatus"
    Slot FrameWidgetSlot "{69FC2111BF12AF4E}" {
-    Anchor 0 0.9 0.35 1
+    Anchor 0 0.94 0.35 1
     PositionX 0
     OffsetLeft 0
     PositionY 0
@@ -842,9 +842,8 @@ FrameWidgetClass {
     SizeY -64.8
     OffsetBottom 0
    }
-   Text "#RAMI-SELECT_BODY_REGION_TO_TREAT"
-   "Font Size" 35
-   "Min Font Size" 30
+   "Font Size" 23
+   "Min Font Size" 16
    "Horizontal Alignment" Center
    "Vertical Alignment" Center
    Wrap 1

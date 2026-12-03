@@ -148,6 +148,11 @@ modded class SCR_PlayerController
 	protected ECharacterHitZoneGroup m_RAMI_InventoryRegion;
 	protected int m_RAMI_BandageCount;
 	protected int m_RAMI_TourniquetCount;
+	protected static const int RAMI_CAN_BANDAGE_FLAG = 1;
+	protected static const int RAMI_CAN_TOURNIQUET_FLAG = 2;
+	protected static const int RAMI_SPLINT_ACTIVE_FLAG = 4;
+	protected int m_RAMI_SplintCount;
+	protected bool m_RAMI_SplintActive;
 	protected bool m_RAMI_CanBandage;
 	protected bool m_RAMI_CanTourniquet;
 	protected ResourceName m_RAMI_BandagePrefab;
@@ -203,6 +208,9 @@ modded class SCR_PlayerController
 
 		if (treatmentType == RAMI_ETreatmentType.BANDAGE || treatmentType == RAMI_ETreatmentType.TOURNIQUET)
 			return itemComponent.GetAttributes().GetCommonType() == treatmentType;
+
+		if (treatmentType == RAMI_ETreatmentType.SPLINT)
+			return item.GetPrefabData() && item.GetPrefabData().GetPrefabName() == SCR_CharacterDamageManagerComponent.RAMI_SPLINT_PREFAB;
 
 		ResourceName medicationPrefab = RAMI_GetMedicationPrefab(treatmentType);
 		if (medicationPrefab.IsEmpty() || !item.GetPrefabData())
@@ -263,7 +271,11 @@ modded class SCR_PlayerController
 
 	bool RAMI_IsTreatmentTargetInRange(IEntity target)
 	{
-		IEntity user = GetControlledEntity();
+		return RAMI_IsTreatmentPairInRange(GetControlledEntity(), target);
+	}
+
+	static bool RAMI_IsTreatmentPairInRange(IEntity user, IEntity target)
+	{
 		if (!user || !target)
 			return false;
 		if (vector.Distance(user.GetOrigin(), target.GetOrigin()) <= 5)
@@ -271,6 +283,16 @@ modded class SCR_PlayerController
 
 		IEntity vehicle = CompartmentAccessComponent.GetVehicleIn(user);
 		return vehicle && vehicle == CompartmentAccessComponent.GetVehicleIn(target);
+	}
+
+	static bool RAMI_IsQualifiedMedic(SCR_ChimeraCharacter character)
+	{
+		if (!character)
+			return false;
+
+		array<SCR_EGroupRole> medicRoles = {SCR_EGroupRole.MEDIC};
+		array<EEditableEntityLabel> medicLabels = {EEditableEntityLabel.ROLE_MEDIC};
+		return character.HasRole(medicRoles) || character.HasLabel(medicLabels);
 	}
 
 	void RAMI_SetTreatmentTarget(SCR_ConsumableItemComponent consumable, SCR_ChimeraCharacter target, ECharacterHitZoneGroup region)
@@ -534,6 +556,27 @@ modded class SCR_PlayerController
 					values += string.Format("%1\n%2\n%3", peakValue, halfValue, strengthValue);
 				}
 			}
+		}
+
+		array<ECharacterHitZoneGroup> limbs = {ECharacterHitZoneGroup.LEFTARM, ECharacterHitZoneGroup.RIGHTARM, ECharacterHitZoneGroup.LEFTLEG, ECharacterHitZoneGroup.RIGHTLEG};
+		array<string> limbLabels = {"#RAMI-LEFT_ARM", "#RAMI-RIGHT_ARM", "#RAMI-LEFT_LEG", "#RAMI-RIGHT_LEG"};
+		bool firstSplint = true;
+		foreach (int index, ECharacterHitZoneGroup limb : limbs)
+		{
+			int remaining = damageManager.RAMI_GetSplintTime(limb);
+			if (remaining <= 0)
+				continue;
+
+			if (!labels.IsEmpty())
+			{
+				values += "\n";
+				if (firstSplint)
+					labels += "\n";
+			}
+
+			labels += "\n#RAMI-SPLINT " + limbLabels[index];
+			values += RAMI_FormatMedicationTime(remaining);
+			firstSplint = false;
 		}
 
 		if (labels.IsEmpty())
@@ -858,11 +901,13 @@ modded class SCR_PlayerController
 		if (!RAMI_IsTreatmentTargetInRange(target))
 		{
 			if (Replication.IsServer())
-				RAMI_SetTreatmentInventory(targetId, region, 0, 0, false, false, string.Empty, string.Empty);
-			Rpc(RAMI_RpcDo_SetTreatmentInventory, targetId, region, 0, 0, false, false, string.Empty, string.Empty);
+				RAMI_SetTreatmentInventory(targetId, region, 0, 0, false, false, string.Empty, string.Empty, 0, false);
+			Rpc(RAMI_RpcDo_SetTreatmentInventory, targetId, region, 0, 0, 0, 0, string.Empty, string.Empty);
 			return;
 		}
 
+		int splintCount;
+		bool splintActive = damageManager.RAMI_GetSplintTime(region) > 0;
 		int bandageCount;
 		int tourniquetCount;
 		bool canBandage;
@@ -878,6 +923,9 @@ modded class SCR_PlayerController
 			InventoryItemComponent itemComponent = InventoryItemComponent.Cast(item.FindComponent(InventoryItemComponent));
 			if (!itemComponent || !itemComponent.GetAttributes())
 				continue;
+
+			if (RAMI_ItemMatchesTreatment(item, RAMI_ETreatmentType.SPLINT))
+				splintCount++;
 
 			int commonType = itemComponent.GetAttributes().GetCommonType();
 			if (commonType != 1 && commonType != 4)
@@ -909,31 +957,55 @@ modded class SCR_PlayerController
 		}
 
 		if (Replication.IsServer())
-			RAMI_SetTreatmentInventory(targetId, region, bandageCount, tourniquetCount, canBandage, canTourniquet, bandagePrefab, tourniquetPrefab);
-		Rpc(RAMI_RpcDo_SetTreatmentInventory, targetId, region, bandageCount, tourniquetCount, canBandage, canTourniquet, bandagePrefab, tourniquetPrefab);
+			RAMI_SetTreatmentInventory(targetId, region, bandageCount, tourniquetCount, canBandage, canTourniquet, bandagePrefab, tourniquetPrefab, splintCount, splintActive);
+
+		// Pack availability flags to stay within the eight-argument RPC limit.
+		int flags;
+		if (canBandage)
+			flags |= RAMI_CAN_BANDAGE_FLAG;
+		if (canTourniquet)
+			flags |= RAMI_CAN_TOURNIQUET_FLAG;
+		if (splintActive)
+			flags |= RAMI_SPLINT_ACTIVE_FLAG;
+		Rpc(RAMI_RpcDo_SetTreatmentInventory, targetId, region, bandageCount, tourniquetCount, splintCount, flags, bandagePrefab, tourniquetPrefab);
 	}
 
 	[RplRpc(RplChannel.Reliable, RplRcver.Owner)]
-	protected void RAMI_RpcDo_SetTreatmentInventory(RplId targetId, ECharacterHitZoneGroup region, int bandageCount, int tourniquetCount, bool canBandage, bool canTourniquet, ResourceName bandagePrefab, ResourceName tourniquetPrefab)
+	protected void RAMI_RpcDo_SetTreatmentInventory(RplId targetId, ECharacterHitZoneGroup region, int bandageCount, int tourniquetCount, int splintCount, int flags, ResourceName bandagePrefab, ResourceName tourniquetPrefab)
 	{
-		RAMI_SetTreatmentInventory(targetId, region, bandageCount, tourniquetCount, canBandage, canTourniquet, bandagePrefab, tourniquetPrefab);
+		bool canBandage = (flags & RAMI_CAN_BANDAGE_FLAG) != 0;
+		bool canTourniquet = (flags & RAMI_CAN_TOURNIQUET_FLAG) != 0;
+		bool splintActive = (flags & RAMI_SPLINT_ACTIVE_FLAG) != 0;
+		RAMI_SetTreatmentInventory(targetId, region, bandageCount, tourniquetCount, canBandage, canTourniquet, bandagePrefab, tourniquetPrefab, splintCount, splintActive);
 	}
 
-	protected void RAMI_SetTreatmentInventory(RplId targetId, ECharacterHitZoneGroup region, int bandageCount, int tourniquetCount, bool canBandage, bool canTourniquet, ResourceName bandagePrefab, ResourceName tourniquetPrefab)
+	protected void RAMI_SetTreatmentInventory(RplId targetId, ECharacterHitZoneGroup region, int bandageCount, int tourniquetCount, bool canBandage, bool canTourniquet, ResourceName bandagePrefab, ResourceName tourniquetPrefab, int splintCount, bool splintActive)
 	{
 		m_RAMI_InventoryTargetId = targetId;
 		m_RAMI_InventoryRegion = region;
 		m_RAMI_BandageCount = bandageCount;
 		m_RAMI_TourniquetCount = tourniquetCount;
+		m_RAMI_SplintCount = splintCount;
+		m_RAMI_SplintActive = splintActive;
 		m_RAMI_CanBandage = canBandage;
 		m_RAMI_CanTourniquet = canTourniquet;
 		m_RAMI_BandagePrefab = bandagePrefab;
 		m_RAMI_TourniquetPrefab = tourniquetPrefab;
 	}
 
+	bool RAMI_GetSplintInventory(SCR_CharacterDamageManagerComponent damageManager, ECharacterHitZoneGroup region, out int count, out bool active)
+	{
+		if (!damageManager || Replication.FindItemId(damageManager) != m_RAMI_InventoryTargetId || region != m_RAMI_InventoryRegion)
+			return false;
+
+		count = m_RAMI_SplintCount;
+		active = m_RAMI_SplintActive;
+		return true;
+	}
+
 	void RAMI_RequestForeignTreatment(SCR_CharacterDamageManagerComponent damageManager, ECharacterHitZoneGroup region, int commonType)
 	{
-		if (!damageManager || (commonType != RAMI_ETreatmentType.BANDAGE && commonType != RAMI_ETreatmentType.TOURNIQUET && RAMI_GetMedicationPrefab(commonType).IsEmpty()))
+		if (!damageManager || (commonType != RAMI_ETreatmentType.BANDAGE && commonType != RAMI_ETreatmentType.TOURNIQUET && commonType != RAMI_ETreatmentType.SPLINT && RAMI_GetMedicationPrefab(commonType).IsEmpty()))
 			return;
 
 		RplId targetId = Replication.FindItemId(damageManager);
@@ -974,7 +1046,7 @@ modded class SCR_PlayerController
 	protected void RAMI_PrepareForeignTreatment(RplId targetId, ECharacterHitZoneGroup region, int commonType)
 	{
 		RplId itemId = RplId.Invalid();
-		if (commonType != RAMI_ETreatmentType.BANDAGE && commonType != RAMI_ETreatmentType.TOURNIQUET && RAMI_GetMedicationPrefab(commonType).IsEmpty())
+		if (commonType != RAMI_ETreatmentType.BANDAGE && commonType != RAMI_ETreatmentType.TOURNIQUET && commonType != RAMI_ETreatmentType.SPLINT && RAMI_GetMedicationPrefab(commonType).IsEmpty())
 		{
 			Rpc(RAMI_RpcDo_PrepareForeignTreatment, targetId, region, commonType, itemId, false);
 			return;

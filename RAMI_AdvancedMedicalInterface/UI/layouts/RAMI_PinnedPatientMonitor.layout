@@ -145,7 +145,7 @@ FrameWidgetClass {
      }
      "Ignore Cursor" 1
      Color 1 1 1 1
-     Text "#RAMI-MONITOR_ALARM_ON"
+     Text "#RAMI-MONITOR_ALARM_OFF"
      "Font Size" 12
      "Min Font Size" 12
     }

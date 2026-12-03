@@ -52,8 +52,6 @@ class RAMI_MedicalMenuUI : MenuBase
 	protected TextWidget m_CloseText;
 	protected bool m_IsPatientWindowOpen;
 	protected string m_CurrentPageName;
-	protected int m_ButtonTextColor;
-	protected bool m_ColorblindMode;
 	protected bool m_IsMedicationPage;
 	protected bool m_IsHeartRateMonitored;
 	protected bool m_IsBloodPressureMonitored;
@@ -97,24 +95,31 @@ class RAMI_MedicalMenuUI : MenuBase
 	protected Widget m_ForeignInventoryTitleDivider;
 	protected Widget m_BandageRowForeign;
 	protected Widget m_TourniquetRowForeign;
+	protected Widget m_SplintRowForeign;
 	protected Widget m_MedicalKitRow;
 	protected ButtonWidget m_BandageButton;
 	protected ButtonWidget m_TourniquetButton;
+	protected ButtonWidget m_SplintButton;
 	protected ButtonWidget m_MedicalKitButton;
 	protected Widget m_BandageButtonContent;
 	protected Widget m_TourniquetButtonContent;
+	protected Widget m_SplintButtonContent;
 	protected Widget m_MedicalKitButtonContent;
 	protected TextWidget m_BandageCount;
 	protected TextWidget m_TourniquetCount;
+	protected TextWidget m_SplintCount;
 	protected TextWidget m_MedicalKitCount;
 	protected TextWidget m_BandageLabel;
 	protected TextWidget m_TourniquetLabel;
+	protected TextWidget m_SplintLabel;
 	protected TextWidget m_MedicalKitLabel;
 	protected ItemPreviewWidget m_BandageIcon;
 	protected ItemPreviewWidget m_TourniquetIcon;
+	protected ItemPreviewWidget m_SplintIcon;
 	protected ItemPreviewWidget m_MedicalKitIcon;
 	protected ButtonWidget m_BandageButtonForeign;
 	protected ButtonWidget m_TourniquetButtonForeign;
+	protected ButtonWidget m_SplintButtonForeign;
 	protected ButtonWidget m_AdvancedCPRButton;
 	protected TextWidget m_AdvancedCPRText;
 	protected ButtonWidget m_AdvancedCarryButton;
@@ -125,12 +130,16 @@ class RAMI_MedicalMenuUI : MenuBase
 	protected ButtonWidget m_AdvancedLoadVehicleButton;
 	protected Widget m_BandageButtonContentForeign;
 	protected Widget m_TourniquetButtonContentForeign;
+	protected Widget m_SplintButtonContentForeign;
 	protected TextWidget m_BandageCountForeign;
 	protected TextWidget m_TourniquetCountForeign;
+	protected TextWidget m_SplintCountForeign;
 	protected TextWidget m_BandageLabelForeign;
 	protected TextWidget m_TourniquetLabelForeign;
+	protected TextWidget m_SplintLabelForeign;
 	protected ItemPreviewWidget m_BandageIconForeign;
 	protected ItemPreviewWidget m_TourniquetIconForeign;
+	protected ItemPreviewWidget m_SplintIconForeign;
 	protected ref array<RAMI_ETreatmentType> m_MedicationTypes = {
 		RAMI_ETreatmentType.EPINEPHRINE,
 		RAMI_ETreatmentType.MORPHINE,
@@ -320,7 +329,6 @@ class RAMI_MedicalMenuUI : MenuBase
 
 		m_Handler = new RAMI_MedicalMenuHandler(this);
 		m_CloseButton.AddHandler(m_Handler);
-		LoadUISettings();
 
 		array<string> pageButtons = {
 			"PageTriage",
@@ -376,35 +384,6 @@ class RAMI_MedicalMenuUI : MenuBase
 		GetGame().GetCallqueue().CallLater(RegisterCloseActions, 250);
 	}
 
-	protected void LoadUISettings()
-	{
-		BaseContainer settings = RAMI_UISettingsModule.GetInstance();
-		if (!settings)
-			return;
-
-		settings.Get(RAMI_UISettingsModule.BUTTON_TEXT_COLOR, m_ButtonTextColor);
-		settings.Get(RAMI_UISettingsModule.COLORBLIND_MODE, m_ColorblindMode);
-		if (m_ButtonTextColor < 0 || m_ButtonTextColor >= RAMI_UISettingsModule.BUTTON_TEXT_COLOR_COUNT)
-			m_ButtonTextColor = 0;
-	}
-
-	protected Color GetButtonTextColor(Color defaultColor)
-	{
-		switch (m_ButtonTextColor)
-		{
-			case 1: return Color.White;
-			case 2: return Color.FromSRGBA(255, 220, 0, 255);
-			case 3: return Color.FromSRGBA(86, 180, 233, 255);
-			case 4: return Color.Black;
-			case 5: return Color.FromSRGBA(229, 57, 53, 255);
-			case 6: return Color.FromSRGBA(255, 152, 0, 255);
-			case 7: return Color.FromSRGBA(67, 160, 71, 255);
-			case 8: return Color.FromSRGBA(30, 136, 229, 255);
-			case 9: return Color.FromSRGBA(216, 27, 96, 255);
-		}
-		return defaultColor;
-	}
-
 	protected void ApplyButtonTextContrast(TextWidget text)
 	{
 		if (!text)
@@ -442,7 +421,7 @@ class RAMI_MedicalMenuUI : MenuBase
 				text.SetBold(true);
 			if (text)
 			{
-				text.SetColor(GetButtonTextColor(Color.Black));
+				text.SetColor(Color.Black);
 				ApplyButtonTextContrast(text);
 			}
 		}
@@ -451,7 +430,9 @@ class RAMI_MedicalMenuUI : MenuBase
 			"BandageLabel",
 			"BandageCount",
 			"TourniquetLabel",
+			"SplintLabel",
 			"TourniquetCount",
+			"SplintCount",
 			"MedicalKitLabel",
 			"MedicalKitCount",
 			"MedicationSalineToggleLabel",
@@ -463,14 +444,14 @@ class RAMI_MedicalMenuUI : MenuBase
 			if (text)
 			{
 				text.SetBold(true);
-				text.SetColor(GetButtonTextColor(Color.Black));
+				text.SetColor(Color.Black);
 				ApplyButtonTextContrast(text);
 			}
 			text = TextWidget.Cast(root.FindAnyWidget(widgetName + "Foreign"));
 			if (text)
 			{
 				text.SetBold(true);
-				text.SetColor(GetButtonTextColor(Color.Black));
+				text.SetColor(Color.Black);
 				ApplyButtonTextContrast(text);
 			}
 		}
@@ -484,25 +465,25 @@ class RAMI_MedicalMenuUI : MenuBase
 			if (label)
 			{
 				label.SetBold(true);
-				label.SetColor(GetButtonTextColor(Color.Black));
+				label.SetColor(Color.Black);
 				ApplyButtonTextContrast(label);
 			}
 			if (count)
 			{
 				count.SetBold(true);
-				count.SetColor(GetButtonTextColor(Color.Black));
+				count.SetColor(Color.Black);
 				ApplyButtonTextContrast(count);
 			}
 			if (labelForeign)
 			{
 				labelForeign.SetBold(true);
-				labelForeign.SetColor(GetButtonTextColor(Color.Black));
+				labelForeign.SetColor(Color.Black);
 				ApplyButtonTextContrast(labelForeign);
 			}
 			if (countForeign)
 			{
 				countForeign.SetBold(true);
-				countForeign.SetColor(GetButtonTextColor(Color.Black));
+				countForeign.SetColor(Color.Black);
 				ApplyButtonTextContrast(countForeign);
 			}
 		}
@@ -1085,6 +1066,12 @@ class RAMI_MedicalMenuUI : MenuBase
 				return m_TourniquetButtonForeign;
 			return m_TourniquetButton;
 		}
+		if (widgetName.StartsWith("Splint"))
+		{
+			if (treatmentForeign)
+				return m_SplintButtonForeign;
+			return m_SplintButton;
+		}
 		if (widgetName.StartsWith("MedicalKit"))
 			return m_MedicalKitButton;
 		if (button && (widgetName == "CloseButton" || widgetName == "DiagnoseHeartRateButton" || widgetName == "DiagnoseBloodPressureButton" || widgetName == "DiagnosePinButton" || widgetName == "DiagnoseAlarmButton" || widgetName.StartsWith("Advanced") || widgetName.StartsWith("Medication") || widgetName.StartsWith("PatientAction")))
@@ -1188,7 +1175,7 @@ class RAMI_MedicalMenuUI : MenuBase
 		if (highlighted)
 			text.SetColor(Color.White);
 		else
-			text.SetColor(GetButtonTextColor(Color.Black));
+			text.SetColor(Color.Black);
 		ApplyButtonTextContrast(text);
 	}
 
@@ -1456,7 +1443,7 @@ class RAMI_MedicalMenuUI : MenuBase
 				else if (isDead)
 					nameText.SetColor(Color.FromSRGBA(192, 192, 192, 230));
 				else
-					nameText.SetColor(GetButtonTextColor(Color.Black));
+					nameText.SetColor(Color.Black);
 				ApplyButtonTextContrast(nameText);
 			}
 		}
@@ -1596,24 +1583,31 @@ class RAMI_MedicalMenuUI : MenuBase
 		m_ForeignInventoryTitleDivider = null;
 		m_BandageRowForeign = null;
 		m_TourniquetRowForeign = null;
+		m_SplintRowForeign = null;
 		m_MedicalKitRow = null;
 		m_BandageButton = null;
 		m_TourniquetButton = null;
+		m_SplintButton = null;
 		m_MedicalKitButton = null;
 		m_BandageButtonContent = null;
 		m_TourniquetButtonContent = null;
+		m_SplintButtonContent = null;
 		m_MedicalKitButtonContent = null;
 		m_BandageCount = null;
 		m_TourniquetCount = null;
+		m_SplintCount = null;
 		m_MedicalKitCount = null;
 		m_BandageLabel = null;
 		m_TourniquetLabel = null;
+		m_SplintLabel = null;
 		m_MedicalKitLabel = null;
 		m_BandageIcon = null;
 		m_TourniquetIcon = null;
+		m_SplintIcon = null;
 		m_MedicalKitIcon = null;
 		m_BandageButtonForeign = null;
 		m_TourniquetButtonForeign = null;
+		m_SplintButtonForeign = null;
 		m_AdvancedCPRButton = null;
 		m_AdvancedCPRText = null;
 		m_AdvancedCarryButton = null;
@@ -1624,12 +1618,16 @@ class RAMI_MedicalMenuUI : MenuBase
 		m_AdvancedLoadVehicleButton = null;
 		m_BandageButtonContentForeign = null;
 		m_TourniquetButtonContentForeign = null;
+		m_SplintButtonContentForeign = null;
 		m_BandageCountForeign = null;
 		m_TourniquetCountForeign = null;
+		m_SplintCountForeign = null;
 		m_BandageLabelForeign = null;
 		m_TourniquetLabelForeign = null;
+		m_SplintLabelForeign = null;
 		m_BandageIconForeign = null;
 		m_TourniquetIconForeign = null;
+		m_SplintIconForeign = null;
 		m_BodyZoneHead = null;
 		m_BodyZoneChest = null;
 		m_BodyZoneAbdomen = null;
@@ -1929,9 +1927,11 @@ class RAMI_MedicalMenuUI : MenuBase
 		{
 			itemButtons.Insert(m_BandageButton);
 			itemButtons.Insert(m_TourniquetButton);
+			itemButtons.Insert(m_SplintButton);
 			itemButtons.Insert(m_MedicalKitButton);
 			itemButtons.Insert(m_BandageButtonForeign);
 			itemButtons.Insert(m_TourniquetButtonForeign);
+			itemButtons.Insert(m_SplintButtonForeign);
 		}
 
 		array<string> availableItems = {};
@@ -2077,24 +2077,31 @@ class RAMI_MedicalMenuUI : MenuBase
 		m_ForeignInventoryTitleDivider = inventoryWidgets.FindAnyWidget("ForeignInventoryTitleDivider");
 		m_BandageRowForeign = inventoryWidgets.FindAnyWidget("BandageRowForeign");
 		m_TourniquetRowForeign = inventoryWidgets.FindAnyWidget("TourniquetRowForeign");
+		m_SplintRowForeign = inventoryWidgets.FindAnyWidget("SplintRowForeign");
 		m_MedicalKitRow = inventoryWidgets.FindAnyWidget("MedicalKitRow");
 		m_BandageButton = ButtonWidget.Cast(inventoryWidgets.FindAnyWidget("BandageButton"));
 		m_TourniquetButton = ButtonWidget.Cast(inventoryWidgets.FindAnyWidget("TourniquetButton"));
+		m_SplintButton = ButtonWidget.Cast(inventoryWidgets.FindAnyWidget("SplintButton"));
 		m_MedicalKitButton = ButtonWidget.Cast(inventoryWidgets.FindAnyWidget("MedicalKitButton"));
 		m_BandageButtonContent = inventoryWidgets.FindAnyWidget("BandageButtonContent");
 		m_TourniquetButtonContent = inventoryWidgets.FindAnyWidget("TourniquetButtonContent");
+		m_SplintButtonContent = inventoryWidgets.FindAnyWidget("SplintButtonContent");
 		m_MedicalKitButtonContent = inventoryWidgets.FindAnyWidget("MedicalKitButtonContent");
 		m_BandageCount = TextWidget.Cast(inventoryWidgets.FindAnyWidget("BandageCount"));
 		m_TourniquetCount = TextWidget.Cast(inventoryWidgets.FindAnyWidget("TourniquetCount"));
+		m_SplintCount = TextWidget.Cast(inventoryWidgets.FindAnyWidget("SplintCount"));
 		m_MedicalKitCount = TextWidget.Cast(inventoryWidgets.FindAnyWidget("MedicalKitCount"));
 		m_BandageLabel = TextWidget.Cast(inventoryWidgets.FindAnyWidget("BandageLabel"));
 		m_TourniquetLabel = TextWidget.Cast(inventoryWidgets.FindAnyWidget("TourniquetLabel"));
+		m_SplintLabel = TextWidget.Cast(inventoryWidgets.FindAnyWidget("SplintLabel"));
 		m_MedicalKitLabel = TextWidget.Cast(inventoryWidgets.FindAnyWidget("MedicalKitLabel"));
 		m_BandageIcon = ItemPreviewWidget.Cast(inventoryWidgets.FindAnyWidget("BandageIcon"));
 		m_TourniquetIcon = ItemPreviewWidget.Cast(inventoryWidgets.FindAnyWidget("TourniquetIcon"));
+		m_SplintIcon = ItemPreviewWidget.Cast(inventoryWidgets.FindAnyWidget("SplintIcon"));
 		m_MedicalKitIcon = ItemPreviewWidget.Cast(inventoryWidgets.FindAnyWidget("MedicalKitIcon"));
 		m_BandageButtonForeign = ButtonWidget.Cast(inventoryWidgets.FindAnyWidget("BandageButtonForeign"));
 		m_TourniquetButtonForeign = ButtonWidget.Cast(inventoryWidgets.FindAnyWidget("TourniquetButtonForeign"));
+		m_SplintButtonForeign = ButtonWidget.Cast(inventoryWidgets.FindAnyWidget("SplintButtonForeign"));
 		m_AdvancedCPRButton = ButtonWidget.Cast(m_PageRoot.FindAnyWidget("AdvancedCPRButton"));
 		m_AdvancedCPRText = TextWidget.Cast(m_PageRoot.FindAnyWidget("AdvancedCPRText"));
 		m_AdvancedCarryButton = ButtonWidget.Cast(m_PageRoot.FindAnyWidget("AdvancedCarryButton"));
@@ -2105,12 +2112,18 @@ class RAMI_MedicalMenuUI : MenuBase
 		m_AdvancedLoadVehicleButton = ButtonWidget.Cast(m_PageRoot.FindAnyWidget("AdvancedLoadVehicleButton"));
 		m_BandageButtonContentForeign = inventoryWidgets.FindAnyWidget("BandageButtonContentForeign");
 		m_TourniquetButtonContentForeign = inventoryWidgets.FindAnyWidget("TourniquetButtonContentForeign");
+		m_SplintButtonContentForeign = inventoryWidgets.FindAnyWidget("SplintButtonContentForeign");
 		m_BandageCountForeign = TextWidget.Cast(inventoryWidgets.FindAnyWidget("BandageCountForeign"));
 		m_TourniquetCountForeign = TextWidget.Cast(inventoryWidgets.FindAnyWidget("TourniquetCountForeign"));
+		m_SplintCountForeign = TextWidget.Cast(inventoryWidgets.FindAnyWidget("SplintCountForeign"));
 		m_BandageLabelForeign = TextWidget.Cast(inventoryWidgets.FindAnyWidget("BandageLabelForeign"));
 		m_TourniquetLabelForeign = TextWidget.Cast(inventoryWidgets.FindAnyWidget("TourniquetLabelForeign"));
+		m_SplintLabelForeign = TextWidget.Cast(inventoryWidgets.FindAnyWidget("SplintLabelForeign"));
 		m_BandageIconForeign = ItemPreviewWidget.Cast(inventoryWidgets.FindAnyWidget("BandageIconForeign"));
 		m_TourniquetIconForeign = ItemPreviewWidget.Cast(inventoryWidgets.FindAnyWidget("TourniquetIconForeign"));
+		m_SplintIconForeign = ItemPreviewWidget.Cast(inventoryWidgets.FindAnyWidget("SplintIconForeign"));
+		SetTreatmentPreviewFromPrefab(m_SplintIcon, SCR_CharacterDamageManagerComponent.RAMI_SPLINT_PREFAB);
+		SetTreatmentPreviewFromPrefab(m_SplintIconForeign, SCR_CharacterDamageManagerComponent.RAMI_SPLINT_PREFAB);
 		m_BodyZoneHead = ImageWidget.Cast(m_PageRoot.FindAnyWidget("BodyZoneHead"));
 		m_BodyZoneChest = ImageWidget.Cast(m_PageRoot.FindAnyWidget("BodyZoneChest"));
 		m_BodyZoneAbdomen = ImageWidget.Cast(m_PageRoot.FindAnyWidget("BodyZoneAbdomen"));
@@ -2228,10 +2241,15 @@ class RAMI_MedicalMenuUI : MenuBase
 			"BandageLabel",
 			"BandageCount",
 			"TourniquetButton",
+			"SplintButton",
 			"TourniquetButtonContent",
+			"SplintButtonContent",
 			"TourniquetIcon",
+			"SplintIcon",
 			"TourniquetLabel",
+			"SplintLabel",
 			"TourniquetCount",
+			"SplintCount",
 			"MedicalKitButton",
 			"MedicalKitButtonContent",
 			"MedicalKitIcon",
@@ -2243,10 +2261,15 @@ class RAMI_MedicalMenuUI : MenuBase
 			"BandageLabelForeign",
 			"BandageCountForeign",
 			"TourniquetButtonForeign",
+			"SplintButtonForeign",
 			"TourniquetButtonContentForeign",
+			"SplintButtonContentForeign",
 			"TourniquetIconForeign",
+			"SplintIconForeign",
 			"TourniquetLabelForeign",
-			"TourniquetCountForeign"
+			"SplintLabelForeign",
+			"TourniquetCountForeign",
+			"SplintCountForeign"
 		};
 		foreach (string treatmentItemWidgetName : treatmentItemWidgets)
 		{
@@ -2282,7 +2305,7 @@ class RAMI_MedicalMenuUI : MenuBase
 			if (m_IsMedicationPage)
 				m_TreatmentStatus.SetText(WidgetManager.Translate("#RAMI-SELECT_AN_AVAILABLE_MEDICATION"));
 			else
-				m_TreatmentStatus.SetText(WidgetManager.Translate("#RAMI-SELECT_AN_AVAILABLE_TREATMENT"));
+				m_TreatmentStatus.SetText(string.Empty);
 		}
 
 		array<ButtonWidget> advancedActionButtons = {
@@ -2403,16 +2426,6 @@ class RAMI_MedicalMenuUI : MenuBase
 		if (level == RAMI_ETriageLevel.NONE)
 			return Color.FromSRGBA(128, 128, 128, 255);
 
-		if (m_ColorblindMode)
-		{
-			switch (level)
-			{
-				case RAMI_ETriageLevel.MINIMAL: return Color.FromSRGBA(0, 114, 178, 255);
-				case RAMI_ETriageLevel.DELAYED: return Color.FromSRGBA(240, 228, 66, 255);
-				case RAMI_ETriageLevel.IMMEDIATE: return Color.FromSRGBA(213, 94, 0, 255);
-			}
-			return Color.FromSRGBA(0, 0, 0, 255);
-		}
 
 		switch (level)
 		{
@@ -2450,7 +2463,7 @@ class RAMI_MedicalMenuUI : MenuBase
 				if (button)
 					button.SetColor(Color.FromSRGBA(255, 255, 255, 230));
 				if (text)
-					text.SetColor(GetButtonTextColor(Color.Black));
+					text.SetColor(Color.Black);
 			}
 			ApplyButtonTextContrast(text);
 		}
@@ -2953,9 +2966,7 @@ class RAMI_MedicalMenuUI : MenuBase
 	static bool HasMedicalKit()
 	{
 		SCR_ChimeraCharacter localCharacter = SCR_ChimeraCharacter.Cast(SCR_PlayerController.GetLocalControlledEntity());
-		array<SCR_EGroupRole> medicRoles = {SCR_EGroupRole.MEDIC};
-		array<EEditableEntityLabel> medicLabels = {EEditableEntityLabel.ROLE_MEDIC};
-		if (localCharacter && (localCharacter.HasRole(medicRoles) || localCharacter.HasLabel(medicLabels)))
+		if (SCR_PlayerController.RAMI_IsQualifiedMedic(localCharacter))
 			return true;
 
 		array<IEntity> items = {};
@@ -3393,6 +3404,46 @@ class RAMI_MedicalMenuUI : MenuBase
 		return false;
 	}
 
+	void UseSplint(bool foreignInventory)
+	{
+		if (!CanTreatPatient() || m_PendingTreatmentPatient)
+			return;
+
+		StartTreatment(RAMI_ETreatmentType.SPLINT, foreignInventory);
+	}
+
+	protected void UpdateSplintButtons(bool canTreat, bool foreignInteraction)
+	{
+		if (!m_SplintButton || !m_SplintButtonForeign || !s_Patient)
+			return;
+
+		SCR_CharacterDamageManagerComponent damageManager = SCR_CharacterDamageManagerComponent.Cast(s_Patient.GetDamageManager());
+		SCR_PlayerController playerController = SCR_PlayerController.Cast(GetGame().GetPlayerController());
+		int foreignCount;
+		bool active;
+		bool inventoryReady;
+		if (damageManager && playerController && playerController.RAMI_IsTreatmentTargetInRange(s_Patient))
+		{
+			playerController.RAMI_RequestTreatmentInventory(damageManager, m_SelectedRegion);
+			inventoryReady = playerController.RAMI_GetSplintInventory(damageManager, m_SelectedRegion, foreignCount, active);
+		}
+
+		array<IEntity> items = {};
+		GetTreatmentInventoryItems(items);
+		int ownCount;
+		foreach (IEntity item : items)
+		{
+			if (SCR_PlayerController.RAMI_ItemMatchesTreatment(item, RAMI_ETreatmentType.SPLINT))
+				ownCount++;
+		}
+
+		bool canSplint = canTreat && inventoryReady && !active && damageManager.RAMI_CanApplySplint(m_SelectedRegion);
+		m_SplintCount.SetText(ownCount.ToString());
+		m_SplintCountForeign.SetText(foreignCount.ToString());
+		SetTreatmentButtonState(m_SplintButton, m_SplintButtonContent, m_SplintLabel, m_SplintCount, m_SplintIcon, canSplint && ownCount > 0);
+		SetTreatmentButtonState(m_SplintButtonForeign, m_SplintButtonContentForeign, m_SplintLabelForeign, m_SplintCountForeign, m_SplintIconForeign, canSplint && foreignInteraction && foreignCount > 0);
+	}
+
 	void UseOrRemoveTourniquet(bool foreignInventory)
 	{
 		if (!CanTreatPatient())
@@ -3458,6 +3509,7 @@ class RAMI_MedicalMenuUI : MenuBase
 		else if (m_TourniquetLabelForeign)
 			m_TourniquetLabelForeign.SetText(WidgetManager.Translate("#RAMI-TOURNIQUET"));
 
+		UpdateSplintButtons(canTreat, foreignInteraction);
 		bool isBleeding = IsSelectedRegionBleeding();
 		bool canBandage = canTreat && isBleeding && CanStartTreatment(1, false);
 		bool canBandageForeign = canTreat && foreignInteraction && isBleeding && CanStartTreatment(1, true);
@@ -3591,6 +3643,12 @@ class RAMI_MedicalMenuUI : MenuBase
 
 		bool foreign = button && button.GetName().Contains("Foreign");
 		int treatmentType;
+		if (button == m_SplintButton || button == m_SplintButtonForeign)
+		{
+			SCR_CharacterDamageManagerComponent damageManager = SCR_CharacterDamageManagerComponent.Cast(s_Patient.GetDamageManager());
+			if (!damageManager || !damageManager.RAMI_IsFractured(m_SelectedRegion))
+				return "#RAMI-BLOCK_NO_INJURY";
+		}
 		if (button == m_BandageButton || button == m_BandageButtonForeign)
 			treatmentType = 1;
 		else if (button == m_TourniquetButton || button == m_TourniquetButtonForeign)
@@ -3680,9 +3738,9 @@ class RAMI_MedicalMenuUI : MenuBase
 		if (button)
 			button.SetColor(buttonColor);
 		if (label)
-			label.SetColor(GetButtonTextColor(Color.Black));
+			label.SetColor(Color.Black);
 		if (count)
-			count.SetColor(GetButtonTextColor(Color.Black));
+			count.SetColor(Color.Black);
 		if (icon)
 			icon.SetColor(widgetColor);
 	}
@@ -4063,7 +4121,7 @@ class RAMI_MedicalMenuUI : MenuBase
 			if (m_IsMedicationPage)
 				m_TreatmentStatus.SetText(WidgetManager.Translate("#RAMI-SELECT_AN_AVAILABLE_MEDICATION"));
 			else
-				m_TreatmentStatus.SetText(WidgetManager.Translate("#RAMI-SELECT_AN_AVAILABLE_TREATMENT"));
+				m_TreatmentStatus.SetText(string.Empty);
 		}
 	}
 
@@ -4382,6 +4440,8 @@ class RAMI_MedicalMenuUI : MenuBase
 			m_BandageRowForeign.SetVisible(showTreatmentForeignInventory);
 		if (m_TourniquetRowForeign)
 			m_TourniquetRowForeign.SetVisible(showTreatmentForeignInventory);
+		if (m_SplintRowForeign)
+			m_SplintRowForeign.SetVisible(showTreatmentForeignInventory);
 		foreach (Widget medicationRowForeign : m_MedicationRowsForeign)
 		{
 			if (medicationRowForeign)
@@ -4699,17 +4759,11 @@ class RAMI_MedicalMenuUI : MenuBase
 			Color zoneColor = Color.White;
 			if (bleedingRate >= SEVERE_BLEEDING_ML_PER_SECOND)
 			{
-				if (m_ColorblindMode)
-					zoneColor = Color.FromSRGBA(213, 94, 0, 255);
-				else
-					zoneColor = Color.FromSRGBA(255, 128, 0, 255);
+				zoneColor = Color.FromSRGBA(255, 128, 0, 255);
 			}
 			else if (bleedingRate > 0)
 			{
-				if (m_ColorblindMode)
-					zoneColor = Color.FromSRGBA(86, 180, 233, 255);
-				else
-					zoneColor = Color.FromSRGBA(255, 255, 0, 255);
+				zoneColor = Color.FromSRGBA(255, 255, 0, 255);
 			}
 
 			zone.SetColor(zoneColor);
@@ -4730,24 +4784,13 @@ class RAMI_MedicalMenuUI : MenuBase
 				woundLevel = 2;
 			if (severity > 0)
 				injury.LoadImageFromSet(0, MEDICAL_ICON_IMAGE_SET, string.Format("Wound_%1_UI", woundLevel));
-			if (m_ColorblindMode)
-			{
-				int red = Math.Round(86 + severity * 127);
-				int green = Math.Round(180 - severity * 86);
-				int blue = Math.Round(233 - severity * 233);
-				injury.SetColor(Color.FromSRGBA(red, green, blue, 255));
-			}
-			else
-				injury.SetColor(Color.FromSRGBA(255, Math.Round((1 - severity) * 255), 0, 255));
+			injury.SetColor(Color.FromSRGBA(255, Math.Round((1 - severity) * 255), 0, 255));
 			injury.SetVisible(severity > 0);
 		}
 
 		if (bone)
 		{
-			if (m_ColorblindMode)
-				bone.SetColor(Color.FromSRGBA(204, 121, 167, 255));
-			else
-				bone.SetColor(Color.Red);
+			bone.SetColor(Color.Red);
 			bone.SetVisible(state.HasFracture(group));
 		}
 
