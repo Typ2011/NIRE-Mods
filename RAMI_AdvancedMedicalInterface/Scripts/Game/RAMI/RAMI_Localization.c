@@ -44,7 +44,7 @@ class RAMI_Localization
 
 		bool hasAuthor = fields[0] != "TRIAGE SET" && !fields[1].StartsWith("TOURNIQUET ");
 		int authorIndex = 2;
-		if (fields[0] == "TREATMENT" && fields[1] == "MEDICAL KIT")
+		if (fields[0] == "TREATMENT" && (fields[1] == "MEDICAL KIT" || fields[1] == "SPLINT APPLIED"))
 			authorIndex = 3;
 		string result;
 		foreach (int index, string field : fields)
@@ -69,6 +69,7 @@ class RAMI_Localization
 			case "MEDICATION": return WidgetManager.Translate("#RAMI-MEDICATION");
 			case "MEDICAL KIT": return WidgetManager.Translate("#RAMI-MEDICAL_KIT");
 			case "MEDICAL ITEM": return WidgetManager.Translate("#RAMI-MEDICAL_ITEM");
+			case "SPLINT APPLIED": return WidgetManager.Translate("#RAMI-SPLINT") + " " + WidgetManager.Translate("#RAMI-APPLIED");
 			case "TOURNIQUET APPLIED": return WidgetManager.Translate("#RAMI-TOURNIQUET") + " " + WidgetManager.Translate("#RAMI-APPLIED");
 			case "TOURNIQUET REMOVED": return WidgetManager.Translate("#RAMI-TOURNIQUET_REMOVED");
 			case "HEAD": return WidgetManager.Translate("#RAMI-HEAD");

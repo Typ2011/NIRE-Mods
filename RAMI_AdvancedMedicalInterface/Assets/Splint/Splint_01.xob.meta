@@ -1,0 +1,43 @@
+MetaFileClass {
+ Name "{5023E886186A71F4}Assets/Splint/Splint_01.xob"
+ Configurations {
+  FBXResourceClass PC {
+   Scale 0.2 0.2 0.2
+   MaterialAssigns {
+    MaterialAssignClass "{6B072BC36F4EB3E9}" {
+     SourceMaterial "Material"
+     AssignedMaterial "{77D10CE92C6EBB3E}Assets/Splint/Data/Material.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Mesh_0 {
+    }
+   }
+   Common TXOCommonClass "{6B072BC3510C1BF6}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Meshy"
+   ApplicationName "mblend"
+   ApplicationVersion "Blender (stable FBX IO) dialect - mblend native FBX writer - 5.12.7"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{6B072BC3510C1A5B}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{6B072BC3510C1A78}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{6B072BC3510C1A12}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{6B072BC3510C19E2}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{6B072BC3510C19FE}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+ }
+}

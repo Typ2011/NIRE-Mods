@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{52C470AC707038A6}Assets/Splint/Data/Splint_01_BCR.edds"
+ NMOMap "{97618887D81A8904}Assets/Splint/Data/Splint_01_normal.edds"
+}

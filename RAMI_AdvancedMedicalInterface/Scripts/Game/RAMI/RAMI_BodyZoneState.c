@@ -31,10 +31,10 @@ class RAMI_BodyZoneState
 			m_Tourniquets.Set(group, tourniquetApplied);
 		}
 
-		m_Fractures.Set(ECharacterHitZoneGroup.LEFTARM, IsFractured(ECharacterHitZoneGroup.LEFTARM, damageManager));
-		m_Fractures.Set(ECharacterHitZoneGroup.RIGHTARM, IsFractured(ECharacterHitZoneGroup.RIGHTARM, damageManager));
-		m_Fractures.Set(ECharacterHitZoneGroup.LEFTLEG, IsFractured(ECharacterHitZoneGroup.LEFTLEG, damageManager));
-		m_Fractures.Set(ECharacterHitZoneGroup.RIGHTLEG, IsFractured(ECharacterHitZoneGroup.RIGHTLEG, damageManager));
+		m_Fractures.Set(ECharacterHitZoneGroup.LEFTARM, damageManager.RAMI_IsFractured(ECharacterHitZoneGroup.LEFTARM));
+		m_Fractures.Set(ECharacterHitZoneGroup.RIGHTARM, damageManager.RAMI_IsFractured(ECharacterHitZoneGroup.RIGHTARM));
+		m_Fractures.Set(ECharacterHitZoneGroup.LEFTLEG, damageManager.RAMI_IsFractured(ECharacterHitZoneGroup.LEFTLEG));
+		m_Fractures.Set(ECharacterHitZoneGroup.RIGHTLEG, damageManager.RAMI_IsFractured(ECharacterHitZoneGroup.RIGHTLEG));
 	}
 
 	float GetBleedingRate(ECharacterHitZoneGroup group)
@@ -103,34 +103,5 @@ class RAMI_BodyZoneState
 		}
 
 		return severity;
-	}
-
-	protected bool IsFractured(ECharacterHitZoneGroup group, SCR_CharacterDamageManagerComponent damageManager)
-	{
-		bool isArm = group == ECharacterHitZoneGroup.LEFTARM || group == ECharacterHitZoneGroup.RIGHTARM;
-		bool isLeg = group == ECharacterHitZoneGroup.LEFTLEG || group == ECharacterHitZoneGroup.RIGHTLEG;
-		if (!isArm && !isLeg)
-			return false;
-
-		if (isArm && damageManager.GetAimingDamage() <= 0)
-			return false;
-
-		if (isLeg && damageManager.GetMovementDamage() <= 0)
-			return false;
-
-		array<HitZone> hitZones = {};
-		damageManager.GetAllHitZones(hitZones);
-		foreach (HitZone hitZone : hitZones)
-		{
-			SCR_CharacterHitZone characterHitZone = SCR_CharacterHitZone.Cast(hitZone);
-			if (
-				characterHitZone
-				&& characterHitZone.GetHitZoneGroup() == group
-				&& characterHitZone.GetHealth() <= characterHitZone.GetCriticalHealthThreshold()
-			)
-				return true;
-		}
-
-		return false;
 	}
 }

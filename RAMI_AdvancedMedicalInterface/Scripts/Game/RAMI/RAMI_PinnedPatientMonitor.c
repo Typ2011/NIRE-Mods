@@ -20,7 +20,7 @@ class RAMI_PinnedPatientMonitor
 	protected TextWidget m_Values;
 	protected TextWidget m_State;
 	protected TextWidget m_Alarm;
-	protected bool m_AlarmEnabled = true;
+	protected bool m_AlarmEnabled = false;
 	protected bool m_HasSample;
 	protected int m_LastSampleTime;
 	protected int m_LastAlarmState;

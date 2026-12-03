@@ -1,8 +1,11 @@
-AMI – Patientennotizen, Oberfläche und Monitoring
-Stand 01.12.2026
+AMI – Frakturbehandlung, Patientennotizen und Monitoring
+Stand 03.12.2026
 
 Deutsch
 
+- Die Schiene (`Splint_01`) ersetzt den US-Feldverband bei der Behandlung von Arm- und Beinfrakturen. Sie lässt sich im AMI aus dem eigenen oder dem Patienteninventar anlegen.
+- Beim Anlegen läuft die Bandagenanimation. Die Behandlung beginnt und verbraucht die Schiene erst nach erfolgreicher Animation.
+- Qualifizierte Sanitäter heilen Frakturen sofort nach dem Anlegen. Für alle anderen beträgt die Heilzeit standardmäßig 90 Sekunden und lässt sich im Mission Header oder in der Serverkonfiguration einstellen. Die Restzeit erscheint unter „Laufende Behandlungen“.
 - Triage zeigt die Patientenaktivität in einer eigenen Karte. Rechts daneben stehen gemeinsame Patientennotizen für andere Behandler in Reichweite. Der Server speichert die letzten zehn Einträge je Patient für die laufende Sitzung.
 - Notizen haben ein Limit von 120 Zeichen. Der Live-Zähler sitzt unter dem Eingabefeld innerhalb der Notizkarte. Langer Text bleibt im Feld.
 - Toggle Patient zeigt die aktuelle Entfernung in Metern und hat dieselbe Deckkraft wie das AMI-Hauptfenster.
@@ -13,6 +16,9 @@ Deutsch
 
 English
 
+- The splint (`Splint_01`) replaces the US field dressing for treating arm and leg fractures. Apply it in AMI from your inventory or the patient's.
+- Applying a splint uses the bandage animation. The splint is consumed and treatment begins after the animation completes successfully.
+- Qualified medics heal fractures immediately after applying the splint. For everyone else, recovery defaults to 90 seconds and can be configured in the Mission Header or server configuration. The countdown appears under Ongoing Treatments.
 - Triage gives Patient Activity its own card. Shared Patient Notes appear alongside it for other players within treatment range. The server keeps the last ten entries per patient for the current session.
 - Notes have a 120-character limit. The live counter sits below the input, inside the notes panel. Long text stays within the field.
 - Toggle Patient shows live distance in metres and matches the main AMI window's opacity.

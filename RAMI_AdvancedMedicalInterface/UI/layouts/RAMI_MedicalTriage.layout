@@ -370,7 +370,7 @@ FrameWidgetClass {
     EditBoxWidgetClass "{6B02F4524DE650BA}" {
      Name "TriageNoteInput"
      Slot FrameWidgetSlot "{6B02F4524DE65745}" {
-      Anchor 0 0 1 1
+      Anchor 0.018 0 0.982 0.68
       OffsetRight 0
       OffsetBottom 0
      }

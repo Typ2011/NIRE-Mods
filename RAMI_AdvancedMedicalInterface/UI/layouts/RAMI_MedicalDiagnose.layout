@@ -364,7 +364,7 @@ FrameWidgetClass {
      Name "DiagnoseAlarmText"
      Slot ButtonWidgetSlot "{6B02F45690A145B5}" {
      }
-     Text "#RAMI-MONITOR_ALARM_ON"
+     Text "#RAMI-MONITOR_ALARM_OFF"
      "Font Size" 16
      "Min Font Size" 12
     }

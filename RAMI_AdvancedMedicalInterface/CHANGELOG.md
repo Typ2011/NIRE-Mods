@@ -4,11 +4,25 @@
 
 ### Added
 
+- The Splint prefab uses its own `RAMI_Splint` option under Common Item Type.
+
+- Splints treat limb fractures with a configurable recovery timer in the medication panel. Applying the dedicated Splint item from either inventory uses the bandage animation. The treatment panel uses equally sized buttons for both inventories.
+
 - Triage shows shared patient notes beside the activity log. The server keeps the latest ten entries per patient during the session, with up to 120 characters per entry.
 - Patient Notes displays the live character count and limit below the input, inside the notes panel. Long text stays within the input border.
 - Toggle Patient shows the distance from the local character to every listed patient in metres.
 
 ### Changed
+
+- The Splint inventory item name and description are localized in all 13 languages.
+
+- Patient Vitals alarms start disabled per monitor and peak at -16 dBFS when enabled. Qualified medics heal fractures immediately after successfully applying a splint.
+
+- Removed the AMI button text color and colorblind mode options from Interface settings. AMI uses its default palette.
+
+- Splint recovery defaults to 90 seconds. Set `m_iSplintRecoverySeconds` under AMI in the Mission Header or override it in the server configuration at `game.gameProperties.missionHeader`.
+
+- The patient panel is titled Ongoing Treatments to cover medication, infusions, and splints.
 
 - AMI uses normal capitalization and red rules spanning the full width of each heading. The self inventory heading has no underline.
 - Pin Monitor and Alarm stay red while active.
@@ -35,6 +49,9 @@
 
 ### Fixed
 
+- Applying a splint records the limb and treating player in Patient Activity. The notes input text sits inside its border, and the foreign inventory heading has more space above it.
+
+- Splint recovery heals the treated limb without invoking the damage-effect healing path. Splint timers align with their limb labels, and the splint button sits directly below the tourniquet. The treatment inventory has more space below its headings.
 - Reforger 1.9 regressions affecting patient names, multiline vitals/saline labels and monitor-button input.
 - ACE medical-kit recognition for exact readings and diagnosis graphs, including the kit's inventory-container component.
 - Independent monitor cleanup, public object-addressed timer callbacks and guarded controller cleanup. A patient's death no longer triggers blanket removal through RAMI's controller death callback. Stop reasons are logged for diagnosis.
