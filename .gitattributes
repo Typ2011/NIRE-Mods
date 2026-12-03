@@ -1,0 +1,47 @@
+# Let Git normalise line endings for real text files (scripts, configs, prefabs)
+* text=auto
+
+# --- Git LFS: Arma Reforger / Enfusion binary & large assets ---
+
+# Textures / images
+*.png    filter=lfs diff=lfs merge=lfs -text
+*.dds    filter=lfs diff=lfs merge=lfs -text
+*.edds   filter=lfs diff=lfs merge=lfs -text
+*.tga    filter=lfs diff=lfs merge=lfs -text
+*.tif    filter=lfs diff=lfs merge=lfs -text
+*.tiff   filter=lfs diff=lfs merge=lfs -text
+*.jpg    filter=lfs diff=lfs merge=lfs -text
+*.jpeg   filter=lfs diff=lfs merge=lfs -text
+*.hdr    filter=lfs diff=lfs merge=lfs -text
+*.psd    filter=lfs diff=lfs merge=lfs -text
+
+# Models / animation
+*.xob    filter=lfs diff=lfs merge=lfs -text
+*.fbx    filter=lfs diff=lfs merge=lfs -text
+*.anm    filter=lfs diff=lfs merge=lfs -text
+*.blend  filter=lfs diff=lfs merge=lfs -text
+*.txo    filter=lfs diff=lfs merge=lfs -text
+
+# World / terrain (the big ones for a map)
+*.layer  filter=lfs diff=lfs merge=lfs -text
+*.terr   filter=lfs diff=lfs merge=lfs -text
+*.bterr  filter=lfs diff=lfs merge=lfs -text
+*.ttile  filter=lfs diff=lfs merge=lfs -text
+*.bttile filter=lfs diff=lfs merge=lfs -text
+*.topo   filter=lfs diff=lfs merge=lfs -text
+*.asc    filter=lfs diff=lfs merge=lfs -text
+*.nmn    filter=lfs diff=lfs merge=lfs -text
+*.smap   filter=lfs diff=lfs merge=lfs -text
+
+# Audio
+*.wav    filter=lfs diff=lfs merge=lfs -text
+*.ogg    filter=lfs diff=lfs merge=lfs -text
+
+# Fonts
+*.ttf    filter=lfs diff=lfs merge=lfs -text
+*.fnt    filter=lfs diff=lfs merge=lfs -text
+
+# Kept as normal text on purpose (small and diffable):
+# .ent .et .conf .c .meta .emat .gproj .layout .st
+
+
