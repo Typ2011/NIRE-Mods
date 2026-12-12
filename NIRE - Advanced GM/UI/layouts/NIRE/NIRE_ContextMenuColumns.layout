@@ -1,0 +1,25 @@
+HorizontalLayoutWidgetClass {
+ Name "NIRE_Columns"
+ {
+  VerticalLayoutWidgetClass {
+   Name "Col0"
+   Slot LayoutSlot {
+   }
+  }
+  VerticalLayoutWidgetClass {
+   Name "Col1"
+   Slot LayoutSlot {
+   }
+  }
+  VerticalLayoutWidgetClass {
+   Name "Col2"
+   Slot LayoutSlot {
+   }
+  }
+  VerticalLayoutWidgetClass {
+   Name "Col3"
+   Slot LayoutSlot {
+   }
+  }
+ }
+}
