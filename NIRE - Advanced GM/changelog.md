@@ -1,5 +1,11 @@
 # Changelog
 
+## Rechtsklickmenü mehrspaltig — 2026-12-12
+
+- Ist das Rechtsklickmenü höher als der Bildschirm abzüglich 60 px Rand oben und unten, verteilt `NIRE_ContextMenuColumns.c` die Einträge auf bis zu vier Spalten (`UI/layouts/NIRE/NIRE_ContextMenuColumns.layout`). Die Menüposition wird zusätzlich in den Bildschirm geklemmt, weil Vanilla ein überhohes Menü sonst oberhalb des Bildschirms platzieren kann.
+- Testeinträge: 30 wirkungslose „Mock action NN“ aus `Configs/NIRE/MockContextActions.conf` (`NIRE_MockContextAction`). Schalter `NIRE_SHOW_MOCK_ACTIONS` in `NIRE_ContextActionsEditorComponent.c`; vor Veröffentlichung auf `false` setzen.
+- Strukturprüfung bestanden (drei bekannte `MUI_Button`-Warnungen). Ungeprüft: Scriptkompilierung, ob `Widget.AddChild` eine bereits eingehängte Schaltfläche umhängt, Spaltenbreite und -höhe im Spiel (Höhenschätzung nutzt wie Vanilla 34 px je Zeile), Verhalten bei anderen Auflösungen und Mod-Menüs.
+
 ## GM-Menü und Sprachsperren-Hilfe — 2026-12-01
 
 ### Deutsch
