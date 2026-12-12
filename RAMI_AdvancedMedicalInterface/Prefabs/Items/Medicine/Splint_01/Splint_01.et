@@ -13,7 +13,7 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
      ItemDimensions 5 5 5
      ItemVolume 150
      DimensionScaler 1
-     RestingAdditiveRotationLS 0 0 0
+     RestingAdditiveRotationLS 0 0 14
      RestingAdditiveOffsetLS 0 0 0
     }
     ItemAnimationAttributes ItemAnimationAttributes "{6B072BC3E7ECD100}" {
@@ -26,6 +26,8 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
        BindingName "Gadget"
       }
      }
+     HandAdditiveRotation 145 0 0
+     HandAdditiveTranslation -0.02 0.009 -0.011
     }
     CustomAttributes {
      ItemActionAnimAttributes "{6B072BC3E7ECD104}" {
